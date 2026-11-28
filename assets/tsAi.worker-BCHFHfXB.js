@@ -534,7 +534,7 @@ var se = class {
 		if (a?.squares) {
 			const r = `${n},${i}`, s = a.squares[r];
 			if (s) for (const o of s) {
-				const r = Bn.getDefinition(o.id);
+				const r = Hn.getDefinition(o.id);
 				if (r?.modifiers?.squareBlockMovement) return r.modifiers.squareBlockMovement({
 					board: e,
 					piece: t,
@@ -696,7 +696,7 @@ var se = class {
 		const r = e[t][n];
 		if (!r) return [];
 		const s = Oe.isNetworked(i || { squares: {} }, r.color, t, n), o = i?.cache ? r.color === c ? i.cache.whiteNetwork : i.cache.blackNetwork : void 0;
-		if (!vn.canAct(r, s, e, t, n, i, o)) return [];
+		if (!kn.canAct(r, s, e, t, n, i, o)) return [];
 		let l = this.getPseudoLegalMoves(e, t, n, i, o, a);
 		return a ? (l = l.filter((t) => !a.squareBlock.some((n) => null === n.pieceUid ? n.r === t.r && n.c === t.c : n.fn({
 			board: e,
@@ -708,8 +708,8 @@ var se = class {
 			const n = e[t.r][t.c];
 			if (!n) return !0;
 			if (n.color !== r.color) {
-				if (vn.isHidden(n, r.color, e, t.r, t.c)) return !1;
-				if (a.invulnerable.some((a) => !(a.pieceUid !== n.uid && !a.broadcast && !Bn.hasSkill(r, "GENERIC_FIREWALL")) && a.fn({
+				if (kn.isHidden(n, r.color, e, t.r, t.c)) return !1;
+				if (a.invulnerable.some((a) => !(a.pieceUid !== n.uid && !a.broadcast && !Hn.hasSkill(r, "GENERIC_FIREWALL")) && a.fn({
 					board: e,
 					piece: n,
 					r: t.r,
@@ -719,7 +719,7 @@ var se = class {
 				}, r))) return !1;
 			}
 			return !0;
-		})) : (i && (l = l.filter((t) => !Kn.globalSquareBlockMods.some((n) => null === n.piece ? n.r === t.r && n.c === t.c : n.fn({
+		})) : (i && (l = l.filter((t) => !vn.globalSquareBlockMods.some((n) => null === n.piece ? n.r === t.r && n.c === t.c : n.fn({
 			board: e,
 			piece: r,
 			r: t.r,
@@ -729,8 +729,8 @@ var se = class {
 			const n = e[t.r][t.c];
 			if (!n) return !0;
 			if (n.color !== r.color) {
-				if (vn.isHidden(n, r.color, e, t.r, t.c)) return !1;
-				if (vn.isInvulnerable(n, r, e, t.r, t.c, i, o)) return !1;
+				if (kn.isHidden(n, r.color, e, t.r, t.c)) return !1;
+				if (kn.isInvulnerable(n, r, e, t.r, t.c, i, o)) return !1;
 			}
 			return !0;
 		})), l.map((e) => ({ ...e }));
@@ -746,7 +746,7 @@ function ce(e, t, n, i) {
 	}(e, t, n, i), r = [];
 	for (let s = 0; s < 8; s++) for (let i = 0; i < 8; i++) {
 		const o = n?.squares?.[`${s},${i}`]?.some((a) => {
-			const r = Bn.getDefinition(a.id);
+			const r = Hn.getDefinition(a.id);
 			if (!r || !r.modifiers) return !1;
 			const o = {
 				color: t,
@@ -784,7 +784,7 @@ function le(e, t, n, i, a) {
 	if (a?.squares) {
 		const r = `${n},${i}`, s = a.squares[r];
 		if (s) for (const o of s) {
-			const r = Bn.getDefinition(o.id);
+			const r = Hn.getDefinition(o.id);
 			if (r?.modifiers?.squareBlockMovement) return r.modifiers.squareBlockMovement({
 				board: e,
 				piece: t,
@@ -802,7 +802,7 @@ function de(e, t, n, i) {
 	for (let c = 0; c < 8; c++) for (let n = 0; n < 8; n++) {
 		const i = e[c][n];
 		if (i && i.color === t) {
-			const t = Bn.getModifiers(i, e, c, n);
+			const t = Hn.getModifiers(i, e, c, n);
 			for (const a of t) a.globalNetworkDirection && "FORWARD" === a.globalNetworkDirection({
 				board: e,
 				piece: i,
@@ -834,7 +834,7 @@ function de(e, t, n, i) {
 		for (let o = 0; o < 8; o++) for (let r = 0; r < 8; r++) {
 			const l = e[o][r], E = l?.statuses?.some((e) => e.networkOwnerOverride === t);
 			if (l && (l.color === t || E)) {
-				const E = Bn.getModifiers(l, e, o, r);
+				const E = Hn.getModifiers(l, e, o, r);
 				let u = l.color === t && l.type === d.KING || E.some((t) => t.proxyKing?.({
 					board: e,
 					piece: l,
@@ -847,7 +847,7 @@ function de(e, t, n, i) {
 					c: r
 				}));
 				if (s && l.color === c) {
-					const e = l.skills.some((e) => "LEGENDARY" === Bn.getDefinition(e)?.tier) || l.equippedItems?.some((e) => "LEGENDARY" === e.tier);
+					const e = l.skills.some((e) => "LEGENDARY" === Hn.getDefinition(e)?.tier) || l.equippedItems?.some((e) => "LEGENDARY" === e.tier);
 					(l.level >= 3 || e) && (u = !0);
 				}
 				u && (n[o][r] = !0, i[o][r] = 0, a.push({
@@ -860,7 +860,7 @@ function de(e, t, n, i) {
 		let m = 0;
 		for (; m < o.length;) {
 			const { r: E, c: A } = o[m++], p = e[E][A], O = r[E][A], h = p.statuses?.some((e) => e.id === _.FROZEN || e.id === _.PETRIFIED), R = me(e, E, A, n, u);
-			Bn.getModifiers(p, e, E, A).forEach((t) => {
+			Hn.getModifiers(p, e, E, A).forEach((t) => {
 				t.networkRange && R.push(...t.networkRange({
 					board: e,
 					piece: p,
@@ -883,7 +883,7 @@ function de(e, t, n, i) {
 	})(e, t, a, r, s, o, E, u, m, A, 0, n);
 	else for (let c = 0; c < 8; c++) for (let i = 0; i < 8; i++) {
 		const o = e[c][i], l = o?.statuses?.some((e) => e.networkOwnerOverride === t);
-		o && (o.color === t || l) && (o.color === t && o.type === d.KING || Bn.hasModifier(o, "networkSource")) && (ue(e, c, i, a, n).forEach((e) => r[e.r][e.c] = !0), me(e, c, i, a, n).forEach((e) => s[e.r][e.c] = !0));
+		o && (o.color === t || l) && (o.color === t && o.type === d.KING || Hn.hasModifier(o, "networkSource")) && (ue(e, c, i, a, n).forEach((e) => r[e.r][e.c] = !0), me(e, c, i, a, n).forEach((e) => s[e.r][e.c] = !0));
 	}
 	return function(e, t, n, i, a) {
 		const r = /* @__PURE__ */ new Set(), s = {
@@ -898,7 +898,7 @@ function de(e, t, n, i) {
 		for (let c = 0; c < 8; c++) for (let l = 0; l < 8; l++) {
 			const d = e[c][l];
 			if (d && d.color === t) {
-				const t = Bn.getModifiers(d, e, c, l);
+				const t = Hn.getModifiers(d, e, c, l);
 				for (const r of t) if (r.alwaysNetworked) {
 					const t = r.alwaysNetworked({
 						board: e,
@@ -921,7 +921,7 @@ function de(e, t, n, i) {
 					r: c,
 					c: l
 				}), n[c][l]) {
-					const e = Bn.getAllSkills(d);
+					const e = Hn.getAllSkills(d);
 					(e.includes("PAWN_SWARM") || e.includes("GENERIC_HIVE_KERNEL")) && r.add(d.type);
 				}
 				d.equippedItems?.some((e) => "EQ_SWARM_INTELLIGENCE" === e.effectId) && (o = !0);
@@ -1007,10 +1007,10 @@ function ue(e, t, n, i, a) {
 }
 function me(e, t, n, i, a) {
 	const r = e[t][n];
-	return r ? r.type !== d.KING && r.statuses?.some((e) => e.id === _.FROZEN || e.id === _.PETRIFIED) && !Bn.hasModifier(r, "networkSource") ? [] : _e(e, r, t, n, Ee(e, r, t, n, a), i, a) : [];
+	return r ? r.type !== d.KING && r.statuses?.some((e) => e.id === _.FROZEN || e.id === _.PETRIFIED) && !Hn.hasModifier(r, "networkSource") ? [] : _e(e, r, t, n, Ee(e, r, t, n, a), i, a) : [];
 }
 function _e(e, t, n, i, a, r, s) {
-	const o = Bn.getModifiers(t, e, n, i);
+	const o = Hn.getModifiers(t, e, n, i);
 	let c = [...a];
 	for (const l of o) l.movement && (c = l.movement({
 		board: e,
@@ -1045,7 +1045,7 @@ function Ae(e, t) {
 }
 function pe(e, t, n) {
 	const i = `${e},${t}`, a = n.squares?.[i] || [];
-	for (const r of a) if (Bn.getDefinition(r.id)?.modifiers?.squareBlockMovement?.({
+	for (const r of a) if (Hn.getDefinition(r.id)?.modifiers?.squareBlockMovement?.({
 		board: [],
 		piece: null,
 		r: e,
@@ -1056,7 +1056,7 @@ function pe(e, t, n) {
 }
 var Oe = class {
 	static recompute(e, t, n, i, a = !1) {
-		Kn.build(e, t);
+		vn.build(e, t);
 		const r = de(e, c, t, i), s = de(e, l, t, i), o = this.filterVisibility(e, c, r.networked, t), E = this.filterVisibility(e, l, s.networked, t);
 		this.projectActiveSkillThreats(e, t, c, o), this.projectActiveSkillThreats(e, t, l, E);
 		const u = E.map((e) => e.map((e) => e ? 1 : 0)), m = {
@@ -1092,7 +1092,7 @@ var Oe = class {
 		for (let l = 0; l < 8; l++) {
 			for (let t = 0; t < 8; t++) {
 				const i = e[l][t];
-				if (i && i.color === n && (i.type === d.KING || Bn.isProxyKing(i)) && (n === c ? E : o)[l][t]) {
+				if (i && i.color === n && (i.type === d.KING || Hn.isProxyKing(i)) && (n === c ? E : o)[l][t]) {
 					A = !0;
 					break;
 				}
@@ -1110,7 +1110,7 @@ var Oe = class {
 				break;
 			}
 			const i = e.type;
-			if (i === d.KING || i === d.QUEEN || i === d.ROOK || i === d.BISHOP || Bn.isProxyKing(e) || Bn.hasModifier(e, "networkSource") || Bn.hasModifier(e, "networkRange") || Bn.hasModifier(e, "alwaysNetworked") || this.pieceHasLethalSkill(e) || n.globalJamming && n.globalJamming > 0) {
+			if (i === d.KING || i === d.QUEEN || i === d.ROOK || i === d.BISHOP || Hn.isProxyKing(e) || Hn.hasModifier(e, "networkSource") || Hn.hasModifier(e, "networkRange") || Hn.hasModifier(e, "alwaysNetworked") || this.pieceHasLethalSkill(e) || n.globalJamming && n.globalJamming > 0) {
 				s = !1;
 				break;
 			}
@@ -1120,7 +1120,7 @@ var Oe = class {
 			for (let e = 0; e < 8; e++) {
 				for (let n = 0; n < 8; n++) {
 					const a = t[e][n];
-					if (a && a.color === i && Bn.hasModifier(a, "networkRange")) {
+					if (a && a.color === i && Hn.hasModifier(a, "networkRange")) {
 						s = !1;
 						break;
 					}
@@ -1178,7 +1178,7 @@ var Oe = class {
 		let l = !1;
 		for (let E = 0; E < 8; E++) for (let e = 0; e < 8; e++) {
 			const n = t[E][e];
-			if (n && n.color === i && (n.type === d.KING || Bn.isProxyKing(n)) && (i === c ? o.blackControl : o.whiteControl)[E][e]) {
+			if (n && n.color === i && (n.type === d.KING || Hn.isProxyKing(n)) && (i === c ? o.blackControl : o.whiteControl)[E][e]) {
 				l = !0;
 				break;
 			}
@@ -1189,9 +1189,9 @@ var Oe = class {
 		for (let a = 0; a < 8; a++) for (let r = 0; r < 8; r++) {
 			const s = e[a][r];
 			if (!s || s.color !== n) continue;
-			const o = [...Bn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
+			const o = [...Hn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
 			for (const n of o) {
-				const o = Bn.getDefinition(n);
+				const o = Hn.getDefinition(n);
 				if (!o?.activeSpec || !o.aiThreat || "NONE" === o.aiThreat.level) continue;
 				const c = o.activeSpec;
 				if (!c.getAlternatives) continue;
@@ -1210,9 +1210,9 @@ var Oe = class {
 		}
 	}
 	static pieceHasLethalSkill(e) {
-		const t = [...Bn.getAllSkills(e) || [], ...e.equippedItems?.map((e) => e.effectId) || []];
+		const t = [...Hn.getAllSkills(e) || [], ...e.equippedItems?.map((e) => e.effectId) || []];
 		for (const n of t) {
-			const e = Bn.getDefinition(n);
+			const e = Hn.getDefinition(n);
 			if (e?.aiThreat?.level && "NONE" !== e.aiThreat.level && e?.activeSpec?.getAlternatives) return !0;
 		}
 		return !1;
@@ -1228,11 +1228,11 @@ var Oe = class {
 		const s = Array(8).fill(null).map(() => Array(8).fill(!1));
 		return e.forEach((a, o) => a.forEach((a, c) => {
 			if (a && a.color === t) {
-				if (!n[o][c] && a.type !== d.KING && !Bn.isProxyKing(a)) return;
+				if (!n[o][c] && a.type !== d.KING && !Hn.isProxyKing(a)) return;
 				const t = a.statuses?.some((e) => e.id === _.ENCRYPTED), l = r.some((e) => Math.max(Math.abs(e.r - o), Math.abs(e.c - c)) <= 2);
 				if (t && !l) return;
 				const E = ue(e, o, c, n, i);
-				Bn.getModifiers(a, e, o, c).forEach((t) => {
+				Hn.getModifiers(a, e, o, c).forEach((t) => {
 					t.networkRange && E.push(...t.networkRange({
 						board: e,
 						piece: a,
@@ -1289,7 +1289,7 @@ var Oe = class {
 				break;
 			}
 			const i = e.type;
-			if (i === d.KING || i === d.QUEEN || i === d.ROOK || i === d.BISHOP || Bn.isProxyKing(e) || Bn.hasModifier(e, "networkSource") || Bn.hasModifier(e, "networkRange") || Bn.hasModifier(e, "alwaysNetworked") || n.globalJamming && n.globalJamming > 0) {
+			if (i === d.KING || i === d.QUEEN || i === d.ROOK || i === d.BISHOP || Hn.isProxyKing(e) || Hn.hasModifier(e, "networkSource") || Hn.hasModifier(e, "networkRange") || Hn.hasModifier(e, "alwaysNetworked") || n.globalJamming && n.globalJamming > 0) {
 				E = !1;
 				break;
 			}
@@ -1299,7 +1299,7 @@ var Oe = class {
 			for (let e = 0; e < 8; e++) {
 				for (let n = 0; n < 8; n++) {
 					const a = t[e][n];
-					if (a && a.color === i && Bn.hasModifier(a, "networkRange")) {
+					if (a && a.color === i && Hn.hasModifier(a, "networkRange")) {
 						E = !1;
 						break;
 					}
@@ -1316,7 +1316,7 @@ var Oe = class {
 			movement: [],
 			invulnerable: [],
 			squareBlock: []
-		}, i = Dn.getActivePieces(e);
+		}, i = bn.getActivePieces(e);
 		for (const { piece: a, r, c: s } of i) {
 			if (!a.uid) continue;
 			const t = X.getModifiers(a, e, r, s);
@@ -2949,7 +2949,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 		description: "向远离我方国王方向逼退敌方棋子一格（有空位的情况下有效）。",
 		hooks: { onUse: ({ piece: e, board: t, r: n, c: i, emit: a, setNoSkip: r }) => {
 			if (e && e.color === l) {
-				if (Bn.isSteady(e, t, n, i)) return a({
+				if (Hn.isSteady(e, t, n, i)) return a({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -5306,7 +5306,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 					textParams: { item: i },
 					style: "gold"
 				});
-				const a = Bn.getDefinition(i);
+				const a = Hn.getDefinition(i);
 				a?.hooks?.onUse && a.hooks.onUse(e);
 			}
 		} }
@@ -5587,7 +5587,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 							c
 						}
 					});
-					if (Bn.isSteady(l, e, o, c)) return;
+					if (Hn.isSteady(l, e, o, c)) return;
 					const u = e[o - Math.sign(a)][c - Math.sign(s)], m = r.has(E);
 					u && u.type === d.KING ? (i({
 						type: "PLAY_SOUND",
@@ -5761,7 +5761,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 				const a = t + l, r = n + i;
 				if (!V.isValidPos(a, r)) continue;
 				const c = e[a][r];
-				c && c.type !== d.KING && !Bn.isSteady(c, e, a, r) && (s.push({
+				c && c.type !== d.KING && !Hn.isSteady(c, e, a, r) && (s.push({
 					piece: c,
 					pos: {
 						r: a,
@@ -6772,7 +6772,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 			l.forEach((t) => {
 				if (t.r === n && t.c === i) return;
 				const l = e[t.r]?.[t.c];
-				if (l && l.color !== a.color && !Bn.isSteady(l, e, t.r, t.c) && s.next() < .3) {
+				if (l && l.color !== a.color && !Hn.isSteady(l, e, t.r, t.c) && s.next() < .3) {
 					const n = [];
 					if (e.forEach((e, t) => e.forEach((e, i) => {
 						e || n.push({
@@ -6826,7 +6826,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 					const o = t + r, c = n + s;
 					if (!V.isValidPos(o, c)) continue;
 					const l = e[o][c];
-					l && l.color !== i.color && !Bn.isSteady(l, e, o, c) && a.push({
+					l && l.color !== i.color && !Hn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -6849,7 +6849,7 @@ const Ie = () => crypto.randomUUID(), Te = ({ board: e, r: t, c: n, piece: i, em
 				if (!a) return;
 				const s = e[a.r][a.c];
 				if (!s) return;
-				if (Bn.isSteady(s, e, a.r, a.c)) return;
+				if (Hn.isSteady(s, e, a.r, a.c)) return;
 				const o = t - a.dr, c = n - a.dc;
 				r({
 					type: "PLAY_SOUND",
@@ -11994,7 +11994,7 @@ const Fe = [
 					for (; V.isValidPos(o, c);) {
 						const t = e[o][c];
 						if (t) {
-							t.color !== i.color || t.type === d.KING || Bn.isSteady(t, e, o, c) || a.push({
+							t.color !== i.color || t.type === d.KING || Hn.isSteady(t, e, o, c) || a.push({
 								pos: {
 									r: o,
 									c
@@ -12089,7 +12089,7 @@ const Fe = [
 					[0, 1]
 				]) {
 					const o = t + r, c = n + s, l = e[o]?.[c];
-					l && l.type === d.PAWN && l.color === i.color && !Bn.isSteady(l, e, o, c) && a.push({
+					l && l.type === d.PAWN && l.color === i.color && !Hn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -12158,7 +12158,7 @@ const Fe = [
 					[0, 1]
 				]) {
 					const o = t + r, c = n + s, l = e[o]?.[c];
-					l && l.type === d.PAWN && l.color === i.color && !Bn.isSteady(l, e, o, c) && a.push({
+					l && l.type === d.PAWN && l.color === i.color && !Hn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -12574,7 +12574,7 @@ const Fe = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Bn.isSteady(o, e, a.r, a.c)) return void r({
+				if (Hn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12683,7 +12683,7 @@ const Fe = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Bn.isSteady(o, e, a.r, a.c)) return void r({
+				if (Hn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12772,7 +12772,7 @@ const Fe = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Bn.isSteady(o, e, a.r, a.c)) return void r({
+				if (Hn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12853,7 +12853,7 @@ function xe() {
 	return we || (we = {
 		[d.PAWN]: [...fe, ...Se],
 		[d.KNIGHT]: [...Ne, ...Se],
-		[d.BISHOP]: [...Fn, ...Se],
+		[d.BISHOP]: [...wn, ...Se],
 		[d.ROOK]: [...Fe, ...Se],
 		[d.QUEEN]: [...Be, ...Se],
 		[d.KING]: [...ge, ...Se]
@@ -12890,14 +12890,14 @@ const We = Le.filter((e) => !e.isInternal).map((e) => ({
 	}
 	static applyPriceForReward(e, t) {
 		let n = this.getPrice(e);
-		return n = Bn.executePriceHooks(t, n), {
+		return n = Hn.executePriceHooks(t, n), {
 			price: n,
 			originalPrice: n,
 			isPityFree: !1
 		};
 	}
 	static isCompatible(e, t) {
-		const n = [...e.learnedSkills || [], ...e.equippedItems?.map((e) => e.effectId) || []], i = n.map((e) => Bn.getDefinition(e)).filter(Boolean);
+		const n = [...e.learnedSkills || [], ...e.equippedItems?.map((e) => e.effectId) || []], i = n.map((e) => Hn.getDefinition(e)).filter(Boolean);
 		return !t.conflicts?.some((e) => n.includes(e)) && !(t.isUnique && t.tags && i.some((e) => e?.isUnique && e.tags?.some((e) => t.tags?.includes(e))));
 	}
 	static rollPieceReward(e, t, n, i = () => !0, a, r) {
@@ -19331,7 +19331,7 @@ const hn = new On(), Rn = {
 	}
 }, Tn = async (e, t) => {
 	try {
-		const n = await import("./window-B78Mtlww.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
+		const n = await import("./window-DLTRPVEf.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
 		if (!i) return;
 		const a = "landscape" === t, r = (e, t) => ({
 			type: "Logical",
@@ -19543,18 +19543,18 @@ var Nn = {
 		gridStyle: "lines"
 	}
 };
-const fn = (e, t) => ({
-	visualConfig: {
-		...Nn.visualConfig,
-		gridStyle: "lines",
-		connectionLineIdleSimplify: !0,
-		noiseStrength: .02,
-		vignetteStrength: .4,
-		crtCurvature: !ut(),
-		screenShakeEnabled: !0,
-		floating3DEnabled: !0,
-		showEndgameBackground: !0
-	},
+const fn = {
+	...Nn.visualConfig,
+	gridStyle: "lines",
+	connectionLineIdleSimplify: !0,
+	noiseStrength: .02,
+	vignetteStrength: .4,
+	crtCurvature: !ut(),
+	screenShakeEnabled: !0,
+	floating3DEnabled: !0,
+	showEndgameBackground: !0
+}, yn = (e, t) => ({
+	visualConfig: { ...fn },
 	main: Nn.main,
 	bg: Nn.bg,
 	forceGains: Nn.forceGains,
@@ -19591,13 +19591,13 @@ const fn = (e, t) => ({
 			...i
 		};
 	})
-}), yn = (Gn ? et(Gn) : et)(it((e, t, n) => ({
+}), Gn = (Cn ? et(Cn) : et)(it((e, t, n) => ({
 	_hasHydrated: !1,
 	setHasHydrated: (t) => e({ _hasHydrated: t }),
 	...Sn(e, t),
 	...Ln(e),
 	...gn(e),
-	...fn(e, 0)
+	...yn(e, 0)
 }), {
 	name: "Relarch-ui-settings-v4",
 	version: 5,
@@ -19662,23 +19662,23 @@ const fn = (e, t) => ({
 		}, 150);
 	}
 }));
-var Gn;
+var Cn;
 if ("undefined" != typeof window && void 0 !== window.matchMedia) {
 	const e = () => {
 		if (mt()) return;
 		const e = window.matchMedia("(orientation: landscape)").matches;
 		requestAnimationFrame(() => {
-			yn.getState().setScreenOrientation(e ? "landscape" : "portrait");
+			Gn.getState().setScreenOrientation(e ? "landscape" : "portrait");
 		});
 	}, t = window.matchMedia("(orientation: landscape)");
 	try {
 		t.addEventListener("change", e);
-	} catch (qn) {
+	} catch (zn) {
 		t.addListener(e);
 	}
-	e(), window.addEventListener("resize", e), window.useUIStore = yn;
+	e(), window.addEventListener("resize", e), window.useUIStore = Gn;
 }
-var Cn = class e {
+var Pn = class e {
 	static {
 		this.MAX_DEPTH = 16;
 	}
@@ -19694,7 +19694,7 @@ var Cn = class e {
 		else for (let o = 0; o < 8; o++) {
 			for (let n = 0; n < 8; n++) {
 				const i = e[o][n];
-				if (i && i.color === t && (i.type === d.KING || Bn.isProxyKing(i))) {
+				if (i && i.color === t && (i.type === d.KING || Hn.isProxyKing(i))) {
 					s = !0;
 					break;
 				}
@@ -19704,7 +19704,7 @@ var Cn = class e {
 		return !s;
 	}
 	static produceScript(t, n, i) {
-		Kn.build(n.board, n.metadata), n.interceptors = Re.build(n.board, n.metadata);
+		vn.build(n.board, n.metadata), n.interceptors = Re.build(n.board, n.metadata);
 		const a = new ee(n.currentSeed || Date.now()), r = [...t], s = [], o = /* @__PURE__ */ new Set();
 		n.depth = 0, n.actionCount = 0;
 		let c = !1, l = !1;
@@ -19797,9 +19797,9 @@ var Cn = class e {
 				l = d;
 				const e = n.board[d.r][d.c];
 				if (e) {
-					if (c = e, i && vn.isInvulnerable(e, i, n.board, d.r, d.c, n.metadata)) {
+					if (c = e, i && kn.isInvulnerable(e, i, n.board, d.r, d.c, n.metadata)) {
 						o = !0;
-						const t = "zh" === yn.getState().language || "tw" === yn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
+						const t = "zh" === Gn.getState().language || "tw" === Gn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
 						return s.unshift({
 							type: "PLAY_SOUND",
 							soundId: "SHIELD"
@@ -19821,7 +19821,7 @@ var Cn = class e {
 						const c = () => {
 							o = !0;
 						}, E = [];
-						Bn.handleHook("onDeath", {
+						Hn.handleHook("onDeath", {
 							board: n.board,
 							r: d.r,
 							c: d.c,
@@ -19854,7 +19854,7 @@ var Cn = class e {
 		});
 	}
 	static applyAction(e, t, n) {
-		if (Dn.apply(e, t), t.script && t.script.length > 0) {
+		if (bn.apply(e, t), t.script && t.script.length > 0) {
 			const e = qe(t.board), i = ze(t.metadata);
 			for (const a of t.script) n.push({
 				action: a,
@@ -19889,7 +19889,7 @@ var Cn = class e {
 		for (let c = 0; c < 8; c++) {
 			for (let e = 0; e < 8; e++) {
 				const n = a.board[c][e];
-				if (n && n.color === t.color && n.id !== t.id && (n.type === d.KING || Bn.isProxyKing(n))) {
+				if (n && n.color === t.color && n.id !== t.id && (n.type === d.KING || Hn.isProxyKing(n))) {
 					o = !0;
 					break;
 				}
@@ -19906,7 +19906,7 @@ var Cn = class e {
 			}
 		}, r.length > 0 && "MOVE" === r[0].type && r[0]._killInjected) {
 			const e = r.shift();
-			Dn.apply(e, a), s.push({
+			bn.apply(e, a), s.push({
 				action: e,
 				boardSnapshot: qe(a.board),
 				metadataSnapshot: ze(a.metadata)
@@ -19959,14 +19959,14 @@ var Cn = class e {
 		};
 		if ("MOVE" === e.type && i) {
 			const n = i.uid && this.findPieceByUid(o, i.uid) || i;
-			if (Bn.handleHook("onAfterMove", {
+			if (Hn.handleHook("onAfterMove", {
 				...l,
 				piece: n,
 				r: e.to.r,
 				c: e.to.c,
 				from: e.from,
 				victim: a || void 0
-			}), (t.metadata?.squares?.[`${e.to.r},${e.to.c}`])?.some((e) => e.id === p) && Bn.handleSquareHook("onAfterMove", e.to.r, e.to.c, {
+			}), (t.metadata?.squares?.[`${e.to.r},${e.to.c}`])?.some((e) => e.id === p) && Hn.handleSquareHook("onAfterMove", e.to.r, e.to.c, {
 				...l,
 				piece: n,
 				r: e.to.r,
@@ -19992,7 +19992,7 @@ var Cn = class e {
 			const s = r || this.resolvePos(e, o), E = a || (s ? o[s.r][s.c] : null);
 			if (E && E.color !== i.color && s) {
 				const a = i.uid && this.findPieceByUid(o, i.uid) || i;
-				if (Bn.handleHook("onKill", {
+				if (Hn.handleHook("onKill", {
 					...l,
 					piece: a,
 					victim: E,
@@ -20037,12 +20037,12 @@ var Cn = class e {
 			}
 		} else if ("SPAWN" === e.type) {
 			const n = this.resolvePos(e, o);
-			n && (Bn.handleHook("onDeploy", {
+			n && (Hn.handleHook("onDeploy", {
 				...l,
 				piece: e.piece,
 				r: n.r,
 				c: n.c
-			}), Bn.handleSquareHook("onDeploy", n.r, n.c, {
+			}), Hn.handleSquareHook("onDeploy", n.r, n.c, {
 				...l,
 				piece: e.piece,
 				r: n.r,
@@ -20052,7 +20052,7 @@ var Cn = class e {
 			const t = e.pos || this.resolvePos(e, o);
 			if (t) {
 				const e = o[t.r][t.c];
-				e && Bn.handleHook("onLevelUp", {
+				e && Hn.handleHook("onLevelUp", {
 					...l,
 					piece: e,
 					r: t.r,
@@ -20100,7 +20100,7 @@ var Cn = class e {
 		if (e.pos) return e.pos;
 	}
 };
-const Pn = {
+const Dn = {
 	MOVE: (e, t) => {
 		const { board: n } = t, i = n[e.from.r][e.from.c];
 		if (!i) return;
@@ -20114,7 +20114,7 @@ const Pn = {
 		n[e.from.r][e.from.c] = i.stackedPiece || null, r.stackedPiece = r.stackedPiece || void 0, n[e.to.r][e.to.c] = r, r.abilityMask = $.resolveMask(r);
 	},
 	KILL: (e, t) => {
-		const n = Mn(e, t.board);
+		const n = Un(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (e.targetId && i && i.id !== e.targetId && i.uid !== e.targetId) return;
@@ -20125,7 +20125,7 @@ const Pn = {
 		}
 	},
 	SPAWN: (e, t) => {
-		const n = Mn(e, t.board);
+		const n = Un(e, t.board);
 		if (n) {
 			const i = { ...e.piece };
 			i.skills = [...new Set([
@@ -20153,7 +20153,7 @@ const Pn = {
 		}, s.abilityMask = $.resolveMask(s), n[i][a] = s;
 	},
 	ADD_STATUS: (e, t) => {
-		const n = Mn(e, t.board);
+		const n = Un(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (i) {
@@ -20161,7 +20161,7 @@ const Pn = {
 					...i,
 					statuses: [...i.statuses || []]
 				};
-				Bn.applyStatus(a, e.statusId, e.duration, e.metadata), a.abilityMask = $.resolveMask(a), t.board[n.r][n.c] = a, t.isAISimulation || i.color !== l || Y.emit(q, {
+				Hn.applyStatus(a, e.statusId, e.duration, e.metadata), a.abilityMask = $.resolveMask(a), t.board[n.r][n.c] = a, t.isAISimulation || i.color !== l || Y.emit(q, {
 					key: `status_applied_${e.statusId}`,
 					value: 1,
 					isLifetimeOnly: !0
@@ -20170,7 +20170,7 @@ const Pn = {
 		}
 	},
 	REMOVE_STATUS: (e, t) => {
-		const n = Mn(e, t.board);
+		const n = Un(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (i && i.statuses) {
@@ -20205,7 +20205,7 @@ const Pn = {
 		t.deployedUids = t.deployedUids.filter((t) => t !== e.uid);
 	},
 	REMOVE_PIECE: (e, t) => {
-		const n = Mn(e, t.board);
+		const n = Un(e, t.board);
 		if (n) {
 			const e = t.board[n.r][n.c];
 			e && (t.metadata.recentDeaths = {
@@ -20227,7 +20227,7 @@ const Pn = {
 	TICK_PIECE: (e, t) => {
 		const n = t.board[e.pos.r][e.pos.c];
 		if (n) {
-			const i = Un(n);
+			const i = Kn(n);
 			i.abilityMask = $.resolveMask(i), t.board[e.pos.r][e.pos.c] = i, t.roster && (t.roster = t.roster.map((e) => e.uid === n.uid ? i : e));
 		}
 	},
@@ -20249,7 +20249,7 @@ const Pn = {
 		}
 	},
 	UPDATE_ROSTER_PIECE: (e, t) => {
-		const n = Dn.getActivePieces(t.board);
+		const n = bn.getActivePieces(t.board);
 		for (const { r: i, c: a, piece: r } of n) if (r.uid === e.pieceUid || r.id === e.pieceId) {
 			const n = {
 				...r,
@@ -20311,7 +20311,7 @@ const Pn = {
 	SET_UI_SELECTION: () => {},
 	DELAY: () => {}
 };
-var Dn = class e {
+var bn = class e {
 	static finalizeInference(e) {
 		for (let n = 0; n < 8; n++) for (let t = 0; t < 8; t++) {
 			const i = e.board[n][t];
@@ -20331,7 +20331,7 @@ var Dn = class e {
 		e.metadata.cache = he.apply(e.metadata.cache, e.board, e.metadata, e.turn, [], e.levelConstraints, t);
 	}
 	static apply(t, n) {
-		const i = Pn[t.type];
+		const i = Dn[t.type];
 		i && i(t, n);
 		const a = [];
 		"pos" in t && t.pos && a.push(t.pos), "from" in t && t.from && a.push(t.from), "to" in t && t.to && a.push(t.to), "posA" in t && t.posA && a.push(t.posA), "posB" in t && t.posB && a.push(t.posB);
@@ -20370,7 +20370,7 @@ var Dn = class e {
 		n.isAISimulation = !0, globalThis.isAISimulation = !0;
 		const r = new ee(n.currentSeed || Date.now());
 		try {
-			n.interceptors = Re.build(n.board, n.metadata), Cn.calculateSequence(t, n, i);
+			n.interceptors = Re.build(n.board, n.metadata), Pn.calculateSequence(t, n, i);
 			for (let t = 0; t < 8; t++) for (let i = 0; i < 8; i++) {
 				const a = n.board[t][i];
 				a && (a.statuses && a.statuses.length > 0 || a.stackedPiece) && e.apply({
@@ -20398,7 +20398,7 @@ var Dn = class e {
 			const s = [];
 			for (let e = 0; e < 8; e++) for (let t = 0; t < 8; t++) {
 				const i = n.board[e][t];
-				i && i.color === n.turn && Bn.handleHook("onTurnStart", {
+				i && i.color === n.turn && Hn.handleHook("onTurnStart", {
 					board: n.board,
 					r: e,
 					c: t,
@@ -20415,7 +20415,7 @@ var Dn = class e {
 					isAISimulation: n.isAISimulation
 				});
 			}
-			s.length > 0 && Cn.calculateSequence(s, n), n.currentSeed = r.getSeed(), n.metadata.cache = he.apply(n.metadata.cache, n.board, n.metadata, n.turn, [], n.levelConstraints, !0);
+			s.length > 0 && Pn.calculateSequence(s, n), n.currentSeed = r.getSeed(), n.metadata.cache = he.apply(n.metadata.cache, n.board, n.metadata, n.turn, [], n.levelConstraints, !0);
 		} catch (s) {
 			if ("ACTION_QUEUE_OVERFLOW" === s.message) return e.undo(n, a), a;
 			throw s;
@@ -20436,11 +20436,11 @@ var Dn = class e {
 		});
 		return t;
 	}
-}, bn = class {
+}, Mn = class {
 	static computeActionResults(e, t, n) {
 		return {
 			nextContext: t,
-			script: Cn.calculateSequence(e, t, n)
+			script: Pn.calculateSequence(e, t, n)
 		};
 	}
 	static fastCloneContext(e) {
@@ -20495,9 +20495,9 @@ var Dn = class e {
 		};
 	}
 };
-function Mn(e, t) {
+function Un(e, t) {
 	if (e.targetId) {
-		const n = Dn.getActivePieces(t);
+		const n = bn.getActivePieces(t);
 		for (const { r: t, c: i, piece: a } of n) {
 			if (a.id === e.targetId || a.uid === e.targetId) return {
 				r: t,
@@ -20511,13 +20511,13 @@ function Mn(e, t) {
 	}
 	return e.pos;
 }
-function Un(e) {
+function Kn(e) {
 	const t = {
 		...e,
 		statuses: e.statuses ? e.statuses.map((e) => ({ ...e })) : [],
 		traits: e.traits ? [...e.traits] : []
 	};
-	t.type === d.KING && (t.statuses = t.statuses.filter((e) => e.id !== _.INVISIBLE && e.id !== _.PETRIFIED)), t.stackedPiece && (t.stackedPiece = Un(t.stackedPiece)), t.statuses.length > 0 && (t.statuses = t.statuses.map((e) => e.duration >= 99 ? e : (e.duration <= 1 && e.id === _.BETRAYED && e.originalColor && (t.color = e.originalColor), {
+	t.type === d.KING && (t.statuses = t.statuses.filter((e) => e.id !== _.INVISIBLE && e.id !== _.PETRIFIED)), t.stackedPiece && (t.stackedPiece = Kn(t.stackedPiece)), t.statuses.length > 0 && (t.statuses = t.statuses.map((e) => e.duration >= 99 ? e : (e.duration <= 1 && e.id === _.BETRAYED && e.originalColor && (t.color = e.originalColor), {
 		...e,
 		duration: e.duration - 1
 	})).filter((e) => e.duration > 0));
@@ -20528,7 +20528,7 @@ function Un(e) {
 		...t.traits || []
 	])], t;
 }
-var Kn = class {
+var vn = class {
 	static {
 		this.globalInvulnerabilityMods = [];
 	}
@@ -20537,7 +20537,7 @@ var Kn = class {
 	}
 	static build(e, t) {
 		this.globalInvulnerabilityMods = [], this.globalSquareBlockMods = [];
-		const n = Dn.getActivePieces(e);
+		const n = bn.getActivePieces(e);
 		for (const { piece: i, r: a, c: r } of n) {
 			const t = X.getModifiers(i, e, a, r);
 			for (const e of t) e.invulnerable && this.globalInvulnerabilityMods.push({
@@ -20563,7 +20563,7 @@ var Kn = class {
 			});
 		}
 	}
-}, vn = class {
+}, kn = class {
 	static isSteady(e) {
 		return !!e && (!(!$.has(e, "KING_STEADY") && !$.has(e, "EQ_STABILIZER")) || !!e.skills?.includes("KING_STEADY") || !!e.traits?.includes("KING_STEADY") || !!e.equippedItems?.some((e) => "EQ_STABILIZER" === e.effectId));
 	}
@@ -20589,7 +20589,7 @@ var Kn = class {
 			value: 1,
 			isLifetimeOnly: !0
 		}), !0;
-		for (const c of Kn.globalInvulnerabilityMods) if ((c.piece.id === e.id || $.has(c.piece, "GENERIC_FIREWALL") || c.broadcast) && c.fn({
+		for (const c of vn.globalInvulnerabilityMods) if ((c.piece.id === e.id || $.has(c.piece, "GENERIC_FIREWALL") || c.broadcast) && c.fn({
 			board: n,
 			piece: e,
 			r: i,
@@ -20635,7 +20635,7 @@ var Kn = class {
 			networkedMap: s
 		}))));
 	}
-}, kn = class {
+}, Bn = class {
 	static {
 		this.hookDepth = 0;
 	}
@@ -20708,7 +20708,7 @@ var Kn = class {
 				if (t.piece.equippedItems && a(t.piece.equippedItems.map((e) => e.effectId))) return !0;
 			}
 			if ("onUse" !== e && t.board && t.piece) {
-				const i = Dn.getActivePieces(t.board);
+				const i = bn.getActivePieces(t.board);
 				for (const { piece: a, r, c: s } of i) {
 					if (a.uid === t.piece.uid) continue;
 					if (Z.isSilenced(a)) continue;
@@ -20756,7 +20756,7 @@ var Kn = class {
 		}
 		return s;
 	}
-}, Bn = class {
+}, Hn = class {
 	static register(e) {
 		z.register(e);
 	}
@@ -20785,13 +20785,13 @@ var Kn = class {
 		return this.hasModifier(e, "proxyKing");
 	}
 	static isSteady(e, t, n, i) {
-		return vn.isSteady(e);
+		return kn.isSteady(e);
 	}
 	static isSilenced(e, t, n, i) {
 		return Z.isSilenced(e, t, n, i);
 	}
 	static isPieceFunctional(e, t, n, i, a, r, s) {
-		return vn.canAct(e, t, n, i, a, r, s);
+		return kn.canAct(e, t, n, i, a, r, s);
 	}
 	static isSuppressed(e, t, n, i) {
 		return !1;
@@ -20803,10 +20803,10 @@ var Kn = class {
 		Z.applyStatus(e, t, n, i);
 	}
 	static handleHook(e, t) {
-		return kn.handleHook(e, t);
+		return Bn.handleHook(e, t);
 	}
 	static handleSquareHook(e, t, n, i, a) {
-		return kn.handleSquareHook(e, t, n, i, a);
+		return Bn.handleSquareHook(e, t, n, i, a);
 	}
 	static applyModifiers(e, t, n, i, a, r, s) {
 		const o = this.getModifiers(t, n, i, a), c = (t.statuses || []).some((e) => e.id === _.FROZEN || e.id === _.PETRIFIED), l = o.some((e) => e.bypassFrozen && e.bypassFrozen({
@@ -20841,7 +20841,7 @@ var Kn = class {
 		}
 		return E.filter((e) => {
 			const i = n[e.r][e.c];
-			return !i || !i.statuses?.some((e) => e.id === _.PETRIFIED) && (!!i.statuses?.some((e) => e.id === _.FLATTENED) || (i.color === t.color || !vn.isHidden(i, t.color, n, e.r, e.c)) && (i.color === t.color ? !(!i.statuses?.some((e) => e.id === _.FLATTENED) || i.stackedPiece) || d.some((t) => t.r === e.r && t.c === e.c) : !vn.isInvulnerable(i, t, n, e.r, e.c, r, s)));
+			return !i || !i.statuses?.some((e) => e.id === _.PETRIFIED) && (!!i.statuses?.some((e) => e.id === _.FLATTENED) || (i.color === t.color || !kn.isHidden(i, t.color, n, e.r, e.c)) && (i.color === t.color ? !(!i.statuses?.some((e) => e.id === _.FLATTENED) || i.stackedPiece) || d.some((t) => t.r === e.r && t.c === e.c) : !kn.isInvulnerable(i, t, n, e.r, e.c, r, s)));
 		});
 	}
 	static executePriceHooks(e, t) {
@@ -20865,7 +20865,7 @@ var Kn = class {
 		return Math.max(5, n.value);
 	}
 };
-const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
+const Fn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 	[
 		[-1, -1],
 		[-1, 1],
@@ -20887,7 +20887,7 @@ const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 			o += r, c += s;
 		}
 	});
-}, Fn = [
+}, wn = [
 	{
 		id: "BISHOP_REFRACTION",
 		name: "反射",
@@ -21218,9 +21218,9 @@ const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 		pieceType: d.BISHOP,
 		description: "被该棋子攻击控制范围覆盖的敌方棋子无法触发主动技能。",
 		hooks: {
-			onAfterMove: Hn,
-			onTurnStart: Hn,
-			onDeploy: Hn
+			onAfterMove: Fn,
+			onTurnStart: Fn,
+			onDeploy: Fn
 		}
 	},
 	{
@@ -21655,7 +21655,7 @@ const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 					for (; V.isValidPos(o, c);) {
 						const t = e[o][c];
 						if (t) {
-							t.color === i.color || t.type === d.KING || Bn.isSteady(t, e, o, c) || a.push({
+							t.color === i.color || t.type === d.KING || Hn.isSteady(t, e, o, c) || a.push({
 								pos: {
 									r: o,
 									c
@@ -21679,7 +21679,7 @@ const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 			execute: (e, t, n, i, a, r) => {
 				if (!a) return;
 				const s = e[a.r][a.c];
-				s && (Bn.isSteady(s, e, a.r, a.c) || (r({
+				s && (Hn.isSteady(s, e, a.r, a.c) || (r({
 					type: "PLAY_SOUND",
 					soundId: "WORMHOLE"
 				}), r({
@@ -21712,11 +21712,11 @@ const Hn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 		}
 	}
 ];
-var wn = class {
+var xn = class {
 	static resolve(e, t, n) {
 		const i = t.isAISimulation || !0 === globalThis.isAISimulation, a = [], r = Re.build(t.board, t.metadata);
 		if ("use_skill" === e.type && e.from && e.skillId) {
-			const n = t.board[e.from.r][e.from.c], i = Bn.getDefinition(e.skillId);
+			const n = t.board[e.from.r][e.from.c], i = Hn.getDefinition(e.skillId);
 			return n && Z.isSilenced(n, t.board, e.from.r, e.from.c) || n && i && i.activeSpec && i.activeSpec.execute(t.board, e.from.r, e.from.c, n, e.choice, (e) => a.push(e), {
 				board: t.board,
 				piece: n,
@@ -21734,14 +21734,14 @@ var wn = class {
 		if ("strike" === e.type) {
 			const e = t.board[s.r][s.c], n = t.board[o.r][o.c];
 			if (!e || !n || n.color === e.color) return a;
-			if (r.invulnerable.some((i) => !(i.pieceUid !== n.uid && !i.broadcast && !Bn.hasSkill(e, "GENERIC_FIREWALL")) && i.fn({
+			if (r.invulnerable.some((i) => !(i.pieceUid !== n.uid && !i.broadcast && !Hn.hasSkill(e, "GENERIC_FIREWALL")) && i.fn({
 				board: t.board,
 				piece: n,
 				r: o.r,
 				c: o.c,
 				metadata: t.metadata
 			}, e))) {
-				const e = "zh" === yn.getState().language || "tw" === yn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
+				const e = "zh" === Gn.getState().language || "tw" === Gn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
 				return a.push({
 					type: "PLAY_SOUND",
 					soundId: "SHIELD"
@@ -21841,7 +21841,7 @@ var wn = class {
 			nextTurn: e.turn === c ? l : c
 		}];
 	}
-}, xn = class {
+}, Wn = class {
 	static generateAllActions(e, t) {
 		const { board: n, turn: i, metadata: a, reserves: r, hasDeployedThisTurn: s } = e, o = Re.build(n, a), c = [], l = a.lockedActionUid;
 		if (!t && !s && !l) {
@@ -21860,9 +21860,9 @@ var wn = class {
 			if (s && s.color === i) {
 				if (l && s.uid !== l) continue;
 				if (!t && !Z.isSilenced(s, n, d, r)) {
-					const t = [...Bn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
+					const t = [...Hn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
 					for (const i of t) {
-						const t = Bn.getDefinition(i);
+						const t = Hn.getDefinition(i);
 						if (t && t.activeSpec) {
 							const a = t.activeSpec;
 							if (a.cooldownKey && (s.metadata?.[a.cooldownKey] || 0) > 0) continue;
@@ -21902,7 +21902,7 @@ var wn = class {
 						}
 					}
 				}
-				const E = oe(n, d, r, a, e.levelConstraints, o), u = Bn.getAllSkills(s).some((e) => P.REMOTE_STRIKE_SKILLS.includes(e)) || s.equippedItems && s.equippedItems.some((e) => P.REMOTE_STRIKE_ITEMS.includes(e.effectId));
+				const E = oe(n, d, r, a, e.levelConstraints, o), u = Hn.getAllSkills(s).some((e) => P.REMOTE_STRIKE_SKILLS.includes(e)) || s.equippedItems && s.equippedItems.some((e) => P.REMOTE_STRIKE_ITEMS.includes(e.effectId));
 				for (const e of E) {
 					const a = n[e.r][e.c], o = !(!a || a.color === i);
 					t && !o || (u && o && !Z.isSilenced(s, n, d, r) ? c.push({
@@ -21939,7 +21939,7 @@ var wn = class {
 		return c;
 	}
 };
-const Wn = {
+const Vn = {
 	[d.PAWN]: 100,
 	[d.KNIGHT]: 320,
 	[d.BISHOP]: 330,
@@ -21947,7 +21947,7 @@ const Wn = {
 	[d.QUEEN]: 900,
 	[d.KING]: 5e4
 };
-var Vn = class {
+var Qn = class {
 	static isCapture(e, t) {
 		if ("strike" === t.type) return !0;
 		if ("move" === t.type && t.from && t.to) {
@@ -21960,7 +21960,7 @@ var Vn = class {
 		if (!t.from || !t.to) return 0;
 		const n = e.board[t.from.r][t.from.c], i = e.board[t.to.r][t.to.c];
 		if (!n || !i) return 0;
-		const a = Wn[n.type] || 0, r = Wn[i.type] || 0, s = n.color === c ? l : c, o = e.metadata.cache ? s === c ? e.metadata.cache.whiteNetwork : e.metadata.cache.blackNetwork : void 0;
+		const a = Vn[n.type] || 0, r = Vn[i.type] || 0, s = n.color === c ? l : c, o = e.metadata.cache ? s === c ? e.metadata.cache.whiteNetwork : e.metadata.cache.blackNetwork : void 0;
 		let d = !1;
 		for (let c = 0; c < 8; c++) {
 			for (let n = 0; n < 8; n++) {
@@ -22004,7 +22004,7 @@ var Vn = class {
 	static isBadCapture(e, t) {
 		return ("move" === t.type || "strike" === t.type) && !!t.to && e.board[t.to.r][t.to.c]?.type !== d.KING && !this.isKingInCheck(e, e.turn) && this.SEE_Approx(e, t) < -50;
 	}
-}, Qn = class {
+}, Yn = class {
 	static evaluate(e, t) {
 		if (e.winner === l) return t === l ? 1e6 : -1e6;
 		if (e.winner === c) return t === c ? 1e6 : -1e6;
@@ -22013,7 +22013,7 @@ var Vn = class {
 		if (t === c && e.levelConstraints?.proxyKing) {
 			let e = !1, t = 0;
 			i.forEach((n) => n.forEach((n) => {
-				n && n.color === l && (n.type === d.KING || Bn.isProxyKing(n) ? e = !0 : t++);
+				n && n.color === l && (n.type === d.KING || Hn.isProxyKing(n) ? e = !0 : t++);
 			})), !e && t > 0 && (n += 8e4);
 		}
 		let r = null, s = null;
@@ -22050,13 +22050,13 @@ var Vn = class {
 			if (!e) return;
 			const a = e.color === l, r = a ? !m || m[t][n] : !u || u[t][n];
 			let s = 0;
-			const o = Bn.getModifiers(e, i, t, n).find((e) => e.pieceValueOverride)?.pieceValueOverride?.({
+			const o = Hn.getModifiers(e, i, t, n).find((e) => e.pieceValueOverride)?.pieceValueOverride?.({
 				board: i,
 				piece: e,
 				r: t,
 				c: n
 			});
-			s = void 0 !== o ? o : Wn[e.type] || 0;
+			s = void 0 !== o ? o : Vn[e.type] || 0;
 			const c = {
 				FROZEN: .8 * -s,
 				PETRIFIED: .9 * -s,
@@ -22067,8 +22067,8 @@ var Vn = class {
 				GRAVITY_LOCKED: -20,
 				OVERLOADED: 40
 			};
-			e.statuses?.forEach((e) => s += c[e.id] || 0), r || e.type === d.KING || (s *= .2), Bn.getAllSkills(e).forEach((e) => {
-				const t = Bn.getDefinition(e);
+			e.statuses?.forEach((e) => s += c[e.id] || 0), r || e.type === d.KING || (s *= .2), Hn.getAllSkills(e).forEach((e) => {
+				const t = Hn.getDefinition(e);
 				s += {
 					COMMON: 20,
 					RARE: 60,
@@ -22085,8 +22085,8 @@ var Vn = class {
 			}), a ? A += s : _ += s;
 		}));
 		const T = e.reserves;
-		if (T) for (const d of Object.keys(T[c])) _ += (T[c][d] || 0) * (Wn[d] || 0) * .8, A += (T[l][d] || 0) * (Wn[d] || 0) * .8;
-		n += A - _, n += 8 * (O - p), Vn.isKingInCheck(e, l) && (n -= 500), Vn.isKingInCheck(e, c) && (n += 500);
+		if (T) for (const d of Object.keys(T[c])) _ += (T[c][d] || 0) * (Vn[d] || 0) * .8, A += (T[l][d] || 0) * (Vn[d] || 0) * .8;
+		n += A - _, n += 8 * (O - p), Qn.isKingInCheck(e, l) && (n -= 500), Qn.isKingInCheck(e, c) && (n += 500);
 		const S = (e, t) => {
 			if (!e) return 0;
 			let n = 0;
@@ -22106,8 +22106,8 @@ var Vn = class {
 		return t === c ? -g : g;
 	}
 };
-Bn.register(Fn), Bn.register(Se), Bn.register(Le), Bn.register(ge), Bn.register(Ne), Bn.register(fe), Bn.register(Be), Bn.register(Fe), Bn.register(Ce);
-const Yn = new class {
+Hn.register(wn), Hn.register(Se), Hn.register(Le), Hn.register(ge), Hn.register(Ne), Hn.register(fe), Hn.register(Be), Hn.register(Fe), Hn.register(Ce);
+const qn = new class {
 	constructor() {
 		this.nodesVisited = 0, this.qNodesVisited = 0, this.prunedNodes = 0, this.startTime = 0, this.timeout = !1, this.thinkingColor = c, this.TIME_LIMIT = 1200, this.historyTable = new Int32Array(4096), this.killerMoves = [], this.ttCache = /* @__PURE__ */ new Map(), this.positionHistory = /* @__PURE__ */ new Map(), this.lastRootHash = null;
 	}
@@ -22124,7 +22124,7 @@ const Yn = new class {
 		this.positionHistory.size > 0 && null !== this.lastRootHash && !this.positionHistory.has(a) && this.positionHistory.clear(), this.lastRootHash = a;
 		const r = (this.positionHistory.get(a) ?? 0) + 1;
 		this.positionHistory.set(a, r), this.positionHistory.size > 300 && (this.positionHistory.clear(), this.positionHistory.set(a, 1));
-		const s = bn.fastCloneContext(e);
+		const s = Mn.fastCloneContext(e);
 		s.metadata.cache || (s.metadata.cache = Oe.recompute(s.board, s.metadata, s.turn, s.levelConstraints, !0)), e.turn;
 		let o = null, c = 0, l = 0;
 		this.thinkingColor;
@@ -22138,14 +22138,14 @@ const Yn = new class {
 			if (l = d, o = e.action || o, c = e.score, c > 4e4) break;
 		}
 		if (o && !this.timeout) {
-			const e = bn.fastCloneContext(s), t = this.makeMove(e, o), n = this.getHash(e);
+			const e = Mn.fastCloneContext(s), t = this.makeMove(e, o), n = this.getHash(e);
 			this.unmakeMove(e, t);
 			if ((this.positionHistory.get(n) ?? 0) >= 2) {
-				const e = xn.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
+				const e = Wn.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
 				this.sortActions(e, s, l, t);
 				let n = null;
 				for (const i of e) {
-					const e = bn.fastCloneContext(s), t = this.makeMove(e, i), a = this.getHash(e);
+					const e = Mn.fastCloneContext(s), t = this.makeMove(e, i), a = this.getHash(e);
 					if (this.unmakeMove(e, t), (this.positionHistory.get(a) ?? 0) < 2) {
 						n = i;
 						break;
@@ -22155,7 +22155,7 @@ const Yn = new class {
 			}
 		}
 		if (o && !this.validateIntentSafety(o, s)) {
-			const e = xn.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
+			const e = Wn.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
 			this.sortActions(e, s, l, t);
 			let n = null;
 			for (const i of e) if (this.validateIntentSafety(i, s)) {
@@ -22229,7 +22229,7 @@ const Yn = new class {
 			score: this.quiescence(e, n, i, a),
 			action: null
 		};
-		const d = Vn.isKingInCheck(e, e.turn);
+		const d = Qn.isKingInCheck(e, e.turn);
 		if (t >= 3 && !d) {
 			const s = e.turn;
 			e.turn = e.turn === c ? l : c;
@@ -22243,7 +22243,7 @@ const Yn = new class {
 				action: null
 			};
 		}
-		const E = xn.generateAllActions(e, !1);
+		const E = Wn.generateAllActions(e, !1);
 		if (0 === E.length) return {
 			score: a ? -2e4 : 2e4,
 			action: null
@@ -22256,7 +22256,7 @@ const Yn = new class {
 			const l = this.getHash(e);
 			this.positionHistory.set(l, (this.positionHistory.get(l) ?? 0) + 1);
 			let _ = 0;
-			const A = Vn.isCapture(e, s), p = o.turnSnapshot !== e.turn ? !a : a;
+			const A = Qn.isCapture(e, s), p = o.turnSnapshot !== e.turn ? !a : a;
 			t >= 3 && c >= 3 && !A && !d && "use_skill" !== s.type ? (_ = this.search(e, t - 2, n, i, p, r + 1).score, (a ? _ > n : _ < i) && (_ = this.search(e, t - 1, n, i, p, r + 1).score)) : _ = this.search(e, t - 1, n, i, p, r + 1).score;
 			const O = this.positionHistory.get(l) ?? 1;
 			if (O <= 1 ? this.positionHistory.delete(l) : this.positionHistory.set(l, O - 1), this.unmakeMove(e, o), this.timeout) break;
@@ -22285,8 +22285,8 @@ const Yn = new class {
 		};
 	}
 	quiescence(e, t, n, i) {
-		if (this.qNodesVisited++, this.checkTimeout() || e.winner) return Qn.evaluate(e, this.thinkingColor);
-		const a = Qn.evaluate(e, this.thinkingColor);
+		if (this.qNodesVisited++, this.checkTimeout() || e.winner) return Yn.evaluate(e, this.thinkingColor);
+		const a = Yn.evaluate(e, this.thinkingColor);
 		if (i) {
 			if (a >= n) return n;
 			t < a && (t = a);
@@ -22294,12 +22294,12 @@ const Yn = new class {
 			if (a <= t) return t;
 			n > a && (n = a);
 		}
-		const r = xn.generateAllActions(e, !0);
+		const r = Wn.generateAllActions(e, !0);
 		if (this.sortActions(r, e, 0), 0 === r.length) return a;
 		if (i) {
 			let i = a;
 			for (const a of r) {
-				if (Vn.isBadCapture(e, a)) continue;
+				if (Qn.isBadCapture(e, a)) continue;
 				const r = this.makeMove(e, a);
 				if (r?.__invalidAction) continue;
 				const s = r.turnSnapshot === e.turn, o = this.quiescence(e, t, n, s);
@@ -22310,7 +22310,7 @@ const Yn = new class {
 		{
 			let i = a;
 			for (const a of r) {
-				if (Vn.isBadCapture(e, a)) continue;
+				if (Qn.isBadCapture(e, a)) continue;
 				const r = this.makeMove(e, a);
 				if (r?.__invalidAction) continue;
 				const s = r.turnSnapshot !== e.turn, o = this.quiescence(e, t, n, s);
@@ -22322,15 +22322,15 @@ const Yn = new class {
 	makeMove(e, t) {
 		const n = t.from && e.board[t.from.r][t.from.c] || void 0;
 		try {
-			const i = wn.resolve(t, e);
-			return Dn.simulateAIActionWithUndo(i, e, n);
-		} catch (qn) {
-			if (qn.message?.startsWith("INVALID_DEPLOY_INTENT")) return { __invalidAction: !0 };
-			throw qn;
+			const i = xn.resolve(t, e);
+			return bn.simulateAIActionWithUndo(i, e, n);
+		} catch (zn) {
+			if (zn.message?.startsWith("INVALID_DEPLOY_INTENT")) return { __invalidAction: !0 };
+			throw zn;
 		}
 	}
 	unmakeMove(e, t) {
-		Dn.undo(e, t);
+		bn.undo(e, t);
 	}
 	storeKillerAndHistory(e, t) {
 		if (!e.from) return;
@@ -22352,7 +22352,7 @@ const Yn = new class {
 			if ("use_skill" === e.type) return 15e5;
 			if ("strike" === e.type || "move" === e.type && e.from && e.to && t.board[e.to.r][e.to.c]) {
 				const n = t.board[e.to.r][e.to.c], i = e.from ? t.board[e.from.r][e.from.c] : null;
-				if (n && i && n.color !== i.color) return 10 * (Wn[n.type] || 0) - (Wn[i.type] || 0) + 1e6;
+				if (n && i && n.color !== i.color) return 10 * (Vn[n.type] || 0) - (Vn[i.type] || 0) + 1e6;
 			}
 			if (e.from && ("move" === e.type || "swap" === e.type)) {
 				if (r[0] && r[0].fromR === e.from.r && r[0].toR === e.to.r && r[0].toC === e.to.c) return 9e5;
@@ -22391,7 +22391,7 @@ const Yn = new class {
 		return !0;
 	}
 	generateEmergencyEscapeIntent(e) {
-		const t = xn.generateAllActions(e, !1).filter((t) => this.validateIntentSafety(t, e));
+		const t = Wn.generateAllActions(e, !1).filter((t) => this.validateIntentSafety(t, e));
 		if (t.length > 0) return t[0];
 		for (let n = 0; n < 8; n++) for (let t = 0; t < 8; t++) {
 			const i = e.board[n][t];
@@ -22418,7 +22418,7 @@ const Yn = new class {
 }();
 self.onmessage = async (e) => {
 	try {
-		const { state: t, difficulty: n } = e.data, i = await Yn.computeMove(t, n);
+		const { state: t, difficulty: n } = e.data, i = await qn.computeMove(t, n);
 		self.postMessage({
 			type: "SUCCESS",
 			action: i
