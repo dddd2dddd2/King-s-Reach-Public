@@ -17,18 +17,18 @@ async function e(e = {}) {
 			throw new Error(r.status + " : " + r.url);
 		};
 	}
-	var d, c, m, h, f, p, v, w, g, y, E, k, b, _, F, T = function() {}.bind(), D = function() {}.bind(), P = !1, S = !1;
+	var d, c, m, f, h, p, v, w, g, y, E, k, b, _, F, T = function() {}.bind(), D = function() {}.bind(), P = !1, S = !1;
 	function A() {
-		var e = fr.buffer;
-		f = new Int8Array(e), v = new Int16Array(e), p = new Uint8Array(e), w = new Uint16Array(e), g = new Int32Array(e), y = new Uint32Array(e), E = new Float32Array(e), k = new Float64Array(e), b = new BigInt64Array(e), _ = new BigUint64Array(e);
+		var e = hr.buffer;
+		h = new Int8Array(e), v = new Int16Array(e), p = new Uint8Array(e), w = new Uint16Array(e), g = new Int32Array(e), y = new Uint32Array(e), E = new Float32Array(e), k = new Float64Array(e), b = new BigInt64Array(e), _ = new BigUint64Array(e);
 	}
 	function C(e) {
 		r.onAbort?.(e), D(e = "Aborted(" + e + ")"), P = !0, e += ". Build with -sASSERTIONS for more info.";
 		var t = new WebAssembly.RuntimeError(e);
-		throw h?.(t), t;
+		throw f?.(t), t;
 	}
 	function R() {
-		return r.locateFile ? (e = "ai_engine.wasm", r.locateFile ? r.locateFile(e, u) : u + e) : new URL("/King-s-Reach-Public/assets/ai_engine-C4dB-a7U.wasm", "" + import.meta.url).href;
+		return r.locateFile ? (e = "ai_engine.wasm", r.locateFile ? r.locateFile(e, u) : u + e) : new URL("/Users/HuiXu/AppData/Local/Programs/@codebufffreebuff-desktop/resources/git/King-s-Reach-Public/assets/ai_engine-C4dB-a7U.wasm", "" + import.meta.url).href;
 		var e;
 	}
 	async function x(e) {
@@ -66,7 +66,7 @@ async function e(e = {}) {
 	}
 	var $ = (e) => {
 		for (; e.length > 0;) e.shift()(r);
-	}, B = [], z = (e) => B.push(e), W = [], O = (e) => W.push(e), j = !0, I = () => hr();
+	}, B = [], z = (e) => B.push(e), W = [], O = (e) => W.push(e), j = !0, I = () => fr();
 	class L {
 		constructor(e) {
 			this.excPtr = e, this.ptr = e - 24;
@@ -84,16 +84,16 @@ async function e(e = {}) {
 			return y[this.ptr + 8 >> 2];
 		}
 		set_caught(e) {
-			e = e ? 1 : 0, f[this.ptr + 12] = e;
+			e = e ? 1 : 0, h[this.ptr + 12] = e;
 		}
 		get_caught() {
-			return 0 != f[this.ptr + 12];
+			return 0 != h[this.ptr + 12];
 		}
 		set_rethrown(e) {
-			e = e ? 1 : 0, f[this.ptr + 13] = e;
+			e = e ? 1 : 0, h[this.ptr + 13] = e;
 		}
 		get_rethrown() {
-			return 0 != f[this.ptr + 13];
+			return 0 != h[this.ptr + 13];
 		}
 		init(e, r) {
 			this.set_adjusted_ptr(0), this.set_type(e), this.set_destructor(r);
@@ -133,7 +133,7 @@ async function e(e = {}) {
 	}
 	var Y = (e, r, t) => {
 		switch (r) {
-			case 1: return t ? (e) => f[e] : (e) => p[e];
+			case 1: return t ? (e) => h[e] : (e) => p[e];
 			case 2: return t ? (e) => v[e >> 1] : (e) => w[e >> 1];
 			case 4: return t ? (e) => g[e >> 2] : (e) => y[e >> 2];
 			case 8: return t ? (e) => b[e >> 3] : (e) => _[e >> 3];
@@ -210,11 +210,11 @@ async function e(e = {}) {
 			ae,
 			d.fromWireType.bind(d),
 			c?.toWireType.bind(c)
-		], h = 2; h < i; ++h) {
-			var f = r[h];
-			m.push(f.toWireType.bind(f));
+		], f = 2; f < i; ++f) {
+			var h = r[f];
+			m.push(h.toWireType.bind(h));
 		}
-		if (!l) for (h = s ? 1 : 2; h < r.length; ++h) null !== r[h].destructorFunction && m.push(r[h].destructorFunction);
+		if (!l) for (f = s ? 1 : 2; f < r.length; ++f) null !== r[f].destructorFunction && m.push(r[f].destructorFunction);
 		return oe(e, function(e, r, t, n) {
 			var o = ie(e), a = e.length - 2, i = [], s = ["fn"];
 			r && s.push("thisWired");
@@ -237,8 +237,8 @@ async function e(e = {}) {
 			}
 			if (u += (t || n ? "var rv = " : "") + `invoker(${s});\n`, o) u += "runDestructors(destructors);\n";
 			else for (l = r ? 1 : 2; l < e.length; ++l) {
-				var h = 1 === l ? "thisWired" : "arg" + (l - 2) + "Wired";
-				null !== e[l].destructorFunction && (u += `${h}_dtor(${h});\n`, c.push(`${h}_dtor`));
+				var f = 1 === l ? "thisWired" : "arg" + (l - 2) + "Wired";
+				null !== e[l].destructorFunction && (u += `${f}_dtor(${f});\n`, c.push(`${f}_dtor`));
 			}
 			return t && (u += "var ret = fromRetWire(rv);\nreturn ret;\n"), u += "}\n", new Function(c, u);
 		}(r, s, u, a)(...m));
@@ -261,8 +261,8 @@ async function e(e = {}) {
 		var n, o, a = ((o = ce[n = r]) || (ce[n] = o = pr.get(n)), o);
 		return "function" != typeof a && G(`unknown function pointer with signature ${e}: ${r}`), a;
 	};
-	class he extends Error {}
-	var fe = (e) => {
+	class fe extends Error {}
+	var he = (e) => {
 		var r = ur(e), t = U(r);
 		return sr(r), t;
 	}, pe = (e, r, t, n) => {
@@ -347,7 +347,7 @@ async function e(e = {}) {
 		return r;
 	}, Ae = 0, Ce = [], Re = (e, r) => {
 		var t = H[e];
-		return void 0 === t && G(`${r} has unknown type ${fe(e)}`), t;
+		return void 0 === t && G(`${r} has unknown type ${he(e)}`), t;
 	}, xe = (e, r, t) => {
 		var n = [], o = e(n, t);
 		return n.length && (y[r >> 2] = ee.toHandle(n)), o;
@@ -374,9 +374,9 @@ async function e(e = {}) {
 			Be(r);
 		}
 	}, Ie = () => performance.now(), Le = (e, r) => Math.ceil(e / r) * r, Ue = (e) => {
-		var r = (e - fr.buffer.byteLength + 65535) / 65536 | 0;
+		var r = (e - hr.buffer.byteLength + 65535) / 65536 | 0;
 		try {
-			return fr.grow(r), A(), 1;
+			return hr.grow(r), A(), 1;
 		} catch (t) {}
 	}, Ve = {}, He = () => {
 		if (!He.strings) {
@@ -691,7 +691,7 @@ async function e(e = {}) {
 				return i;
 			},
 			write(e, r, t, n, o, a) {
-				if (r.buffer === f.buffer && (a = !1), !n) return 0;
+				if (r.buffer === h.buffer && (a = !1), !n) return 0;
 				var i = e.node;
 				if (i.mtime = i.ctime = Date.now(), r.subarray && (!i.contents || i.contents.subarray)) {
 					if (a) return i.contents = r.subarray(t, t + n), i.usedBytes = n, n;
@@ -710,9 +710,9 @@ async function e(e = {}) {
 			mmap(e, r, t, n, o) {
 				if (!ar.isFile(e.node.mode)) throw new ar.ErrnoError(43);
 				var a, i, s = e.node.contents;
-				if (2 & o || !s || s.buffer !== f.buffer) {
+				if (2 & o || !s || s.buffer !== h.buffer) {
 					if (i = !0, !(a = Qe())) throw new ar.ErrnoError(48);
-					s && ((t > 0 || t + r < s.length) && (s = s.subarray ? s.subarray(t, t + r) : Array.prototype.slice.call(s, t, t + r)), f.set(s, a));
+					s && ((t > 0 || t + r < s.length) && (s = s.subarray ? s.subarray(t, t + r) : Array.prototype.slice.call(s, t, t + r)), h.set(s, a));
 				} else i = !1, a = s.byteOffset;
 				return {
 					ptr: a,
@@ -1096,19 +1096,19 @@ async function e(e = {}) {
 			if ("." !== (c = Ge.relative(r, n)).charAt(0)) throw new ar.ErrnoError(55);
 			try {
 				u = ar.lookupNode(t, i);
-			} catch (f) {}
+			} catch (h) {}
 			if (d !== u) {
-				var m = ar.isDir(d.mode), h = ar.mayDelete(l, a, m);
-				if (h) throw new ar.ErrnoError(h);
-				if (h = u ? ar.mayDelete(t, i, m) : ar.mayCreate(t, i)) throw new ar.ErrnoError(h);
+				var m = ar.isDir(d.mode), f = ar.mayDelete(l, a, m);
+				if (f) throw new ar.ErrnoError(f);
+				if (f = u ? ar.mayDelete(t, i, m) : ar.mayCreate(t, i)) throw new ar.ErrnoError(f);
 				if (!l.node_ops.rename) throw new ar.ErrnoError(63);
 				if (ar.isMountpoint(d) || u && ar.isMountpoint(u)) throw new ar.ErrnoError(10);
-				if (t !== l && (h = ar.nodePermissions(l, "w"))) throw new ar.ErrnoError(h);
+				if (t !== l && (f = ar.nodePermissions(l, "w"))) throw new ar.ErrnoError(f);
 				ar.hashRemoveNode(d);
 				try {
 					l.node_ops.rename(d, t, i), d.parent = t;
-				} catch (f) {
-					throw f;
+				} catch (h) {
+					throw h;
 				} finally {
 					ar.hashAddNode(d);
 				}
@@ -1548,7 +1548,7 @@ async function e(e = {}) {
 				ar.forceLoadFile(l);
 				var a = Qe();
 				if (!a) throw new ar.ErrnoError(48);
-				return d(e, f, a, r, t), {
+				return d(e, h, a, r, t), {
 					ptr: a,
 					allocated: !0
 				};
@@ -1583,7 +1583,7 @@ async function e(e = {}) {
 		varargs: void 0,
 		getStr: (e) => ke(e)
 	};
-	var sr, lr, ur, dr, cr, mr, hr, fr, pr, vr = (e) => r["_" + e], wr = (e) => mr(e), gr = (e, r, t, n, o) => {
+	var sr, lr, ur, dr, cr, mr, fr, hr, pr, vr = (e) => r["_" + e], wr = (e) => mr(e), gr = (e, r, t, n, o) => {
 		var a = {
 			string: (e) => {
 				var r = 0;
@@ -1594,7 +1594,7 @@ async function e(e = {}) {
 			},
 			array: (e) => {
 				var r, t, n = wr(e.length);
-				return r = e, t = n, f.set(r, t), n;
+				return r = e, t = n, h.set(r, t), n;
 			}
 		};
 		var i = vr(e), s = [], l = 0;
@@ -1677,7 +1677,7 @@ async function e(e = {}) {
 					var t = [], n = {};
 					throw r.forEach(function e(r) {
 						n[r] || H[r] || (q[r] ? q[r].forEach(e) : (t.push(r), n[r] = !0));
-					}), new he(`${e}: ` + t.map(fe).join([", "]));
+					}), new fe(`${e}: ` + t.map(he).join([", "]));
 				})(`Cannot call ${e} due to unbound types`, u);
 			}, t - 1), ((e, r, t) => {
 				function n(r) {
@@ -1728,7 +1728,7 @@ async function e(e = {}) {
 			][r];
 			function o(e) {
 				var r = y[e >> 2], t = y[e + 4 >> 2];
-				return new n(f.buffer, t, r);
+				return new n(h.buffer, t, r);
 			}
 			K(e, {
 				name: t = U(t),
@@ -1885,7 +1885,7 @@ async function e(e = {}) {
 					for (var o = 0, a = 0; a < t; a++) {
 						var i = y[r >> 2], s = y[r + 4 >> 2];
 						r += 8;
-						var l = ar.read(e, f, i, s, n);
+						var l = ar.read(e, h, i, s, n);
 						if (l < 0) return -1;
 						if (o += l, l < s) break;
 						void 0 !== n && (n += l);
@@ -1916,7 +1916,7 @@ async function e(e = {}) {
 					for (var o = 0, a = 0; a < t; a++) {
 						var i = y[r >> 2], s = y[r + 4 >> 2];
 						r += 8;
-						var l = ar.write(e, f, i, s, n);
+						var l = ar.write(e, h, i, s, n);
 						if (l < 0) return -1;
 						if (o += l, l < s) break;
 						void 0 !== n && (n += l);
@@ -1934,7 +1934,7 @@ async function e(e = {}) {
 	var Er = await async function() {
 		function e(e, r) {
 			return function(e) {
-				sr = e.K, lr = e.L, ur = e.M, dr = e.N, cr = e.P, mr = e.Q, hr = e.R, fr = e.I, pr = e.O;
+				sr = e.K, lr = e.L, ur = e.M, dr = e.N, cr = e.P, mr = e.Q, fr = e.R, hr = e.I, pr = e.O;
 			}(Er = e.exports), A(), Er;
 		}
 		var t = { a: yr };
@@ -1958,7 +1958,7 @@ async function e(e = {}) {
 			setTimeout(() => r.setStatus(""), 1), t();
 		}, 1)) : t());
 	}(), S ? r : new Promise((e, r) => {
-		m = e, h = r;
+		m = e, f = r;
 	});
 }
 export { e as default };
