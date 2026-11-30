@@ -137,6 +137,11 @@ public class OrientationPlugin: Plugin {
     finish: @escaping (String?) -> Void
   ) {
     guard let desired = mask else {
+      // Auto must also tell iOS 16 to re-read the now-wide-open mask, otherwise
+      // a no-scene shell can stay in the old orientation until it is moved.
+      if #available(iOS 16.0, *) {
+        root.setNeedsUpdateOfSupportedInterfaceOrientations()
+      }
       UIViewController.attemptRotationToDeviceOrientation()
       finish(nil)
       return

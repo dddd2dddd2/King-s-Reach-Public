@@ -1,4 +1,4 @@
-import { c as t } from "./tsAi.worker-DUbTJzC0.js";
+import { c as t } from "./tsAi.worker-B2gB6i9d.js";
 const r = {
 	async vibrate(r) {
 		try {

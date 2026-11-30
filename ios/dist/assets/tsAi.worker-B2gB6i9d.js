@@ -541,7 +541,7 @@ var oe = class {
 		if (a?.squares) {
 			const r = `${n},${i}`, s = a.squares[r];
 			if (s) for (const o of s) {
-				const r = Xn.getDefinition(o.id);
+				const r = jn.getDefinition(o.id);
 				if (r?.modifiers?.squareBlockMovement) return r.modifiers.squareBlockMovement({
 					board: e,
 					piece: t,
@@ -703,7 +703,7 @@ var oe = class {
 		const r = e[t][n];
 		if (!r) return [];
 		const s = he.isNetworked(i || { squares: {} }, r.color, t, n), o = i?.cache ? r.color === l ? i.cache.whiteNetwork : i.cache.blackNetwork : void 0;
-		if (!zn.canAct(r, s, e, t, n, i, o)) return [];
+		if (!Zn.canAct(r, s, e, t, n, i, o)) return [];
 		let c = this.getPseudoLegalMoves(e, t, n, i, o, a);
 		return a ? (c = c.filter((t) => !a.squareBlock.some((n) => null === n.pieceUid ? n.r === t.r && n.c === t.c : n.fn({
 			board: e,
@@ -715,8 +715,8 @@ var oe = class {
 			const n = e[t.r][t.c];
 			if (!n) return !0;
 			if (n.color !== r.color) {
-				if (zn.isHidden(n, r.color, e, t.r, t.c)) return !1;
-				if (a.invulnerable.some((a) => !(a.pieceUid !== n.uid && !a.broadcast && !Xn.hasSkill(r, "GENERIC_FIREWALL")) && a.fn({
+				if (Zn.isHidden(n, r.color, e, t.r, t.c)) return !1;
+				if (a.invulnerable.some((a) => !(a.pieceUid !== n.uid && !a.broadcast && !jn.hasSkill(r, "GENERIC_FIREWALL")) && a.fn({
 					board: e,
 					piece: n,
 					r: t.r,
@@ -726,7 +726,7 @@ var oe = class {
 				}, r))) return !1;
 			}
 			return !0;
-		})) : (i && (c = c.filter((t) => !qn.globalSquareBlockMods.some((n) => null === n.piece ? n.r === t.r && n.c === t.c : n.fn({
+		})) : (i && (c = c.filter((t) => !zn.globalSquareBlockMods.some((n) => null === n.piece ? n.r === t.r && n.c === t.c : n.fn({
 			board: e,
 			piece: r,
 			r: t.r,
@@ -736,8 +736,8 @@ var oe = class {
 			const n = e[t.r][t.c];
 			if (!n) return !0;
 			if (n.color !== r.color) {
-				if (zn.isHidden(n, r.color, e, t.r, t.c)) return !1;
-				if (zn.isInvulnerable(n, r, e, t.r, t.c, i, o)) return !1;
+				if (Zn.isHidden(n, r.color, e, t.r, t.c)) return !1;
+				if (Zn.isInvulnerable(n, r, e, t.r, t.c, i, o)) return !1;
 			}
 			return !0;
 		})), c.map((e) => ({ ...e }));
@@ -753,7 +753,7 @@ function le(e, t, n, i) {
 	}(e, t, n, i), r = [];
 	for (let s = 0; s < 8; s++) for (let i = 0; i < 8; i++) {
 		const o = n?.squares?.[`${s},${i}`]?.some((a) => {
-			const r = Xn.getDefinition(a.id);
+			const r = jn.getDefinition(a.id);
 			if (!r || !r.modifiers) return !1;
 			const o = {
 				color: t,
@@ -791,7 +791,7 @@ function de(e, t, n, i, a) {
 	if (a?.squares) {
 		const r = `${n},${i}`, s = a.squares[r];
 		if (s) for (const o of s) {
-			const r = Xn.getDefinition(o.id);
+			const r = jn.getDefinition(o.id);
 			if (r?.modifiers?.squareBlockMovement) return r.modifiers.squareBlockMovement({
 				board: e,
 				piece: t,
@@ -809,7 +809,7 @@ function Ee(e, t, n, i) {
 	for (let l = 0; l < 8; l++) for (let n = 0; n < 8; n++) {
 		const i = e[l][n];
 		if (i && i.color === t) {
-			const t = Xn.getModifiers(i, e, l, n);
+			const t = jn.getModifiers(i, e, l, n);
 			for (const a of t) a.globalNetworkDirection && "FORWARD" === a.globalNetworkDirection({
 				board: e,
 				piece: i,
@@ -841,7 +841,7 @@ function Ee(e, t, n, i) {
 		for (let o = 0; o < 8; o++) for (let r = 0; r < 8; r++) {
 			const c = e[o][r], d = c?.statuses?.some((e) => e.networkOwnerOverride === t);
 			if (c && (c.color === t || d)) {
-				const d = Xn.getModifiers(c, e, o, r);
+				const d = jn.getModifiers(c, e, o, r);
 				let u = c.color === t && c.type === E.KING || d.some((t) => t.proxyKing?.({
 					board: e,
 					piece: c,
@@ -854,7 +854,7 @@ function Ee(e, t, n, i) {
 					c: r
 				}));
 				if (s && c.color === l) {
-					const e = c.skills.some((e) => "LEGENDARY" === Xn.getDefinition(e)?.tier) || c.equippedItems?.some((e) => "LEGENDARY" === e.tier);
+					const e = c.skills.some((e) => "LEGENDARY" === jn.getDefinition(e)?.tier) || c.equippedItems?.some((e) => "LEGENDARY" === e.tier);
 					(c.level >= 3 || e) && (u = !0);
 				}
 				u && (n[o][r] = !0, i[o][r] = 0, a.push({
@@ -867,7 +867,7 @@ function Ee(e, t, n, i) {
 		let m = 0;
 		for (; m < o.length;) {
 			const { r: E, c: _ } = o[m++], p = e[E][_], O = r[E][_], h = p.statuses?.some((e) => e.id === A.FROZEN || e.id === A.PETRIFIED), R = _e(e, E, _, n, u);
-			Xn.getModifiers(p, e, E, _).forEach((t) => {
+			jn.getModifiers(p, e, E, _).forEach((t) => {
 				t.networkRange && R.push(...t.networkRange({
 					board: e,
 					piece: p,
@@ -890,7 +890,7 @@ function Ee(e, t, n, i) {
 	})(e, t, a, r, s, o, c, u, m, _, 0, n);
 	else for (let l = 0; l < 8; l++) for (let i = 0; i < 8; i++) {
 		const o = e[l][i], c = o?.statuses?.some((e) => e.networkOwnerOverride === t);
-		o && (o.color === t || c) && (o.color === t && o.type === E.KING || Xn.hasModifier(o, "networkSource")) && (me(e, l, i, a, n).forEach((e) => r[e.r][e.c] = !0), _e(e, l, i, a, n).forEach((e) => s[e.r][e.c] = !0));
+		o && (o.color === t || c) && (o.color === t && o.type === E.KING || jn.hasModifier(o, "networkSource")) && (me(e, l, i, a, n).forEach((e) => r[e.r][e.c] = !0), _e(e, l, i, a, n).forEach((e) => s[e.r][e.c] = !0));
 	}
 	return function(e, t, n, i, a) {
 		const r = /* @__PURE__ */ new Set(), s = {
@@ -905,7 +905,7 @@ function Ee(e, t, n, i) {
 		for (let c = 0; c < 8; c++) for (let l = 0; l < 8; l++) {
 			const d = e[c][l];
 			if (d && d.color === t) {
-				const t = Xn.getModifiers(d, e, c, l);
+				const t = jn.getModifiers(d, e, c, l);
 				for (const r of t) if (r.alwaysNetworked) {
 					const t = r.alwaysNetworked({
 						board: e,
@@ -928,7 +928,7 @@ function Ee(e, t, n, i) {
 					r: c,
 					c: l
 				}), n[c][l]) {
-					const e = Xn.getAllSkills(d);
+					const e = jn.getAllSkills(d);
 					(e.includes("PAWN_SWARM") || e.includes("GENERIC_HIVE_KERNEL")) && r.add(d.type);
 				}
 				d.equippedItems?.some((e) => "EQ_SWARM_INTELLIGENCE" === e.effectId) && (o = !0);
@@ -1014,10 +1014,10 @@ function me(e, t, n, i, a) {
 }
 function _e(e, t, n, i, a) {
 	const r = e[t][n];
-	return r ? r.type !== E.KING && r.statuses?.some((e) => e.id === A.FROZEN || e.id === A.PETRIFIED) && !Xn.hasModifier(r, "networkSource") ? [] : Ae(e, r, t, n, ue(e, r, t, n, a), i, a) : [];
+	return r ? r.type !== E.KING && r.statuses?.some((e) => e.id === A.FROZEN || e.id === A.PETRIFIED) && !jn.hasModifier(r, "networkSource") ? [] : Ae(e, r, t, n, ue(e, r, t, n, a), i, a) : [];
 }
 function Ae(e, t, n, i, a, r, s) {
-	const o = Xn.getModifiers(t, e, n, i);
+	const o = jn.getModifiers(t, e, n, i);
 	let c = [...a];
 	for (const l of o) l.movement && (c = l.movement({
 		board: e,
@@ -1052,7 +1052,7 @@ function pe(e, t) {
 }
 function Oe(e, t, n) {
 	const i = `${e},${t}`, a = n.squares?.[i] || [];
-	for (const r of a) if (Xn.getDefinition(r.id)?.modifiers?.squareBlockMovement?.({
+	for (const r of a) if (jn.getDefinition(r.id)?.modifiers?.squareBlockMovement?.({
 		board: [],
 		piece: null,
 		r: e,
@@ -1063,7 +1063,7 @@ function Oe(e, t, n) {
 }
 var he = class {
 	static recompute(e, t, n, i, a = !1) {
-		qn.build(e, t);
+		zn.build(e, t);
 		const r = Ee(e, l, t, i), s = Ee(e, d, t, i), o = this.filterVisibility(e, l, r.networked, t), c = this.filterVisibility(e, d, s.networked, t);
 		this.projectActiveSkillThreats(e, t, l, o), this.projectActiveSkillThreats(e, t, d, c);
 		const u = c.map((e) => e.map((e) => e ? 1 : 0)), m = {
@@ -1099,7 +1099,7 @@ var he = class {
 		for (let d = 0; d < 8; d++) {
 			for (let t = 0; t < 8; t++) {
 				const i = e[d][t];
-				if (i && i.color === n && (i.type === E.KING || Xn.isProxyKing(i)) && (n === l ? c : o)[d][t]) {
+				if (i && i.color === n && (i.type === E.KING || jn.isProxyKing(i)) && (n === l ? c : o)[d][t]) {
 					A = !0;
 					break;
 				}
@@ -1117,7 +1117,7 @@ var he = class {
 				break;
 			}
 			const i = e.type;
-			if (i === E.KING || i === E.QUEEN || i === E.ROOK || i === E.BISHOP || Xn.isProxyKing(e) || Xn.hasModifier(e, "networkSource") || Xn.hasModifier(e, "networkRange") || Xn.hasModifier(e, "alwaysNetworked") || this.pieceHasLethalSkill(e) || n.globalJamming && n.globalJamming > 0) {
+			if (i === E.KING || i === E.QUEEN || i === E.ROOK || i === E.BISHOP || jn.isProxyKing(e) || jn.hasModifier(e, "networkSource") || jn.hasModifier(e, "networkRange") || jn.hasModifier(e, "alwaysNetworked") || this.pieceHasLethalSkill(e) || n.globalJamming && n.globalJamming > 0) {
 				s = !1;
 				break;
 			}
@@ -1127,7 +1127,7 @@ var he = class {
 			for (let e = 0; e < 8; e++) {
 				for (let n = 0; n < 8; n++) {
 					const a = t[e][n];
-					if (a && a.color === i && Xn.hasModifier(a, "networkRange")) {
+					if (a && a.color === i && jn.hasModifier(a, "networkRange")) {
 						s = !1;
 						break;
 					}
@@ -1185,7 +1185,7 @@ var he = class {
 		let c = !1;
 		for (let d = 0; d < 8; d++) for (let e = 0; e < 8; e++) {
 			const n = t[d][e];
-			if (n && n.color === i && (n.type === E.KING || Xn.isProxyKing(n)) && (i === l ? o.blackControl : o.whiteControl)[d][e]) {
+			if (n && n.color === i && (n.type === E.KING || jn.isProxyKing(n)) && (i === l ? o.blackControl : o.whiteControl)[d][e]) {
 				c = !0;
 				break;
 			}
@@ -1196,9 +1196,9 @@ var he = class {
 		for (let a = 0; a < 8; a++) for (let r = 0; r < 8; r++) {
 			const s = e[a][r];
 			if (!s || s.color !== n) continue;
-			const o = [...Xn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
+			const o = [...jn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
 			for (const n of o) {
-				const o = Xn.getDefinition(n);
+				const o = jn.getDefinition(n);
 				if (!o?.activeSpec || !o.aiThreat || "NONE" === o.aiThreat.level) continue;
 				const c = o.activeSpec;
 				if (!c.getAlternatives) continue;
@@ -1217,9 +1217,9 @@ var he = class {
 		}
 	}
 	static pieceHasLethalSkill(e) {
-		const t = [...Xn.getAllSkills(e) || [], ...e.equippedItems?.map((e) => e.effectId) || []];
+		const t = [...jn.getAllSkills(e) || [], ...e.equippedItems?.map((e) => e.effectId) || []];
 		for (const n of t) {
-			const e = Xn.getDefinition(n);
+			const e = jn.getDefinition(n);
 			if (e?.aiThreat?.level && "NONE" !== e.aiThreat.level && e?.activeSpec?.getAlternatives) return !0;
 		}
 		return !1;
@@ -1235,11 +1235,11 @@ var he = class {
 		const s = Array(8).fill(null).map(() => Array(8).fill(!1));
 		return e.forEach((a, o) => a.forEach((a, c) => {
 			if (a && a.color === t) {
-				if (!n[o][c] && a.type !== E.KING && !Xn.isProxyKing(a)) return;
+				if (!n[o][c] && a.type !== E.KING && !jn.isProxyKing(a)) return;
 				const t = a.statuses?.some((e) => e.id === A.ENCRYPTED), l = r.some((e) => Math.max(Math.abs(e.r - o), Math.abs(e.c - c)) <= 2);
 				if (t && !l) return;
 				const d = me(e, o, c, n, i);
-				Xn.getModifiers(a, e, o, c).forEach((t) => {
+				jn.getModifiers(a, e, o, c).forEach((t) => {
 					t.networkRange && d.push(...t.networkRange({
 						board: e,
 						piece: a,
@@ -1296,7 +1296,7 @@ var he = class {
 				break;
 			}
 			const i = e.type;
-			if (i === E.KING || i === E.QUEEN || i === E.ROOK || i === E.BISHOP || Xn.isProxyKing(e) || Xn.hasModifier(e, "networkSource") || Xn.hasModifier(e, "networkRange") || Xn.hasModifier(e, "alwaysNetworked") || n.globalJamming && n.globalJamming > 0) {
+			if (i === E.KING || i === E.QUEEN || i === E.ROOK || i === E.BISHOP || jn.isProxyKing(e) || jn.hasModifier(e, "networkSource") || jn.hasModifier(e, "networkRange") || jn.hasModifier(e, "alwaysNetworked") || n.globalJamming && n.globalJamming > 0) {
 				d = !1;
 				break;
 			}
@@ -1306,7 +1306,7 @@ var he = class {
 			for (let e = 0; e < 8; e++) {
 				for (let n = 0; n < 8; n++) {
 					const a = t[e][n];
-					if (a && a.color === i && Xn.hasModifier(a, "networkRange")) {
+					if (a && a.color === i && jn.hasModifier(a, "networkRange")) {
 						d = !1;
 						break;
 					}
@@ -1323,7 +1323,7 @@ var he = class {
 			movement: [],
 			invulnerable: [],
 			squareBlock: []
-		}, i = Wn.getActivePieces(e);
+		}, i = Vn.getActivePieces(e);
 		for (const { piece: a, r, c: s } of i) {
 			if (!a.uid) continue;
 			const t = j.getModifiers(a, e, r, s);
@@ -2966,7 +2966,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 		description: "向远离我方国王方向逼退敌方棋子一格（有空位的情况下有效）。",
 		hooks: { onUse: ({ piece: e, board: t, r: n, c: i, emit: a, setNoSkip: r }) => {
 			if (e && e.color === d) {
-				if (Xn.isSteady(e, t, n, i)) return a({
+				if (jn.isSteady(e, t, n, i)) return a({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -5323,7 +5323,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 					textParams: { item: i },
 					style: "gold"
 				});
-				const a = Xn.getDefinition(i);
+				const a = jn.getDefinition(i);
 				a?.hooks?.onUse && a.hooks.onUse(e);
 			}
 		} }
@@ -5604,7 +5604,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 							c
 						}
 					});
-					if (Xn.isSteady(l, e, o, c)) return;
+					if (jn.isSteady(l, e, o, c)) return;
 					const u = e[o - Math.sign(a)][c - Math.sign(s)], m = r.has(d);
 					u && u.type === E.KING ? (i({
 						type: "PLAY_SOUND",
@@ -5778,7 +5778,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 				const a = t + l, r = n + i;
 				if (!Q.isValidPos(a, r)) continue;
 				const c = e[a][r];
-				c && c.type !== E.KING && !Xn.isSteady(c, e, a, r) && (s.push({
+				c && c.type !== E.KING && !jn.isSteady(c, e, a, r) && (s.push({
 					piece: c,
 					pos: {
 						r: a,
@@ -6789,7 +6789,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 			c.forEach((t) => {
 				if (t.r === n && t.c === i) return;
 				const c = e[t.r]?.[t.c];
-				if (c && c.color !== a.color && !Xn.isSteady(c, e, t.r, t.c) && s.next() < .3) {
+				if (c && c.color !== a.color && !jn.isSteady(c, e, t.r, t.c) && s.next() < .3) {
 					const n = [];
 					if (e.forEach((e, t) => e.forEach((e, i) => {
 						e || n.push({
@@ -6843,7 +6843,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 					const o = t + r, c = n + s;
 					if (!Q.isValidPos(o, c)) continue;
 					const l = e[o][c];
-					l && l.color !== i.color && !Xn.isSteady(l, e, o, c) && a.push({
+					l && l.color !== i.color && !jn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -6866,7 +6866,7 @@ const Ie = () => crypto.randomUUID(), Se = ({ board: e, r: t, c: n, piece: i, em
 				if (!a) return;
 				const s = e[a.r][a.c];
 				if (!s) return;
-				if (Xn.isSteady(s, e, a.r, a.c)) return;
+				if (jn.isSteady(s, e, a.r, a.c)) return;
 				const o = t - a.dr, c = n - a.dc;
 				r({
 					type: "PLAY_SOUND",
@@ -12011,7 +12011,7 @@ const we = [
 					for (; Q.isValidPos(o, c);) {
 						const t = e[o][c];
 						if (t) {
-							t.color !== i.color || t.type === E.KING || Xn.isSteady(t, e, o, c) || a.push({
+							t.color !== i.color || t.type === E.KING || jn.isSteady(t, e, o, c) || a.push({
 								pos: {
 									r: o,
 									c
@@ -12106,7 +12106,7 @@ const we = [
 					[0, 1]
 				]) {
 					const o = t + r, c = n + s, l = e[o]?.[c];
-					l && l.type === E.PAWN && l.color === i.color && !Xn.isSteady(l, e, o, c) && a.push({
+					l && l.type === E.PAWN && l.color === i.color && !jn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -12175,7 +12175,7 @@ const we = [
 					[0, 1]
 				]) {
 					const o = t + r, c = n + s, l = e[o]?.[c];
-					l && l.type === E.PAWN && l.color === i.color && !Xn.isSteady(l, e, o, c) && a.push({
+					l && l.type === E.PAWN && l.color === i.color && !jn.isSteady(l, e, o, c) && a.push({
 						pos: {
 							r: o,
 							c
@@ -12591,7 +12591,7 @@ const we = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Xn.isSteady(o, e, a.r, a.c)) return void r({
+				if (jn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12700,7 +12700,7 @@ const we = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Xn.isSteady(o, e, a.r, a.c)) return void r({
+				if (jn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12789,7 +12789,7 @@ const we = [
 				if (!a) return;
 				const o = e[a.r][a.c];
 				if (!o) return;
-				if (Xn.isSteady(o, e, a.r, a.c)) return void r({
+				if (jn.isSteady(o, e, a.r, a.c)) return void r({
 					type: "SHOW_TEXT",
 					text: "Immune",
 					textKey: "LOG_IMMUNE",
@@ -12870,7 +12870,7 @@ function We() {
 	return xe || (xe = {
 		[E.PAWN]: [...ye, ...ge],
 		[E.KNIGHT]: [...fe, ...ge],
-		[E.BISHOP]: [...Jn, ...ge],
+		[E.BISHOP]: [...$n, ...ge],
 		[E.ROOK]: [...we, ...ge],
 		[E.QUEEN]: [...He, ...ge],
 		[E.KING]: [...Le, ...ge]
@@ -12907,14 +12907,14 @@ const Ve = Ne.filter((e) => !e.isInternal).map((e) => ({
 	}
 	static applyPriceForReward(e, t) {
 		let n = this.getPrice(e);
-		return n = Xn.executePriceHooks(t, n), {
+		return n = jn.executePriceHooks(t, n), {
 			price: n,
 			originalPrice: n,
 			isPityFree: !1
 		};
 	}
 	static isCompatible(e, t) {
-		const n = [...e.learnedSkills || [], ...e.equippedItems?.map((e) => e.effectId) || []], i = n.map((e) => Xn.getDefinition(e)).filter(Boolean);
+		const n = [...e.learnedSkills || [], ...e.equippedItems?.map((e) => e.effectId) || []], i = n.map((e) => jn.getDefinition(e)).filter(Boolean);
 		return !t.conflicts?.some((e) => n.includes(e)) && !(t.isUnique && t.tags && i.some((e) => e?.isUnique && e.tags?.some((e) => t.tags?.includes(e))));
 	}
 	static rollPieceReward(e, t, n, i = () => !0, a, r) {
@@ -16816,80 +16816,87 @@ const lt = {
 	const e = navigator;
 	return /Macintosh|MacIntel/i.test(e.userAgent) && (e.maxTouchPoints ?? 0) > 1;
 }, ut = () => "undefined" != typeof navigator && (dt.test(navigator.userAgent) || Et()), mt = () => "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window), _t = () => "undefined" != typeof navigator && (/(iPhone|iPad|iPod)/i.test(navigator.userAgent) || Et()), At = () => ut() && mt(), pt = () => mt() && !ut(), Rt = () => At() && _t(), Tt = async (e) => {
-	const { invoke: t } = await Promise.resolve().then(() => Dt);
+	const { invoke: t } = await Promise.resolve().then(() => bt);
 	await t("plugin:orientation|set_orientation", { mode: e });
 }, It = async (e) => {
 	if (!Rt()) throw new Error("native orientation lock is only available on iOS");
 	await Tt(e);
+}, St = async (e) => {
+	if (!Rt()) return !1;
+	try {
+		return await Tt(e), !0;
+	} catch (t) {
+		return !1;
+	}
 };
-function St(e, t, n, i) {
+function gt(e, t, n, i) {
 	if ("a" === n && !i) throw new TypeError("Private accessor was defined without a getter");
 	if ("function" == typeof t ? e !== t || !i : !t.has(e)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
 	return "m" === n ? i : "a" === n ? i.call(e) : i ? i.value : t.get(e);
 }
-function gt(e, t, n, i, a) {
+function Lt(e, t, n, i, a) {
 	if ("m" === i) throw new TypeError("Private method is not writable");
 	if ("a" === i && !a) throw new TypeError("Private accessor was defined without a setter");
 	if ("function" == typeof t ? e !== t || !a : !t.has(e)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
 	return "a" === i ? a.call(e, n) : a ? a.value = n : t.set(e, n), n;
 }
-var Pt, Dt = o({
-	Resource: () => vt,
-	SERIALIZE_TO_IPC_FN: () => bt,
-	invoke: () => Ut,
-	transformCallback: () => Mt
+var Dt, bt = o({
+	Resource: () => kt,
+	SERIALIZE_TO_IPC_FN: () => Mt,
+	invoke: () => Kt,
+	transformCallback: () => Ut
 });
-const bt = "__TAURI_TO_IPC_KEY__";
-function Mt(e, t = !1) {
+const Mt = "__TAURI_TO_IPC_KEY__";
+function Ut(e, t = !1) {
 	return window.__TAURI_INTERNALS__.transformCallback(e, t);
 }
-async function Ut(e, t = {}, n) {
+async function Kt(e, t = {}, n) {
 	return window.__TAURI_INTERNALS__.invoke(e, t, n);
 }
-var Kt, vt = class {
+var vt, kt = class {
 	get rid() {
-		return St(this, Pt, "f");
+		return gt(this, Dt, "f");
 	}
 	constructor(e) {
-		Pt.set(this, void 0), gt(this, Pt, e, "f");
+		Dt.set(this, void 0), Lt(this, Dt, e, "f");
 	}
 	async close() {
-		return Ut("plugin:resources|close", { rid: this.rid });
+		return Kt("plugin:resources|close", { rid: this.rid });
 	}
-	async [(Pt = /* @__PURE__ */ new WeakMap(), Symbol.asyncDispose)]() {
+	async [(Dt = /* @__PURE__ */ new WeakMap(), Symbol.asyncDispose)]() {
 		await this.close();
 	}
 };
-async function kt(e, t) {
-	window.__TAURI_EVENT_PLUGIN_INTERNALS__.unregisterListener(e, t), await Ut("plugin:event|unlisten", {
+async function Bt(e, t) {
+	window.__TAURI_EVENT_PLUGIN_INTERNALS__.unregisterListener(e, t), await Kt("plugin:event|unlisten", {
 		event: e,
 		eventId: t
 	});
 }
-async function Bt(e, t, n) {
+async function Ht(e, t, n) {
 	var i;
-	return Ut("plugin:event|listen", {
+	return Kt("plugin:event|listen", {
 		event: e,
 		target: "string" == typeof (null == n ? void 0 : n.target) ? {
 			kind: "AnyLabel",
 			label: n.target
 		} : null !== (i = null == n ? void 0 : n.target) && void 0 !== i ? i : { kind: "Any" },
-		handler: Mt(t)
-	}).then((t) => async () => kt(e, t));
+		handler: Ut(t)
+	}).then((t) => async () => Bt(e, t));
 }
-async function Ht(e, t, n) {
-	return Bt(e, (n) => {
-		kt(e, n.id), t(n);
+async function Ft(e, t, n) {
+	return Ht(e, (n) => {
+		Bt(e, n.id), t(n);
 	}, n);
 }
-async function Ft(e, t) {
-	await Ut("plugin:event|emit", {
+async function wt(e, t) {
+	await Kt("plugin:event|emit", {
 		event: e,
 		payload: t
 	});
 }
-async function wt(e, t, n) {
-	await Ut("plugin:event|emit_to", {
+async function xt(e, t, n) {
+	await Kt("plugin:event|emit_to", {
 		target: "string" == typeof e ? {
 			kind: "AnyLabel",
 			label: e
@@ -16900,102 +16907,102 @@ async function wt(e, t, n) {
 }
 (function(e) {
 	e.WINDOW_RESIZED = "tauri://resize", e.WINDOW_MOVED = "tauri://move", e.WINDOW_CLOSE_REQUESTED = "tauri://close-requested", e.WINDOW_DESTROYED = "tauri://destroyed", e.WINDOW_FOCUS = "tauri://focus", e.WINDOW_BLUR = "tauri://blur", e.WINDOW_SCALE_FACTOR_CHANGED = "tauri://scale-change", e.WINDOW_THEME_CHANGED = "tauri://theme-changed", e.WINDOW_CREATED = "tauri://window-created", e.WINDOW_SUSPENDED = "tauri://suspended", e.WINDOW_RESUMED = "tauri://resumed", e.WEBVIEW_CREATED = "tauri://webview-created", e.DRAG_ENTER = "tauri://drag-enter", e.DRAG_OVER = "tauri://drag-over", e.DRAG_DROP = "tauri://drag-drop", e.DRAG_LEAVE = "tauri://drag-leave";
-})(Kt || (Kt = {}));
-var xt = class e extends vt {
+})(vt || (vt = {}));
+var Wt = class e extends kt {
 	constructor(e) {
 		super(e);
 	}
 	static async load(t, n) {
-		return new e(await Ut("plugin:store|load", {
+		return new e(await Kt("plugin:store|load", {
 			path: t,
 			options: n
 		}));
 	}
 	static async get(t) {
-		return await Ut("plugin:store|get_store", { path: t }).then((t) => t ? new e(t) : null);
+		return await Kt("plugin:store|get_store", { path: t }).then((t) => t ? new e(t) : null);
 	}
 	async set(e, t) {
-		await Ut("plugin:store|set", {
+		await Kt("plugin:store|set", {
 			rid: this.rid,
 			key: e,
 			value: t
 		});
 	}
 	async get(e) {
-		const [t, n] = await Ut("plugin:store|get", {
+		const [t, n] = await Kt("plugin:store|get", {
 			rid: this.rid,
 			key: e
 		});
 		return n ? t : void 0;
 	}
 	async has(e) {
-		return await Ut("plugin:store|has", {
+		return await Kt("plugin:store|has", {
 			rid: this.rid,
 			key: e
 		});
 	}
 	async delete(e) {
-		return await Ut("plugin:store|delete", {
+		return await Kt("plugin:store|delete", {
 			rid: this.rid,
 			key: e
 		});
 	}
 	async clear() {
-		await Ut("plugin:store|clear", { rid: this.rid });
+		await Kt("plugin:store|clear", { rid: this.rid });
 	}
 	async reset() {
-		await Ut("plugin:store|reset", { rid: this.rid });
+		await Kt("plugin:store|reset", { rid: this.rid });
 	}
 	async keys() {
-		return await Ut("plugin:store|keys", { rid: this.rid });
+		return await Kt("plugin:store|keys", { rid: this.rid });
 	}
 	async values() {
-		return await Ut("plugin:store|values", { rid: this.rid });
+		return await Kt("plugin:store|values", { rid: this.rid });
 	}
 	async entries() {
-		return await Ut("plugin:store|entries", { rid: this.rid });
+		return await Kt("plugin:store|entries", { rid: this.rid });
 	}
 	async length() {
-		return await Ut("plugin:store|length", { rid: this.rid });
+		return await Kt("plugin:store|length", { rid: this.rid });
 	}
 	async reload(e) {
-		await Ut("plugin:store|reload", {
+		await Kt("plugin:store|reload", {
 			rid: this.rid,
 			...e
 		});
 	}
 	async save() {
-		await Ut("plugin:store|save", { rid: this.rid });
+		await Kt("plugin:store|save", { rid: this.rid });
 	}
 	async onKeyChange(e, t) {
-		return await Bt("store://change", (n) => {
+		return await Ht("store://change", (n) => {
 			n.payload.resourceId === this.rid && n.payload.key === e && t(n.payload.exists ? n.payload.value : void 0);
 		});
 	}
 	async onChange(e) {
-		return await Bt("store://change", (t) => {
+		return await Ht("store://change", (t) => {
 			t.payload.resourceId === this.rid && e(t.payload.key, t.payload.exists ? t.payload.value : void 0);
 		});
 	}
 };
-let Wt = null, Vt = !1;
-const Qt = async () => {
-	if (Vt) return null;
-	if (!Wt) try {
-		Wt = await async function(e, t) {
-			return await xt.load(e, t);
+let Vt = null, Qt = !1;
+const Yt = async () => {
+	if (Qt) return null;
+	if (!Vt) try {
+		Vt = await async function(e, t) {
+			return await Wt.load(e, t);
 		}("save_data.json", {
 			autoSave: !1,
 			defaults: {}
 		});
 	} catch (e) {
-		return Vt = !0, null;
+		return Qt = !0, null;
 	}
-	return Wt;
-}, Yt = {
+	return Vt;
+}, qt = {
 	getItem: async (e) => {
 		try {
-			const t = await Qt();
+			const t = await Yt();
 			if (t) {
 				const n = await t.get(e);
 				return n ? String(n) : null;
@@ -17005,20 +17012,20 @@ const Qt = async () => {
 	},
 	setItem: async (e, t) => {
 		try {
-			const n = await Qt();
+			const n = await Yt();
 			if (n) return await n.set(e, t), void await n.save();
 		} catch (n) {}
 		window.localStorage.setItem(e, t);
 	},
 	removeItem: async (e) => {
 		try {
-			const t = await Qt();
+			const t = await Yt();
 			if (t) return await t.delete(e), void await t.save();
 		} catch (t) {}
 		window.localStorage.removeItem(e);
 	}
-}, qt = "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || new URLSearchParams(window.location.search).has("tauri_mock"));
-var zt = class {
+}, zt = "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || new URLSearchParams(window.location.search).has("tauri_mock"));
+var Zt = class {
 	evaluate(e, t) {
 		const n = e.board || [], i = n.flat().filter(Boolean).length || 32;
 		let a = 0;
@@ -17034,7 +17041,7 @@ var zt = class {
 			momentum: Math.min(.2 * (e.comboCount || 0), 1)
 		};
 	}
-}, Zt = class {
+}, Xt = class {
 	mapIntent(e, t) {
 		const n = {
 			filterFreq: 2e4,
@@ -17084,7 +17091,7 @@ var zt = class {
 		return i;
 	}
 };
-const Xt = {
+const jt = {
 	C1: 32.7,
 	Db1: 34.65,
 	D1: 36.71,
@@ -17146,7 +17153,7 @@ const Xt = {
 	Bb5: 932.33,
 	B5: 987.77
 };
-var jt = {
+var Jt = {
 	name: "Minimal Narrative",
 	steps: 64,
 	notes: {
@@ -17158,7 +17165,7 @@ var jt = {
 		60: "Bb3"
 	}
 };
-var Jt = {
+var $t = {
 	name: "Data Stream",
 	steps: 64,
 	notes: {
@@ -17195,7 +17202,7 @@ var Jt = {
 		60: "G4",
 		62: "G4"
 	}
-}, $t = class {
+}, en = class {
 	constructor() {
 		this.tensionDebt = 0;
 	}
@@ -17213,7 +17220,7 @@ var Jt = {
 	getTensionDebt() {
 		return this.tensionDebt;
 	}
-}, en = class {
+}, tn = class {
 	constructor(e, t = 30) {
 		this.ctx = e, this.size = t, this.gainPool = [], this.filterPool = [], this.pannerPool = [];
 		for (let n = 0; n < t; n++) this.gainPool.push(e.createGain()), this.filterPool.push(e.createBiquadFilter()), this.pannerPool.push(e.createStereoPanner());
@@ -17253,14 +17260,14 @@ var Jt = {
 		this.pannerPool.length < 2 * this.size && this.pannerPool.push(e);
 	}
 };
-let tn = null;
-function nn(e, t, n, i, a, r, s, o) {
+let nn = null;
+function an(e, t, n, i, a, r, s, o) {
 	const c = e.createOscillator(), l = e.createOscillator(), d = o ? o.getGainNode() : e.createGain(), E = o ? o.getGainNode() : e.createGain();
 	c.type = "sine", l.type = "sine", c.frequency.setValueAtTime(t, a), l.frequency.setValueAtTime(n, a), d.gain.setValueAtTime(n * i, a), d.gain.exponentialRampToValueAtTime(.01, a + .8 * r), E.gain.setValueAtTime(0, a), E.gain.linearRampToValueAtTime(.3, a + .1 * r), E.gain.exponentialRampToValueAtTime(.001, a + r), l.connect(d).connect(c.frequency), c.connect(E).connect(s), l.start(a), l.stop(a + r), c.start(a), c.stop(a + r), c.onended = () => {
 		o ? (o.releaseGainNode(E, 0), o.releaseGainNode(d, 0)) : (l.disconnect(), d.disconnect(), c.disconnect(), E.disconnect());
 	};
 }
-function an(e, t, n, i = "heavy", a) {
+function rn(e, t, n, i = "heavy", a) {
 	const r = "massive" === i ? 1.5 : "heavy" === i ? .8 : .3;
 	if ("light" !== i) {
 		const s = e.createOscillator(), o = a ? a.getGainNode() : e.createGain();
@@ -17268,14 +17275,14 @@ function an(e, t, n, i = "heavy", a) {
 			a ? a.releaseGainNode(o, 0) : (s.disconnect(), o.disconnect());
 		};
 	}
-	if (!tn) {
+	if (!nn) {
 		const t = 2 * e.sampleRate;
-		tn = e.createBuffer(1, t, e.sampleRate);
-		const n = tn.getChannelData(0);
+		nn = e.createBuffer(1, t, e.sampleRate);
+		const n = nn.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 	}
 	const s = e.createBufferSource();
-	s.buffer = tn;
+	s.buffer = nn;
 	const o = a ? a.getFilterNode() : e.createBiquadFilter();
 	o.type = "light" === i ? "highpass" : "bandpass", o.frequency.setValueAtTime("light" === i ? 2e3 : 800, t), "massive" === i && o.frequency.exponentialRampToValueAtTime(100, t + r);
 	const c = a ? a.getGainNode() : e.createGain();
@@ -17283,15 +17290,15 @@ function an(e, t, n, i = "heavy", a) {
 		a ? (a.releaseFilterNode(o, 0), a.releaseGainNode(c, 0)) : (s.disconnect(), o.disconnect(), c.disconnect());
 	};
 }
-function rn(e, t, n, i, a, r, s) {
-	if (!tn) {
+function sn(e, t, n, i, a, r, s) {
+	if (!nn) {
 		const t = 2 * e.sampleRate;
-		tn = e.createBuffer(1, t, e.sampleRate);
-		const n = tn.getChannelData(0);
+		nn = e.createBuffer(1, t, e.sampleRate);
+		const n = nn.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 	}
 	const o = e.createBufferSource();
-	o.buffer = tn;
+	o.buffer = nn;
 	const c = s ? s.getFilterNode() : e.createBiquadFilter();
 	c.type = "bandpass", c.Q.value = 15, c.frequency.setValueAtTime(i, t), c.frequency.exponentialRampToValueAtTime(a, t + n);
 	const l = s ? s.getGainNode() : e.createGain();
@@ -17299,7 +17306,7 @@ function rn(e, t, n, i, a, r, s) {
 		s ? (s.releaseFilterNode(c, 0), s.releaseGainNode(l, 0)) : (o.disconnect(), c.disconnect(), l.disconnect());
 	};
 }
-function sn(e, t, n, i, a, r) {
+function on(e, t, n, i, a, r) {
 	const s = r ? r.getGainNode() : e.createGain();
 	s.gain.setValueAtTime(0, n), s.gain.linearRampToValueAtTime(.15, n + .2 * i), s.gain.exponentialRampToValueAtTime(.001, n + i);
 	const o = [
@@ -17319,28 +17326,28 @@ function sn(e, t, n, i, a, r) {
 		r ? (r.releaseGainNode(s, 0), l.forEach((e) => r.releasePannerNode(e, 0))) : (s.disconnect(), l.forEach((e) => e.disconnect())), c.forEach((e) => e.disconnect());
 	});
 }
-let on = null, cn = 0;
-function ln(e) {
-	if (!on || cn !== e.sampleRate) {
+let cn = null, ln = 0;
+function dn(e) {
+	if (!cn || ln !== e.sampleRate) {
 		const t = Math.max(1, Math.ceil(.25 * e.sampleRate));
-		on = e.createBuffer(1, t, e.sampleRate);
-		const n = on.getChannelData(0);
+		cn = e.createBuffer(1, t, e.sampleRate);
+		const n = cn.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
-		cn = e.sampleRate;
+		ln = e.sampleRate;
 	}
-	return on;
+	return cn;
 }
-function dn(e, t, n, i, a, r = 1) {
+function En(e, t, n, i, a, r = 1) {
 	const s = e.createOscillator(), o = a ? a.getGainNode() : e.createGain(), c = a ? a.getFilterNode() : e.createBiquadFilter(), l = a ? a.getPannerNode() : e.createStereoPanner();
 	s.type = "sawtooth", c.type = "lowpass", c.Q.value = 4, c.frequency.setValueAtTime(Math.min(.5 * t, 2e4), n), c.frequency.exponentialRampToValueAtTime(Math.min(8 * t, 2e4), n + .015), c.frequency.exponentialRampToValueAtTime(Math.min(1.5 * t, 2e4), n + .3), s.frequency.setValueAtTime(t, n), s.detune.value = 8 * (Math.random() - .5), o.gain.setValueAtTime(0, n), o.gain.linearRampToValueAtTime(.12 * (.6 + .4 * Math.random()) * r, n + .01), o.gain.exponentialRampToValueAtTime(.001, n + .5), l.pan.value = .6 * (Math.random() - .5), s.connect(c).connect(o).connect(l).connect(i), s.start(n), s.stop(n + .5), s.onended = () => {
 		a ? (a.releaseGainNode(o, 0), a.releaseFilterNode(c, 0), a.releasePannerNode(l, 0)) : (s.disconnect(), c.disconnect(), o.disconnect(), l.disconnect());
 	};
 }
-function En(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
+function un(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
 	const c = e.createOscillator(), l = e.createOscillator(), d = s ? s.getGainNode() : e.createGain(), E = s ? s.getFilterNode() : e.createBiquadFilter(), u = s ? s.getFilterNode() : e.createBiquadFilter(), m = s ? s.getFilterNode() : e.createBiquadFilter(), _ = s ? s.getFilterNode() : e.createBiquadFilter(), A = s ? s.getPannerNode() : e.createStereoPanner(), p = Math.max(1e-4, .055 * r), O = Math.min(.075, .22 * a), h = Math.max(n + O + .01, n + a - .1), R = n + Math.min(.12, .35 * a), T = Math.max(h, R), I = Math.max(1e-4, .018 * r);
 	c.type = "sawtooth", l.type = o, c.frequency.setValueAtTime(t, n), l.frequency.setValueAtTime(t, n), c.detune.value = -4, l.detune.value = 4, E.type = "highpass", E.frequency.value = 120, E.Q.value = .7, u.type = "peaking", u.frequency.value = 650, u.Q.value = 1.1, u.gain.value = 4, m.type = "peaking", m.frequency.value = 2800, m.Q.value = .9, m.gain.value = 2.5, _.type = "lowpass", _.Q.value = .7, _.frequency.setValueAtTime(1200, n), _.frequency.linearRampToValueAtTime(5200, R), _.frequency.setValueAtTime(5200, T), _.frequency.exponentialRampToValueAtTime(1600, n + a);
 	const S = e.createBufferSource();
-	S.buffer = ln(e);
+	S.buffer = dn(e);
 	const g = s ? s.getFilterNode() : e.createBiquadFilter(), L = s ? s.getGainNode() : e.createGain();
 	g.type = "bandpass", g.frequency.value = 2800, g.Q.value = .8, L.gain.setValueAtTime(0, n), L.gain.linearRampToValueAtTime(I, n + .012), L.gain.exponentialRampToValueAtTime(1e-4, n + .14);
 	const N = e.createOscillator(), f = s ? s.getGainNode() : e.createGain();
@@ -17348,22 +17355,22 @@ function En(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
 		c.disconnect(), l.disconnect(), N.disconnect(), S.disconnect(), s ? (s.releaseGainNode(d, 0), s.releaseGainNode(f, 0), s.releaseGainNode(L, 0), s.releaseFilterNode(E, 0), s.releaseFilterNode(_, 0), s.releaseFilterNode(u, 0), s.releaseFilterNode(m, 0), s.releaseFilterNode(g, 0), s.releasePannerNode(A, 0)) : (E.disconnect(), _.disconnect(), u.disconnect(), m.disconnect(), d.disconnect(), A.disconnect(), g.disconnect(), L.disconnect(), f.disconnect());
 	};
 }
-let un = null;
-function mn(e, t, n, i, a = 1, r = 1, s) {
+let mn = null;
+function _n(e, t, n, i, a = 1, r = 1, s) {
 	const o = e.createOscillator(), c = e.createOscillator(), l = e.createOscillator(), d = e.createWaveShaper(), E = s ? s.getFilterNode() : e.createBiquadFilter(), u = s ? s.getGainNode() : e.createGain(), m = s ? s.getGainNode() : e.createGain(), _ = s ? s.getPannerNode() : e.createStereoPanner(), A = Math.max(1e-4, .05 * r), p = .01, O = Math.min(.35, Math.max(.05, .3 * a)), h = Math.max(n + p + .02, n + a - O), R = n + Math.min(.1, .28 * a);
 	o.type = "square", c.type = "sawtooth", o.frequency.setValueAtTime(t, n), c.frequency.setValueAtTime(t, n), o.detune.value = -7, c.detune.value = 7, l.type = "sine", l.frequency.setValueAtTime(Math.max(40, t / 2), n), d.curve = function() {
-		if (un) return un;
+		if (mn) return mn;
 		const e = 1024, t = new Float32Array(e);
 		for (let n = 0; n < e; n++) {
 			const i = n / (e - 1) * 2 - 1;
 			t[n] = .9 * Math.tanh(2.6 * i);
 		}
-		return un = t, t;
+		return mn = t, t;
 	}(), d.oversample = "2x", E.type = "lowpass", E.Q.value = 1.1, E.frequency.setValueAtTime(900, n), E.frequency.linearRampToValueAtTime(2600, R), E.frequency.exponentialRampToValueAtTime(700, n + a), u.gain.setValueAtTime(0, n), u.gain.linearRampToValueAtTime(A, n + p), u.gain.linearRampToValueAtTime(.72 * A, h), u.gain.exponentialRampToValueAtTime(1e-4, n + a), m.gain.setValueAtTime(0, n), m.gain.linearRampToValueAtTime(.45 * A, n + .02), m.gain.exponentialRampToValueAtTime(1e-4, n + a), _.pan.value = 0, o.connect(d), c.connect(d), d.connect(E).connect(u).connect(_).connect(i), l.connect(m).connect(_), o.start(n), c.start(n), l.start(n), o.stop(n + a), c.stop(n + a), l.stop(n + a), c.onended = () => {
 		o.disconnect(), c.disconnect(), l.disconnect(), d.disconnect(), s ? (s.releaseGainNode(u, 0), s.releaseGainNode(m, 0), s.releaseFilterNode(E, 0), s.releasePannerNode(_, 0)) : (E.disconnect(), u.disconnect(), m.disconnect(), _.disconnect());
 	};
 }
-function _n(e, t) {
+function An(e, t) {
 	const n = new Float32Array(64);
 	for (let i = 0; i < 64; i++) {
 		const a = i / 63;
@@ -17371,9 +17378,9 @@ function _n(e, t) {
 	}
 	return n;
 }
-function An(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
+function pn(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
 	const l = s ? s.getGainNode() : e.createGain(), d = .04 * Math.sqrt(3 / Math.max(1, t.length)), E = Math.min(1.2, .3 * a);
-	l.gain.setValueCurveAtTime(_n(d, !0), n, E), l.gain.setValueCurveAtTime(_n(d, !1), n + a - E, E);
+	l.gain.setValueCurveAtTime(An(d, !0), n, E), l.gain.setValueCurveAtTime(An(d, !1), n + a - E, E);
 	const u = [], m = [], _ = [], A = [];
 	t.forEach((i, r) => {
 		const d = e.createOscillator(), E = s ? s.getFilterNode() : e.createBiquadFilter(), p = s ? s.getGainNode() : e.createGain(), O = s ? s.getPannerNode() : e.createStereoPanner();
@@ -17391,10 +17398,10 @@ function An(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
 		s ? (u.forEach((e) => s.releaseGainNode(e, 0)), m.forEach((e) => s.releaseFilterNode(e, 0)), _.forEach((e) => s.releasePannerNode(e, 0)), s.releaseGainNode(l, 0)) : (u.forEach((e) => e.disconnect()), m.forEach((e) => e.disconnect()), _.forEach((e) => e.disconnect()), l.disconnect()), A.forEach((e) => e.disconnect());
 	});
 }
-function pn(e, t, n) {
-	an(e, e.currentTime, t, "heavy", n);
-}
 function On(e, t, n) {
+	rn(e, e.currentTime, t, "heavy", n);
+}
+function hn(e, t, n) {
 	const i = e.currentTime;
 	[
 		440,
@@ -17402,14 +17409,14 @@ function On(e, t, n) {
 		659
 	].forEach((a, r) => {
 		(function(e, t, n, i, a) {
-			if (!tn) {
+			if (!nn) {
 				const t = 2 * e.sampleRate;
-				tn = e.createBuffer(1, t, e.sampleRate);
-				const n = tn.getChannelData(0);
+				nn = e.createBuffer(1, t, e.sampleRate);
+				const n = nn.getChannelData(0);
 				for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 			}
 			const r = e.createBufferSource();
-			r.buffer = tn;
+			r.buffer = nn;
 			const s = a ? a.getGainNode() : e.createGain();
 			s.gain.setValueAtTime(0, n), s.gain.linearRampToValueAtTime(1, n + .005), s.gain.exponentialRampToValueAtTime(.01, n + .05);
 			const o = 1 / t, c = e.createDelay();
@@ -17427,9 +17434,9 @@ function On(e, t, n) {
 				u.disconnect(), m.disconnect(), r.disconnect(), a ? (a.releaseGainNode(s, 0), a.releaseGainNode(l, 0), a.releaseFilterNode(d, 0), a.releaseGainNode(E, 0), c.disconnect()) : (s.disconnect(), l.disconnect(), d.disconnect(), E.disconnect(), c.disconnect());
 			};
 		})(e, a, i + .1 * r, t, n);
-	}), rn(e, i, .5, 500, 4e3, t, n);
+	}), sn(e, i, .5, 500, 4e3, t, n);
 }
-const hn = [
+const Rn = [
 	{
 		file: "piano-c3.ogg",
 		rootFrequency: 130.81
@@ -17499,7 +17506,7 @@ const hn = [
 		rootFrequency: 2093
 	}
 ];
-var Rn = class {
+var Tn = class {
 	constructor(e) {
 		this.ctx = e, this.samples = [], this.loadPromise = null;
 	}
@@ -17510,7 +17517,7 @@ var Rn = class {
 		if (this.samples.length > 0) return;
 		if (this.loadPromise) return this.loadPromise;
 		const e = (async () => {
-			const e = await Promise.all(hn.map(async (e) => {
+			const e = await Promise.all(Rn.map(async (e) => {
 				try {
 					const t = await fetch(function(e) {
 						const t = "undefined" != typeof document ? document.baseURI : "http://localhost/";
@@ -17552,7 +17559,7 @@ var Rn = class {
 		return t;
 	}
 };
-const Tn = [
+const In = [
 	{
 		file: "violin-g3.ogg",
 		rootFrequency: 196
@@ -17586,7 +17593,7 @@ const Tn = [
 		rootFrequency: 659.25
 	}
 ];
-var In = class {
+var Sn = class {
 	constructor(e) {
 		this.ctx = e, this.samples = [], this.loadPromise = null;
 	}
@@ -17597,7 +17604,7 @@ var In = class {
 		if (this.samples.length > 0) return;
 		if (this.loadPromise) return this.loadPromise;
 		const e = (async () => {
-			const e = await Promise.all(Tn.map(async (e) => {
+			const e = await Promise.all(In.map(async (e) => {
 				try {
 					const t = await fetch(function(e) {
 						const t = "undefined" != typeof document ? document.baseURI : "http://localhost/";
@@ -17639,34 +17646,34 @@ var In = class {
 		return t;
 	}
 };
-const Sn = {
+const gn = {
 	menu: 80,
 	rest: 86,
 	draft: 84,
 	playing: 105,
 	boss: 110
-}, gn = {
+}, Ln = {
 	menu: .42,
 	rest: .55,
 	draft: .6,
 	playing: .95,
 	boss: 1
-}, Ln = {
+}, Nn = {
 	menu: 4500,
 	rest: 5e3,
 	draft: 5500,
 	playing: 8e3,
 	boss: 7e3
-}, Nn = {
+}, fn = {
 	menu: .16,
 	rest: .16,
 	draft: .16,
 	playing: .15,
 	boss: .14
 };
-var fn = class {
+var yn = class {
 	constructor() {
-		this.director = new $t(), this.emotionEngine = new zt(), this.orchestrator = new Zt(), this.voicePool = null, this.sampledViolin = null, this.sampledPiano = null, this.currentIntent = "MOMENTUM", this.ghostVariation = 0, this.gameIsCheck = !1, this.gameComboCount = 0, this.gameTotalPieces = 32, this.gamePlayerAdvantage = null, this.gameBoard = [], this.currentEmotion = null, this.currentRules = null, this.ctx = null, this.masterBus = null, this.musicBus = null, this.sfxBus = null, this.drumBus = null, this.chordBus = null, this.bassBus = null, this.arpBus = null, this.leadBus = null, this.limiter = null, this.saturator = null, this.reverbNode = null, this.globalFilter = null, this.reverbWet = null, this.tapeLfo = null, this.vinylNoise = null, this.enabled = !0, this.musicPlaying = !1, this.tempo = 72, this.nextNoteTime = 0, this.current16thNote = 0, this.timerID = null, this.currentStep = 0, this.lastActionTime = Date.now(), this.sidechainNode = null, this.reverbSend = null, this.delaySend = null, this.delayNode = null, this.hatBuffer = null, this.noiseEnabled = !1, this.tickIntervalMs = 25, this.hiddenTickIntervalMs = 250, this.scheduleAheadTime = .5, this.hiddenScheduleAheadTime = 2, this.isDocumentHidden = !1, this.visibilityDuck = 1, this.visibilityGain = null, this.mixMeters = /* @__PURE__ */ new Map(), this.forcePadOnNextStep = !1, this.lastPadStartTime = 0, this.lastPadDuration = 0, this.currentPhase = "ambient", this.gameContext = "menu", this.phaseStepCounter = 0, this.situationIntensity = .35, this.targetSituationIntensity = .35, this.situationAdvantage = 0, this.targetSituationAdvantage = 0, this.situationProgress = 0, this.targetSituationProgress = 0, this.situationCloseness = .5, this.targetSituationCloseness = .5, this.theme = null, this.currentMusicVolume = .8, this.currentSfxVolume = .8, this.contextDuck = 1, this.endgameDuck = 1, this.endgameRestoreTimer = null, this.motifIndex = 0, this.motifState = "intro", this.motifStartStep = 0, this.motifHalf = 0, this.phaseVisits = {
+		this.director = new en(), this.emotionEngine = new Zt(), this.orchestrator = new Xt(), this.voicePool = null, this.sampledViolin = null, this.sampledPiano = null, this.currentIntent = "MOMENTUM", this.ghostVariation = 0, this.gameIsCheck = !1, this.gameComboCount = 0, this.gameTotalPieces = 32, this.gamePlayerAdvantage = null, this.gameBoard = [], this.currentEmotion = null, this.currentRules = null, this.ctx = null, this.masterBus = null, this.musicBus = null, this.sfxBus = null, this.drumBus = null, this.chordBus = null, this.bassBus = null, this.arpBus = null, this.leadBus = null, this.limiter = null, this.saturator = null, this.reverbNode = null, this.globalFilter = null, this.reverbWet = null, this.tapeLfo = null, this.vinylNoise = null, this.enabled = !0, this.musicPlaying = !1, this.tempo = 72, this.nextNoteTime = 0, this.current16thNote = 0, this.timerID = null, this.currentStep = 0, this.lastActionTime = Date.now(), this.sidechainNode = null, this.reverbSend = null, this.delaySend = null, this.delayNode = null, this.hatBuffer = null, this.noiseEnabled = !1, this.tickIntervalMs = 25, this.hiddenTickIntervalMs = 250, this.scheduleAheadTime = .5, this.hiddenScheduleAheadTime = 2, this.isDocumentHidden = !1, this.visibilityDuck = 1, this.visibilityGain = null, this.mixMeters = /* @__PURE__ */ new Map(), this.forcePadOnNextStep = !1, this.lastPadStartTime = 0, this.lastPadDuration = 0, this.currentPhase = "ambient", this.gameContext = "menu", this.phaseStepCounter = 0, this.situationIntensity = .35, this.targetSituationIntensity = .35, this.situationAdvantage = 0, this.targetSituationAdvantage = 0, this.situationProgress = 0, this.targetSituationProgress = 0, this.situationCloseness = .5, this.targetSituationCloseness = .5, this.theme = null, this.currentMusicVolume = .8, this.currentSfxVolume = .8, this.contextDuck = 1, this.endgameDuck = 1, this.endgameRestoreTimer = null, this.motifIndex = 0, this.motifState = "intro", this.motifStartStep = 0, this.motifHalf = 0, this.phaseVisits = {
 			ambient: 0,
 			movement: 0,
 			focused: 0,
@@ -17716,7 +17723,7 @@ var fn = class {
 		this.isDocumentHidden = "undefined" != typeof document && document.hidden, this.visibilityDuck = this.isDocumentHidden ? 0 : 1, this.scheduleAheadTime = this.isDocumentHidden ? this.hiddenScheduleAheadTime : .5;
 		const e = window.AudioContext || window.webkitAudioContext;
 		if (!e) return;
-		this.ctx = new e(), this.voicePool = new en(this.ctx), this.sampledViolin = new In(this.ctx), this.sampledPiano = new Rn(this.ctx), this.limiter = this.ctx.createDynamicsCompressor(), this.limiter.threshold.setValueAtTime(-.5, this.ctx.currentTime), this.limiter.ratio.setValueAtTime(20, this.ctx.currentTime), this.limiter.knee.setValueAtTime(0, this.ctx.currentTime);
+		this.ctx = new e(), this.voicePool = new tn(this.ctx), this.sampledViolin = new Sn(this.ctx), this.sampledPiano = new Tn(this.ctx), this.limiter = this.ctx.createDynamicsCompressor(), this.limiter.threshold.setValueAtTime(-.5, this.ctx.currentTime), this.limiter.ratio.setValueAtTime(20, this.ctx.currentTime), this.limiter.knee.setValueAtTime(0, this.ctx.currentTime);
 		const t = this.ctx.createBiquadFilter();
 		t.type = "highshelf", t.frequency.value = 6e3, t.gain.value = 3, this.saturator = this.ctx.createWaveShaper(), this.saturator.curve = function() {
 			const e = 44100, t = new Float32Array(e);
@@ -17846,10 +17853,10 @@ var fn = class {
 		this.densities.arp += (this.targetDensities.arp - this.densities.arp) * e, this.densities.lead += (this.targetDensities.lead - this.densities.lead) * e, this.densities.bass += (this.targetDensities.bass - this.densities.bass) * e, this.updateSituation();
 	}
 	contextDuckFor(e) {
-		return gn[e] ?? .95;
+		return Ln[e] ?? .95;
 	}
 	tempoFor(e) {
-		return Sn[e] ?? 94;
+		return gn[e] ?? 94;
 	}
 	useStringLead() {
 		return "menu" === this.gameContext || "draft" === this.gameContext || "rest" === this.gameContext;
@@ -17921,9 +17928,9 @@ var fn = class {
 	}
 	applyOrchestration(e) {
 		if (!this.ctx || !this.globalFilter || !this.reverbWet) return;
-		const t = this.ctx.currentTime, n = Ln[this.gameContext] ?? 8e3, i = Math.min(e.filterFreq, n);
+		const t = this.ctx.currentTime, n = Nn[this.gameContext] ?? 8e3, i = Math.min(e.filterFreq, n);
 		Math.abs(this.globalFilter.frequency.value - i) > 50 && this.globalFilter.frequency.setTargetAtTime(i, t, 1.5);
-		const a = Math.min(e.reverbWet, Nn[this.gameContext] ?? .18);
+		const a = Math.min(e.reverbWet, fn[this.gameContext] ?? .18);
 		Math.abs(this.reverbWet.gain.value - a) > .02 && this.reverbWet.gain.setTargetAtTime(a, t, 1.5), this.targetDensities.lead = e.noteDensity, this.applyPhaseDensities();
 	}
 	brainDecide(e) {
@@ -17945,7 +17952,7 @@ var fn = class {
 		return "#" === t[2] ? n = (n + 1) % 12 : "b" === t[2] && (n = (n + 11) % 12), n;
 	}
 	getFrequency(e, t = 0) {
-		return (Xt[e] || 440) * Math.pow(2, t);
+		return (jt[e] || 440) * Math.pow(2, t);
 	}
 	leadGainFor(e) {
 		const t = this.theme?.leadExpression?.[this.currentPhase];
@@ -17992,7 +17999,7 @@ var fn = class {
 		const a = this.theme?.motifIndexByPhase ? ((i - this.motifStartStep + this.motifHalf) % n + n) % n : i;
 		this.updateMotifLifecycle(i);
 		const r = this.handleHarmonicPacing(i);
-		let s = Xt[r[0]] || 440;
+		let s = jt[r[0]] || 440;
 		if (a % 32 == 0) {
 			const e = this.theme?.leadPresence?.[this.currentPhase] ?? 1, t = this.theme?.silenceChance?.[this.currentPhase] ?? 0;
 			this.phraseLeadPresent = Math.random() < e && Math.random() >= t;
@@ -18032,17 +18039,17 @@ var fn = class {
 				let r = this.getFrequency(e, this.leadOctaveShift + c);
 				r = Math.max(65, Math.min(3200, r));
 				const s = this.theme?.instSettings?.leadOsc || "triangle", o = this.leadGainFor(t);
-				if (this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(r, _, this.leadBus, i, o) : En(this.ctx, r, _, this.leadBus, i, o, this.voicePool, s) : mn(this.ctx, r, _, this.leadBus, i, o, this.voicePool), this.arpFilter) {
+				if (this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(r, _, this.leadBus, i, o) : un(this.ctx, r, _, this.leadBus, i, o, this.voicePool, s) : _n(this.ctx, r, _, this.leadBus, i, o, this.voicePool), this.arpFilter) {
 					const e = "menu" === this.gameContext ? 5e3 : 2600;
 					this.arpFilter.frequency.setTargetAtTime(e, _, .25), this.arpFilter.frequency.setTargetAtTime(2e4, _ + 1, 1.4);
 				}
 			}
 		} else if (!this.theme || 0 === this.theme.motifBank.length) {
-			let e = jt.notes[(i % 64).toString()];
+			let e = Jt.notes[(i % 64).toString()];
 			const t = .4 * this.densities.lead;
 			if (e && Math.random() < t) {
 				const t = this.theme?.instSettings?.leadOsc || "triangle", n = Math.max(65, Math.min(3200, this.getFrequency(e, this.leadOctaveShift + c)));
-				this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(n, _, this.leadBus, .4, .5) : En(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool, t) : mn(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool);
+				this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(n, _, this.leadBus, .4, .5) : un(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool, t) : _n(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool);
 			}
 		}
 		const A = this.theme?.arpLength || 16;
@@ -18050,18 +18057,18 @@ var fn = class {
 		if (this.theme && this.theme.arpBank && this.theme.arpBank.length > 0) {
 			const e = "release" === this.currentPhase ? 4 : this.currentChordIdx % 4;
 			p = this.theme.arpBank[e % this.theme.arpBank.length][(i % A).toString()];
-		} else p = Jt.notes[(i % 64).toString()];
+		} else p = $t.notes[(i % 64).toString()];
 		if (p && "release" !== this.currentPhase) {
 			const e = this.densities.arp * l * this.arpBreathingGain;
 			if (e > .05) {
 				let t = this.getFrequency(p, o + 1);
 				(this.currentEmotion?.exhaustion ?? 0) > .6 && (t /= 2);
 				const n = Math.random();
-				n < .03 ? t /= 2 : n < .06 && (t *= 2), this.usePluckArp() ? dn(this.ctx, t, _, this.arpBus, this.voicePool, e) : this.sampledPiano?.ready ? this.sampledPiano.play(t, _, this.arpBus, e) : function(e, t, n, i, a, r = 1) {
+				n < .03 ? t /= 2 : n < .06 && (t *= 2), this.usePluckArp() ? En(this.ctx, t, _, this.arpBus, this.voicePool, e) : this.sampledPiano?.ready ? this.sampledPiano.play(t, _, this.arpBus, e) : function(e, t, n, i, a, r = 1) {
 					const s = e.createOscillator(), o = e.createOscillator(), c = e.createOscillator(), l = a ? a.getGainNode() : e.createGain(), d = a ? a.getGainNode() : e.createGain(), E = a ? a.getFilterNode() : e.createBiquadFilter(), u = a ? a.getFilterNode() : e.createBiquadFilter(), m = a ? a.getFilterNode() : e.createBiquadFilter(), _ = a ? a.getPannerNode() : e.createStereoPanner(), A = .75 + .25 * Math.random(), p = Math.max(1e-4, .075 * r * A), O = Math.max(.6, Math.min(1.4, 1.4 * Math.pow(220 / t, .3))), h = Math.max(1e-4, .03 * r);
 					s.type = "triangle", o.type = "sine", c.type = "sine", s.frequency.setValueAtTime(t, n), o.frequency.setValueAtTime(t, n), o.detune.value = 4, c.frequency.setValueAtTime(t, n), d.gain.setValueAtTime(2.4 * t, n), d.gain.exponentialRampToValueAtTime(.55 * t, n + .3), d.gain.exponentialRampToValueAtTime(.12 * t, n + O), c.connect(d), d.connect(s.frequency), d.connect(o.frequency), E.type = "highpass", E.frequency.value = 110, E.Q.value = .7, u.type = "peaking", u.frequency.value = 320, u.Q.value = .9, u.gain.value = 3, m.type = "lowpass", m.Q.value = .6, m.frequency.setValueAtTime(9e3, n), m.frequency.exponentialRampToValueAtTime(2600, n + O), l.gain.setValueAtTime(0, n), l.gain.linearRampToValueAtTime(p, n + .004), l.gain.exponentialRampToValueAtTime(.22 * p, n + .38), l.gain.exponentialRampToValueAtTime(1e-4, n + O);
 					const R = e.createBufferSource();
-					R.buffer = ln(e);
+					R.buffer = dn(e);
 					const T = a ? a.getFilterNode() : e.createBiquadFilter(), I = a ? a.getGainNode() : e.createGain();
 					T.type = "bandpass", T.frequency.value = 3200, T.Q.value = .7, I.gain.setValueAtTime(0, n), I.gain.linearRampToValueAtTime(h, n + .003), I.gain.exponentialRampToValueAtTime(1e-4, n + .06), _.pan.value = .5 * (Math.random() - .5), s.connect(E), o.connect(E), E.connect(m).connect(u).connect(l).connect(_).connect(i), R.connect(T).connect(I).connect(_), s.start(n), o.start(n), c.start(n), s.stop(n + O), o.stop(n + O), c.stop(n + O), R.start(n), R.stop(n + .06), o.onended = () => {
 						s.disconnect(), o.disconnect(), c.disconnect(), R.disconnect(), a ? (a.releaseGainNode(l, 0), a.releaseGainNode(d, 0), a.releaseGainNode(I, 0), a.releaseFilterNode(E, 0), a.releaseFilterNode(m, 0), a.releaseFilterNode(u, 0), a.releaseFilterNode(T, 0), a.releasePannerNode(_, 0)) : (E.disconnect(), m.disconnect(), u.disconnect(), l.disconnect(), d.disconnect(), _.disconnect(), T.disconnect(), I.disconnect());
@@ -18082,7 +18089,7 @@ var fn = class {
 			})).filter(({ n: e }, t) => 0 === t || this.pitchClass(e) !== l).map(({ freq: e }) => e));
 			(e || t > .4) && d.length > 0 && d.push(2.25 * d[0]);
 			const E = this.theme?.instSettings?.padOsc || "triangle", u = this.theme?.padSpread?.[this.currentPhase] ?? .3, m = 60 / this.tempo / 4 * 32 + 1.2;
-			this.lastPadStartTime = _, this.lastPadDuration = m, "release" !== this.currentPhase ? An(this.ctx, d, _, this.chordBus, m, e, this.voicePool, E, u) : An(this.ctx, [s, 1.5 * s], _, this.chordBus, m, !1, this.voicePool, E, u);
+			this.lastPadStartTime = _, this.lastPadDuration = m, "release" !== this.currentPhase ? pn(this.ctx, d, _, this.chordBus, m, e, this.voicePool, E, u) : pn(this.ctx, [s, 1.5 * s], _, this.chordBus, m, !1, this.voicePool, E, u);
 		}
 		this.handlePulseBass(i, r[0], _), this.handleRhythmSection(i, _);
 	}
@@ -18185,12 +18192,12 @@ var fn = class {
 		if (t - this.lastResolutionTime < 1.5) return;
 		this.lastResolutionTime = t, this.director.dischargeDebt(), this.reverbWet?.gain.cancelScheduledValues(t), this.reverbWet?.gain.setValueAtTime(this.reverbWet.gain.value, t), this.reverbWet?.gain.linearRampToValueAtTime(.18, t + .5), this.reverbWet?.gain.exponentialRampToValueAtTime(.1, t + 3), this.globalFilter && (this.globalFilter.frequency.setValueAtTime(this.globalFilter.frequency.value, t), this.globalFilter.frequency.exponentialRampToValueAtTime(2e4, t + .2));
 		const n = [
-			Xt.C4,
-			Xt.E4,
-			Xt.G4,
-			Xt.B4
+			jt.C4,
+			jt.E4,
+			jt.G4,
+			jt.B4
 		];
-		An(this.ctx, n, t, this.chordBus, 3 + 2 * Math.min(e, 1), !0, this.voicePool, "triangle", .35);
+		pn(this.ctx, n, t, this.chordBus, 3 + 2 * Math.min(e, 1), !0, this.voicePool, "triangle", .35);
 	}
 	async playMoveByType(e, t = 3.5) {
 		if (!this.enabled || !this.ctx) return;
@@ -18211,12 +18218,12 @@ var fn = class {
 	}
 	async playCaptureByWeight(e) {
 		var t, n, i;
-		this.enabled && this.ctx && (await this.resume(), "Q" === e || "R" === e ? (t = this.ctx, n = this.sfxBus, i = this.voicePool, an(t, t.currentTime, n, "massive", i)) : pn(this.ctx, this.sfxBus, this.voicePool));
+		this.enabled && this.ctx && (await this.resume(), "Q" === e || "R" === e ? (t = this.ctx, n = this.sfxBus, i = this.voicePool, rn(t, t.currentTime, n, "massive", i)) : On(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playCheckmate() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			sn(e, 110, i, 3, t, n), nn(e, 220, 110, 8, i, 1.5, t, n);
+			on(e, 110, i, 3, t, n), an(e, 220, 110, 8, i, 1.5, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playDeath() {
@@ -18235,23 +18242,23 @@ var fn = class {
 	async playGameStart() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			an(e, i, t, "heavy", n), sn(e, 220, i, 3, t, n);
+			rn(e, i, t, "heavy", n), on(e, 220, i, 3, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playTurnTick() {
 		var e, t, n;
-		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, nn(e, 2e3, 400, 1, e.currentTime, .05, t, n));
+		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, an(e, 2e3, 400, 1, e.currentTime, .05, t, n));
 	}
 	async playComboHit(e) {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n, i) {
 			const a = e.currentTime, r = 440 * Math.pow(1.05946, Math.min(t, 12));
-			nn(e, r, 2 * r, 2 + Math.min(.5 * t, 5), a, .4, n, i);
+			an(e, r, 2 * r, 2 + Math.min(.5 * t, 5), a, .4, n, i);
 		}(this.ctx, e, this.sfxBus, this.voicePool));
 	}
 	async playGoldPenalty() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			nn(e, 200, 100, 5, i, .6, t, n);
+			an(e, 200, 100, 5, i, .6, t, n);
 			const a = e.createOscillator();
 			a.type = "square", a.frequency.setValueAtTime(400, i), a.frequency.exponentialRampToValueAtTime(50, i + .6);
 			const r = n ? n.getGainNode() : e.createGain();
@@ -18278,18 +18285,18 @@ var fn = class {
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playNetworkRestore() {
-		this.enabled && this.ctx && (await this.resume(), On(this.ctx, this.sfxBus, this.voicePool));
+		this.enabled && this.ctx && (await this.resume(), hn(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playBossEntrance() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			an(e, i, t, "massive", n), sn(e, 65.41, i, 4, t, n);
+			rn(e, i, t, "massive", n), on(e, 65.41, i, 4, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playBossDefeat() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			an(e, i, t, "massive", n);
+			rn(e, i, t, "massive", n);
 			const a = [], r = [];
 			[
 				261.63,
@@ -18323,17 +18330,17 @@ var fn = class {
 	}
 	playLaserGrid() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, nn(e, 4e3, 150, 5, e.currentTime, .4, t));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, an(e, 4e3, 150, 5, e.currentTime, .4, t));
 	}
 	playWormhole() {
 		this.enabled && this.ctx && function(e, t) {
 			const n = e.currentTime, i = e.createStereoPanner();
-			i.pan.setValueAtTime(-.8, n), i.pan.linearRampToValueAtTime(.8, n + .8), rn(e, n, .8, 200, 3e3, i), i.connect(t);
+			i.pan.setValueAtTime(-.8, n), i.pan.linearRampToValueAtTime(.8, n + .8), sn(e, n, .8, 200, 3e3, i), i.connect(t);
 		}(this.ctx, this.sfxBus);
 	}
 	playLandmine() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, an(e, e.currentTime, t, "heavy"));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, rn(e, e.currentTime, t, "heavy"));
 	}
 	playMudSwamp() {
 		this.enabled && this.ctx && function(e, t) {
@@ -18361,7 +18368,7 @@ var fn = class {
 	}
 	playShield() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, rn(e, e.currentTime, .5, 3e3, 500, t));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, sn(e, e.currentTime, .5, 3e3, 500, t));
 	}
 	playTeleport() {
 		this.enabled && this.ctx && function(e, t) {
@@ -18381,7 +18388,7 @@ var fn = class {
 	playElectricShock() {
 		this.enabled && this.ctx && function(e, t) {
 			const n = e.currentTime;
-			for (let i = 0; i < 3; i++) nn(e, 3e3, 200, 10, n + .1 * i, .15, t);
+			for (let i = 0; i < 3; i++) an(e, 3e3, 200, 10, n + .1 * i, .15, t);
 		}(this.ctx, this.sfxBus);
 	}
 	playHazardWarning() {
@@ -18410,7 +18417,7 @@ var fn = class {
 	playCardReveal() {
 		if (!this.enabled || !this.ctx) return;
 		const e = this.ctx.currentTime;
-		dn(this.ctx, 1200, e, this.sfxBus), dn(this.ctx, 1600, e + .05, this.sfxBus);
+		En(this.ctx, 1200, e, this.sfxBus), En(this.ctx, 1600, e + .05, this.sfxBus);
 	}
 	playEquip() {
 		if (!this.enabled || !this.ctx) return;
@@ -18473,12 +18480,12 @@ var fn = class {
 	}
 	async playCapture() {
 		var e, t, n;
-		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, pn(e, t, n));
+		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, On(e, t, n));
 	}
 	async playCheck() {
 		if (!this.enabled || !this.ctx) return;
 		var e, t, n;
-		await this.resume(), e = this.ctx, t = this.sfxBus, nn(e, 400, 200, 3, e.currentTime, .6, t, n);
+		await this.resume(), e = this.ctx, t = this.sfxBus, an(e, 400, 200, 3, e.currentTime, .6, t, n);
 		const i = this.ctx.currentTime, a = this.globalFilter?.frequency.value ?? 2e4;
 		this.globalFilter?.frequency.cancelScheduledValues(i), this.globalFilter?.frequency.setValueAtTime(a, i), this.globalFilter?.frequency.setTargetAtTime(400, i, .2), this.globalFilter?.frequency.setTargetAtTime(2e4, i + .8, 2);
 	}
@@ -18522,7 +18529,7 @@ var fn = class {
 		if (!this.enabled || !this.ctx) return;
 		this.playUpgrade();
 		const e = this.ctx.currentTime;
-		sn(this.ctx, 440, e, 2, this.sfxBus);
+		on(this.ctx, 440, e, 2, this.sfxBus);
 	}
 	playUIClick() {
 		this.ctx && this.enabled && (this.resume(), function(e, t, n) {
@@ -18592,8 +18599,8 @@ var fn = class {
 		}
 	}
 };
-new fn();
-const yn = new fn(), Gn = {
+new yn();
+const Gn = new yn(), Cn = {
 	tempo: 94,
 	motifLength: 256,
 	arpLength: 16,
@@ -19467,11 +19474,11 @@ const yn = new fn(), Gn = {
 		}
 	]
 };
-let Cn = 0;
-const Pn = (e) => {
+let Pn = 0;
+const Dn = (e) => {
 	const t = e instanceof Error ? e.message : String(e);
 	return t.length > 240 ? `${t.slice(0, 240)}…` : t;
-}, Dn = (e, t, n) => {
+}, bn = (e, t, n) => {
 	const i = document.getElementById("root");
 	if (i) {
 		if ("adaptive" === e) i.style.cssText = "width: 100vw; height: 100dvh; overflow: hidden; background: #000; transition: width 0.3s ease, height 0.3s ease;";
@@ -19481,9 +19488,9 @@ const Pn = (e) => {
 		}
 		setTimeout(() => window.dispatchEvent(new Event("resize")), 50), setTimeout(() => window.dispatchEvent(new Event("resize")), 350);
 	}
-}, bn = async (e, t) => {
+}, Mn = async (e, t) => {
 	try {
-		const n = await import("./window-ygxrrZgP.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
+		const n = await import("./window-08H0FJjI.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
 		if (!i) return;
 		const a = "landscape" === t, r = (e, t) => ({
 			type: "Logical",
@@ -19502,7 +19509,7 @@ const Pn = (e) => {
 	} catch (n) {
 		"undefined" != typeof window && alert(`Tauri 尺寸调整失败: ${n?.message || n}`);
 	}
-}, Mn = (e, t) => ({
+}, Un = (e, t) => ({
 	appState: m,
 	gameMode: u,
 	difficulty: _,
@@ -19541,13 +19548,13 @@ const Pn = (e) => {
 	},
 	toggleAudio: () => {
 		const n = !t().audioEnabled;
-		return e({ audioEnabled: n }), n ? (yn.loadTheme(Gn), yn.enable(), yn.setMusicVolume(t().musicVolume), yn.setSfxVolume(t().sfxVolume), yn.startMusic()) : yn.disable(), n;
+		return e({ audioEnabled: n }), n ? (Gn.loadTheme(Cn), Gn.enable(), Gn.setMusicVolume(t().musicVolume), Gn.setSfxVolume(t().sfxVolume), Gn.startMusic()) : Gn.disable(), n;
 	},
 	setMusicVolume: (t) => {
-		e({ musicVolume: t }), yn.setMusicVolume(t);
+		e({ musicVolume: t }), Gn.setMusicVolume(t);
 	},
 	setSfxVolume: (t) => {
-		e({ sfxVolume: t }), yn.setSfxVolume(t);
+		e({ sfxVolume: t }), Gn.setSfxVolume(t);
 	},
 	setHapticsEnabled: (t) => {
 		e({ hapticsEnabled: t });
@@ -19564,36 +19571,36 @@ const Pn = (e) => {
 	setScreenOrientation: (t) => e({ screenOrientation: t }),
 	setAspectRatio: (t) => e({ aspectRatio: t }),
 	setDesktopResolution: async (n) => {
-		e({ desktopResolution: n }), "undefined" != typeof window && new URLSearchParams(window.location.search).has("tauri_mock") ? Dn(n, t().reserveMode, t().screenOrientation) : "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window) && await bn(n, t().reserveMode);
+		e({ desktopResolution: n }), "undefined" != typeof window && new URLSearchParams(window.location.search).has("tauri_mock") ? bn(n, t().reserveMode, t().screenOrientation) : "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window) && await Mn(n, t().reserveMode);
 	},
 	setReserveMode: async (n) => {
 		if (Rt()) {
-			const i = ++Cn;
+			const i = ++Pn;
 			try {
-				if (await It(n), i !== Cn) return;
+				if (await It(n), i !== Pn) return;
 				e({ reserveMode: n });
 			} catch (r) {
-				if (i !== Cn) return;
+				if (i !== Pn) return;
 				let n = !1;
 				try {
 					await It("auto"), n = !0;
 				} catch {}
-				if (i !== Cn) return;
+				if (i !== Pn) return;
 				n && e({ reserveMode: "auto" });
 				const { t: a, showDialog: s } = t(), o = a;
 				s({
 					type: "alert",
 					title: o.orientationLockTitle || "Screen Orientation",
-					message: `${o.orientationLockFailed || "The system rejected the orientation change."}\n${Pn(r)}`
+					message: `${o.orientationLockFailed || "The system rejected the orientation change."}\n${Dn(r)}`
 				});
 			}
 			return;
 		}
 		e({ reserveMode: n });
 		const i = "undefined" != typeof window && new URLSearchParams(window.location.search).has("tauri_mock"), a = t().desktopResolution || "adaptive";
-		i ? Dn(a, n, t().screenOrientation) : At() || "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window) && await bn(a, n);
+		i ? bn(a, n, t().screenOrientation) : At() || "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window) && await Mn(a, n);
 	}
-}), Un = (e) => ({
+}), Kn = (e) => ({
 	isAiThinking: !1,
 	draggingItemType: null,
 	draggingItemEffectId: null,
@@ -19620,7 +19627,7 @@ const Pn = (e) => {
 		mouseRawY: n
 	}),
 	setHoveredRangePreview: (t) => e({ hoveredRangePreview: t })
-}), Kn = (e) => ({
+}), vn = (e) => ({
 	isMenuOpen: !1,
 	showRules: !1,
 	showSurrenderConfirm: !1,
@@ -19643,7 +19650,7 @@ const Pn = (e) => {
 		isOpen: !1
 	} : null }))
 });
-var vn = {
+var kn = {
 	mainGridMode: "board",
 	bgGridMode: "multiple",
 	bgGridMultiple: 10,
@@ -19721,8 +19728,8 @@ var vn = {
 		gridStyle: "lines"
 	}
 };
-const kn = {
-	...vn.visualConfig,
+const Bn = {
+	...kn.visualConfig,
 	gridStyle: "lines",
 	connectionLineIdleSimplify: !0,
 	noiseStrength: .02,
@@ -19733,14 +19740,14 @@ const kn = {
 	floating3DEnabled: !0,
 	showEndgameBackground: !0,
 	iridescence: !0
-}, Bn = (e, t) => ({
-	visualConfig: { ...kn },
-	main: vn.main,
-	bg: vn.bg,
-	forceGains: vn.forceGains,
-	mainGridMode: vn.mainGridMode,
-	bgGridMode: vn.bgGridMode,
-	bgGridMultiple: vn.bgGridMultiple,
+}, Hn = (e, t) => ({
+	visualConfig: { ...Bn },
+	main: kn.main,
+	bg: kn.bg,
+	forceGains: kn.forceGains,
+	mainGridMode: kn.mainGridMode,
+	bgGridMode: kn.bgGridMode,
+	bgGridMultiple: kn.bgGridMultiple,
 	activeEditLayer: "main",
 	setMainGridMode: (t) => e({ mainGridMode: t }),
 	setBgGridMode: (t) => e({ bgGridMode: t }),
@@ -19771,18 +19778,18 @@ const kn = {
 			...i
 		};
 	})
-}), Hn = (Fn ? tt(Fn) : tt)(at((e, t, n) => ({
+}), Fn = (wn ? tt(wn) : tt)(at((e, t, n) => ({
 	_hasHydrated: !1,
 	setHasHydrated: (t) => e({ _hasHydrated: t }),
-	...Mn(e, t),
+	...Un(e, t),
+	...vn(e),
 	...Kn(e),
-	...Un(e),
-	...Bn(e, 0)
+	...Hn(e, 0)
 }), {
 	name: "Relarch-ui-settings-v4",
 	version: 5,
 	migrate: (e) => (At() && e?.visualConfig && (e.visualConfig.crtCurvature = !1), e),
-	storage: nt(() => qt ? Yt : window.localStorage),
+	storage: nt(() => zt ? qt : window.localStorage),
 	partialize: (e) => ({
 		language: e.language,
 		audioEnabled: e.audioEnabled,
@@ -19840,30 +19847,32 @@ const kn = {
 	},
 	onRehydrateStorage: () => (e, t) => {
 		if (e?.hapticsEnabled, e && Rt()) {
-			const n = e.reserveMode;
-			if ("auto" !== n) {
-				const i = () => e.setHasHydrated(!0), a = setTimeout(i, 1200);
-				(async (e) => {
-					if (!Rt()) return !1;
-					try {
-						return await Tt(e), !0;
-					} catch (t) {
-						return !1;
-					}
-				})(n).then((e) => {
-					if (clearTimeout(a), !e) {
-						It("auto").catch(() => {}), Hn.setState({ reserveMode: "auto" });
-						const { t: e, showDialog: t } = Hn.getState(), n = e;
-						t({
-							type: "alert",
-							title: n.orientationLockTitle || "Screen Orientation",
-							message: n.orientationLockFailed || "The system rejected the orientation change. Switched back to Auto."
-						});
-					}
-					i();
-				});
-				return;
-			}
+			const t = e.reserveMode;
+			if ("auto" !== t) return void ((e, t) => {
+				if ("auto" === e) return void t.reveal();
+				let n, i = !1;
+				const a = () => {
+					Promise.resolve(t.release()).catch(() => {});
+				}, r = () => {
+					i || (i = !0, void 0 !== n && clearTimeout(n), a(), t.onFailure(), t.reveal());
+				};
+				n = setTimeout(r, t.timeoutMs ?? 1200), t.restore(e).then((e) => {
+					i ? e && a() : (i = !0, void 0 !== n && clearTimeout(n), e || (a(), t.onFailure()), t.reveal());
+				}, () => r());
+			})(t, {
+				restore: St,
+				release: () => It("auto"),
+				onFailure: () => {
+					Fn.setState({ reserveMode: "auto" });
+					const { t: e, showDialog: t } = Fn.getState(), n = e;
+					t({
+						type: "alert",
+						title: n.orientationLockTitle || "Screen Orientation",
+						message: n.orientationLockFailed || "The system rejected the orientation change. Switched back to Auto."
+					});
+				},
+				reveal: () => e.setHasHydrated(!0)
+			});
 			It("auto").catch(() => {});
 		}
 		e?.setHasHydrated(!0), setTimeout(() => {
@@ -19871,23 +19880,23 @@ const kn = {
 		}, 150);
 	}
 }));
-var Fn;
+var wn;
 if ("undefined" != typeof window && void 0 !== window.matchMedia) {
 	const e = () => {
 		if (pt()) return;
 		const e = window.matchMedia("(orientation: landscape)").matches;
 		requestAnimationFrame(() => {
-			Hn.getState().setScreenOrientation(e ? "landscape" : "portrait");
+			Fn.getState().setScreenOrientation(e ? "landscape" : "portrait");
 		});
 	}, t = window.matchMedia("(orientation: landscape)");
 	try {
 		t.addEventListener("change", e);
-	} catch (ri) {
+	} catch (si) {
 		t.addListener(e);
 	}
-	e(), window.addEventListener("resize", e), window.useUIStore = Hn;
+	e(), window.addEventListener("resize", e), window.useUIStore = Fn;
 }
-var wn = class e {
+var xn = class e {
 	static {
 		this.MAX_DEPTH = 16;
 	}
@@ -19903,7 +19912,7 @@ var wn = class e {
 		else for (let o = 0; o < 8; o++) {
 			for (let n = 0; n < 8; n++) {
 				const i = e[o][n];
-				if (i && i.color === t && (i.type === E.KING || Xn.isProxyKing(i))) {
+				if (i && i.color === t && (i.type === E.KING || jn.isProxyKing(i))) {
 					s = !0;
 					break;
 				}
@@ -19913,7 +19922,7 @@ var wn = class e {
 		return !s;
 	}
 	static produceScript(t, n, i) {
-		qn.build(n.board, n.metadata), n.interceptors = Te.build(n.board, n.metadata);
+		zn.build(n.board, n.metadata), n.interceptors = Te.build(n.board, n.metadata);
 		const a = new te(n.currentSeed || Date.now()), r = [...t], s = [], o = /* @__PURE__ */ new Set();
 		n.depth = 0, n.actionCount = 0;
 		let c = !1, l = !1;
@@ -20006,9 +20015,9 @@ var wn = class e {
 				l = d;
 				const e = n.board[d.r][d.c];
 				if (e) {
-					if (c = e, i && zn.isInvulnerable(e, i, n.board, d.r, d.c, n.metadata)) {
+					if (c = e, i && Zn.isInvulnerable(e, i, n.board, d.r, d.c, n.metadata)) {
 						o = !0;
-						const t = "zh" === Hn.getState().language || "tw" === Hn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
+						const t = "zh" === Fn.getState().language || "tw" === Fn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
 						return s.unshift({
 							type: "PLAY_SOUND",
 							soundId: "SHIELD"
@@ -20030,7 +20039,7 @@ var wn = class e {
 						const c = () => {
 							o = !0;
 						}, E = [];
-						Xn.handleHook("onDeath", {
+						jn.handleHook("onDeath", {
 							board: n.board,
 							r: d.r,
 							c: d.c,
@@ -20063,7 +20072,7 @@ var wn = class e {
 		});
 	}
 	static applyAction(e, t, n) {
-		if (Wn.apply(e, t), t.script && t.script.length > 0) {
+		if (Vn.apply(e, t), t.script && t.script.length > 0) {
 			const e = ze(t.board), i = Ze(t.metadata);
 			for (const a of t.script) n.push({
 				action: a,
@@ -20098,7 +20107,7 @@ var wn = class e {
 		for (let c = 0; c < 8; c++) {
 			for (let e = 0; e < 8; e++) {
 				const n = a.board[c][e];
-				if (n && n.color === t.color && n.id !== t.id && (n.type === E.KING || Xn.isProxyKing(n))) {
+				if (n && n.color === t.color && n.id !== t.id && (n.type === E.KING || jn.isProxyKing(n))) {
 					o = !0;
 					break;
 				}
@@ -20115,7 +20124,7 @@ var wn = class e {
 			}
 		}, r.length > 0 && "MOVE" === r[0].type && r[0]._killInjected) {
 			const e = r.shift();
-			Wn.apply(e, a), s.push({
+			Vn.apply(e, a), s.push({
 				action: e,
 				boardSnapshot: ze(a.board),
 				metadataSnapshot: Ze(a.metadata)
@@ -20168,14 +20177,14 @@ var wn = class e {
 		};
 		if ("MOVE" === e.type && i) {
 			const n = i.uid && this.findPieceByUid(o, i.uid) || i;
-			if (Xn.handleHook("onAfterMove", {
+			if (jn.handleHook("onAfterMove", {
 				...c,
 				piece: n,
 				r: e.to.r,
 				c: e.to.c,
 				from: e.from,
 				victim: a || void 0
-			}), (t.metadata?.squares?.[`${e.to.r},${e.to.c}`])?.some((e) => e.id === O) && Xn.handleSquareHook("onAfterMove", e.to.r, e.to.c, {
+			}), (t.metadata?.squares?.[`${e.to.r},${e.to.c}`])?.some((e) => e.id === O) && jn.handleSquareHook("onAfterMove", e.to.r, e.to.c, {
 				...c,
 				piece: n,
 				r: e.to.r,
@@ -20201,7 +20210,7 @@ var wn = class e {
 			const s = r || this.resolvePos(e, o), d = a || (s ? o[s.r][s.c] : null);
 			if (d && d.color !== i.color && s) {
 				const a = i.uid && this.findPieceByUid(o, i.uid) || i;
-				if (Xn.handleHook("onKill", {
+				if (jn.handleHook("onKill", {
 					...c,
 					piece: a,
 					victim: d,
@@ -20246,12 +20255,12 @@ var wn = class e {
 			}
 		} else if ("SPAWN" === e.type) {
 			const n = this.resolvePos(e, o);
-			n && (Xn.handleHook("onDeploy", {
+			n && (jn.handleHook("onDeploy", {
 				...c,
 				piece: e.piece,
 				r: n.r,
 				c: n.c
-			}), Xn.handleSquareHook("onDeploy", n.r, n.c, {
+			}), jn.handleSquareHook("onDeploy", n.r, n.c, {
 				...c,
 				piece: e.piece,
 				r: n.r,
@@ -20261,7 +20270,7 @@ var wn = class e {
 			const t = e.pos || this.resolvePos(e, o);
 			if (t) {
 				const e = o[t.r][t.c];
-				e && Xn.handleHook("onLevelUp", {
+				e && jn.handleHook("onLevelUp", {
 					...c,
 					piece: e,
 					r: t.r,
@@ -20309,7 +20318,7 @@ var wn = class e {
 		if (e.pos) return e.pos;
 	}
 };
-const xn = {
+const Wn = {
 	MOVE: (e, t) => {
 		const { board: n } = t, i = n[e.from.r][e.from.c];
 		if (!i) return;
@@ -20323,7 +20332,7 @@ const xn = {
 		n[e.from.r][e.from.c] = i.stackedPiece || null, r.stackedPiece = r.stackedPiece || void 0, n[e.to.r][e.to.c] = r, r.abilityMask = ee.resolveMask(r);
 	},
 	KILL: (e, t) => {
-		const n = Qn(e, t.board);
+		const n = Yn(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (e.targetId && i && i.id !== e.targetId && i.uid !== e.targetId) return;
@@ -20334,7 +20343,7 @@ const xn = {
 		}
 	},
 	SPAWN: (e, t) => {
-		const n = Qn(e, t.board);
+		const n = Yn(e, t.board);
 		if (n) {
 			const i = { ...e.piece };
 			i.skills = [...new Set([
@@ -20362,7 +20371,7 @@ const xn = {
 		}, s.abilityMask = ee.resolveMask(s), n[i][a] = s;
 	},
 	ADD_STATUS: (e, t) => {
-		const n = Qn(e, t.board);
+		const n = Yn(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (i) {
@@ -20370,7 +20379,7 @@ const xn = {
 					...i,
 					statuses: [...i.statuses || []]
 				};
-				Xn.applyStatus(a, e.statusId, e.duration, e.metadata), a.abilityMask = ee.resolveMask(a), t.board[n.r][n.c] = a, t.isAISimulation || i.color !== d || q.emit(z, {
+				jn.applyStatus(a, e.statusId, e.duration, e.metadata), a.abilityMask = ee.resolveMask(a), t.board[n.r][n.c] = a, t.isAISimulation || i.color !== d || q.emit(z, {
 					key: `status_applied_${e.statusId}`,
 					value: 1,
 					isLifetimeOnly: !0
@@ -20379,7 +20388,7 @@ const xn = {
 		}
 	},
 	REMOVE_STATUS: (e, t) => {
-		const n = Qn(e, t.board);
+		const n = Yn(e, t.board);
 		if (n) {
 			const i = t.board[n.r][n.c];
 			if (i && i.statuses) {
@@ -20414,7 +20423,7 @@ const xn = {
 		t.deployedUids = t.deployedUids.filter((t) => t !== e.uid);
 	},
 	REMOVE_PIECE: (e, t) => {
-		const n = Qn(e, t.board);
+		const n = Yn(e, t.board);
 		if (n) {
 			const e = t.board[n.r][n.c];
 			e && (t.metadata.recentDeaths = {
@@ -20436,7 +20445,7 @@ const xn = {
 	TICK_PIECE: (e, t) => {
 		const n = t.board[e.pos.r][e.pos.c];
 		if (n) {
-			const i = Yn(n);
+			const i = qn(n);
 			i.abilityMask = ee.resolveMask(i), t.board[e.pos.r][e.pos.c] = i, t.roster && (t.roster = t.roster.map((e) => e.uid === n.uid ? i : e));
 		}
 	},
@@ -20458,7 +20467,7 @@ const xn = {
 		}
 	},
 	UPDATE_ROSTER_PIECE: (e, t) => {
-		const n = Wn.getActivePieces(t.board);
+		const n = Vn.getActivePieces(t.board);
 		for (const { r: i, c: a, piece: r } of n) if (r.uid === e.pieceUid || r.id === e.pieceId) {
 			const n = {
 				...r,
@@ -20520,7 +20529,7 @@ const xn = {
 	SET_UI_SELECTION: () => {},
 	DELAY: () => {}
 };
-var Wn = class e {
+var Vn = class e {
 	static finalizeInference(e) {
 		for (let n = 0; n < 8; n++) for (let t = 0; t < 8; t++) {
 			const i = e.board[n][t];
@@ -20540,7 +20549,7 @@ var Wn = class e {
 		e.metadata.cache = Re.apply(e.metadata.cache, e.board, e.metadata, e.turn, [], e.levelConstraints, t);
 	}
 	static apply(t, n) {
-		const i = xn[t.type];
+		const i = Wn[t.type];
 		i && i(t, n);
 		const a = [];
 		"pos" in t && t.pos && a.push(t.pos), "from" in t && t.from && a.push(t.from), "to" in t && t.to && a.push(t.to), "posA" in t && t.posA && a.push(t.posA), "posB" in t && t.posB && a.push(t.posB);
@@ -20579,7 +20588,7 @@ var Wn = class e {
 		n.isAISimulation = !0, globalThis.isAISimulation = !0;
 		const r = new te(n.currentSeed || Date.now());
 		try {
-			n.interceptors = Te.build(n.board, n.metadata), wn.calculateSequence(t, n, i);
+			n.interceptors = Te.build(n.board, n.metadata), xn.calculateSequence(t, n, i);
 			for (let t = 0; t < 8; t++) for (let i = 0; i < 8; i++) {
 				const a = n.board[t][i];
 				a && (a.statuses && a.statuses.length > 0 || a.stackedPiece) && e.apply({
@@ -20607,7 +20616,7 @@ var Wn = class e {
 			const s = [];
 			for (let e = 0; e < 8; e++) for (let t = 0; t < 8; t++) {
 				const i = n.board[e][t];
-				i && i.color === n.turn && Xn.handleHook("onTurnStart", {
+				i && i.color === n.turn && jn.handleHook("onTurnStart", {
 					board: n.board,
 					r: e,
 					c: t,
@@ -20624,7 +20633,7 @@ var Wn = class e {
 					isAISimulation: n.isAISimulation
 				});
 			}
-			s.length > 0 && wn.calculateSequence(s, n), n.currentSeed = r.getSeed(), n.metadata.cache = Re.apply(n.metadata.cache, n.board, n.metadata, n.turn, [], n.levelConstraints, !0);
+			s.length > 0 && xn.calculateSequence(s, n), n.currentSeed = r.getSeed(), n.metadata.cache = Re.apply(n.metadata.cache, n.board, n.metadata, n.turn, [], n.levelConstraints, !0);
 		} catch (s) {
 			if ("ACTION_QUEUE_OVERFLOW" === s.message) return e.undo(n, a), a;
 			throw s;
@@ -20645,11 +20654,11 @@ var Wn = class e {
 		});
 		return t;
 	}
-}, Vn = class {
+}, Qn = class {
 	static computeActionResults(e, t, n) {
 		return {
 			nextContext: t,
-			script: wn.calculateSequence(e, t, n)
+			script: xn.calculateSequence(e, t, n)
 		};
 	}
 	static fastCloneContext(e) {
@@ -20704,9 +20713,9 @@ var Wn = class e {
 		};
 	}
 };
-function Qn(e, t) {
+function Yn(e, t) {
 	if (e.targetId) {
-		const n = Wn.getActivePieces(t);
+		const n = Vn.getActivePieces(t);
 		for (const { r: t, c: i, piece: a } of n) {
 			if (a.id === e.targetId || a.uid === e.targetId) return {
 				r: t,
@@ -20720,13 +20729,13 @@ function Qn(e, t) {
 	}
 	return e.pos;
 }
-function Yn(e) {
+function qn(e) {
 	const t = {
 		...e,
 		statuses: e.statuses ? e.statuses.map((e) => ({ ...e })) : [],
 		traits: e.traits ? [...e.traits] : []
 	};
-	t.type === E.KING && (t.statuses = t.statuses.filter((e) => e.id !== A.INVISIBLE && e.id !== A.PETRIFIED)), t.stackedPiece && (t.stackedPiece = Yn(t.stackedPiece)), t.statuses.length > 0 && (t.statuses = t.statuses.map((e) => e.duration >= 99 ? e : (e.duration <= 1 && e.id === A.BETRAYED && e.originalColor && (t.color = e.originalColor), {
+	t.type === E.KING && (t.statuses = t.statuses.filter((e) => e.id !== A.INVISIBLE && e.id !== A.PETRIFIED)), t.stackedPiece && (t.stackedPiece = qn(t.stackedPiece)), t.statuses.length > 0 && (t.statuses = t.statuses.map((e) => e.duration >= 99 ? e : (e.duration <= 1 && e.id === A.BETRAYED && e.originalColor && (t.color = e.originalColor), {
 		...e,
 		duration: e.duration - 1
 	})).filter((e) => e.duration > 0));
@@ -20737,7 +20746,7 @@ function Yn(e) {
 		...t.traits || []
 	])], t;
 }
-var qn = class {
+var zn = class {
 	static {
 		this.globalInvulnerabilityMods = [];
 	}
@@ -20746,7 +20755,7 @@ var qn = class {
 	}
 	static build(e, t) {
 		this.globalInvulnerabilityMods = [], this.globalSquareBlockMods = [];
-		const n = Wn.getActivePieces(e);
+		const n = Vn.getActivePieces(e);
 		for (const { piece: i, r: a, c: r } of n) {
 			const t = j.getModifiers(i, e, a, r);
 			for (const e of t) e.invulnerable && this.globalInvulnerabilityMods.push({
@@ -20772,7 +20781,7 @@ var qn = class {
 			});
 		}
 	}
-}, zn = class {
+}, Zn = class {
 	static isSteady(e) {
 		return !!e && (!(!ee.has(e, "KING_STEADY") && !ee.has(e, "EQ_STABILIZER")) || !!e.skills?.includes("KING_STEADY") || !!e.traits?.includes("KING_STEADY") || !!e.equippedItems?.some((e) => "EQ_STABILIZER" === e.effectId));
 	}
@@ -20798,7 +20807,7 @@ var qn = class {
 			value: 1,
 			isLifetimeOnly: !0
 		}), !0;
-		for (const l of qn.globalInvulnerabilityMods) if ((l.piece.id === e.id || ee.has(l.piece, "GENERIC_FIREWALL") || l.broadcast) && l.fn({
+		for (const l of zn.globalInvulnerabilityMods) if ((l.piece.id === e.id || ee.has(l.piece, "GENERIC_FIREWALL") || l.broadcast) && l.fn({
 			board: n,
 			piece: e,
 			r: i,
@@ -20844,7 +20853,7 @@ var qn = class {
 			networkedMap: s
 		}))));
 	}
-}, Zn = class {
+}, Xn = class {
 	static {
 		this.hookDepth = 0;
 	}
@@ -20917,7 +20926,7 @@ var qn = class {
 				if (t.piece.equippedItems && a(t.piece.equippedItems.map((e) => e.effectId))) return !0;
 			}
 			if ("onUse" !== e && t.board && t.piece) {
-				const i = Wn.getActivePieces(t.board);
+				const i = Vn.getActivePieces(t.board);
 				for (const { piece: a, r, c: s } of i) {
 					if (a.uid === t.piece.uid) continue;
 					if (X.isSilenced(a)) continue;
@@ -20965,7 +20974,7 @@ var qn = class {
 		}
 		return s;
 	}
-}, Xn = class {
+}, jn = class {
 	static register(e) {
 		Z.register(e);
 	}
@@ -20994,13 +21003,13 @@ var qn = class {
 		return this.hasModifier(e, "proxyKing");
 	}
 	static isSteady(e, t, n, i) {
-		return zn.isSteady(e);
+		return Zn.isSteady(e);
 	}
 	static isSilenced(e, t, n, i) {
 		return X.isSilenced(e, t, n, i);
 	}
 	static isPieceFunctional(e, t, n, i, a, r, s) {
-		return zn.canAct(e, t, n, i, a, r, s);
+		return Zn.canAct(e, t, n, i, a, r, s);
 	}
 	static isSuppressed(e, t, n, i) {
 		return !1;
@@ -21012,10 +21021,10 @@ var qn = class {
 		X.applyStatus(e, t, n, i);
 	}
 	static handleHook(e, t) {
-		return Zn.handleHook(e, t);
+		return Xn.handleHook(e, t);
 	}
 	static handleSquareHook(e, t, n, i, a) {
-		return Zn.handleSquareHook(e, t, n, i, a);
+		return Xn.handleSquareHook(e, t, n, i, a);
 	}
 	static applyModifiers(e, t, n, i, a, r, s) {
 		const o = this.getModifiers(t, n, i, a), c = (t.statuses || []).some((e) => e.id === A.FROZEN || e.id === A.PETRIFIED), l = o.some((e) => e.bypassFrozen && e.bypassFrozen({
@@ -21050,7 +21059,7 @@ var qn = class {
 		}
 		return E.filter((e) => {
 			const i = n[e.r][e.c];
-			return !i || !i.statuses?.some((e) => e.id === A.PETRIFIED) && (!!i.statuses?.some((e) => e.id === A.FLATTENED) || (i.color === t.color || !zn.isHidden(i, t.color, n, e.r, e.c)) && (i.color === t.color ? !(!i.statuses?.some((e) => e.id === A.FLATTENED) || i.stackedPiece) || d.some((t) => t.r === e.r && t.c === e.c) : !zn.isInvulnerable(i, t, n, e.r, e.c, r, s)));
+			return !i || !i.statuses?.some((e) => e.id === A.PETRIFIED) && (!!i.statuses?.some((e) => e.id === A.FLATTENED) || (i.color === t.color || !Zn.isHidden(i, t.color, n, e.r, e.c)) && (i.color === t.color ? !(!i.statuses?.some((e) => e.id === A.FLATTENED) || i.stackedPiece) || d.some((t) => t.r === e.r && t.c === e.c) : !Zn.isInvulnerable(i, t, n, e.r, e.c, r, s)));
 		});
 	}
 	static executePriceHooks(e, t) {
@@ -21074,7 +21083,7 @@ var qn = class {
 		return Math.max(5, n.value);
 	}
 };
-const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
+const Jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 	[
 		[-1, -1],
 		[-1, 1],
@@ -21096,7 +21105,7 @@ const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 			o += r, c += s;
 		}
 	});
-}, Jn = [
+}, $n = [
 	{
 		id: "BISHOP_REFRACTION",
 		name: "反射",
@@ -21427,9 +21436,9 @@ const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 		pieceType: E.BISHOP,
 		description: "被该棋子攻击控制范围覆盖的敌方棋子无法触发主动技能。",
 		hooks: {
-			onAfterMove: jn,
-			onTurnStart: jn,
-			onDeploy: jn
+			onAfterMove: Jn,
+			onTurnStart: Jn,
+			onDeploy: Jn
 		}
 	},
 	{
@@ -21864,7 +21873,7 @@ const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 					for (; Q.isValidPos(o, c);) {
 						const t = e[o][c];
 						if (t) {
-							t.color === i.color || t.type === E.KING || Xn.isSteady(t, e, o, c) || a.push({
+							t.color === i.color || t.type === E.KING || jn.isSteady(t, e, o, c) || a.push({
 								pos: {
 									r: o,
 									c
@@ -21888,7 +21897,7 @@ const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 			execute: (e, t, n, i, a, r) => {
 				if (!a) return;
 				const s = e[a.r][a.c];
-				s && (Xn.isSteady(s, e, a.r, a.c) || (r({
+				s && (jn.isSteady(s, e, a.r, a.c) || (r({
 					type: "PLAY_SOUND",
 					soundId: "WORMHOLE"
 				}), r({
@@ -21921,11 +21930,11 @@ const jn = ({ board: e, r: t, c: n, piece: i, emit: a }) => {
 		}
 	}
 ];
-var $n = class {
+var ei = class {
 	static resolve(e, t, n) {
 		const i = t.isAISimulation || !0 === globalThis.isAISimulation, a = [], r = Te.build(t.board, t.metadata);
 		if ("use_skill" === e.type && e.from && e.skillId) {
-			const n = t.board[e.from.r][e.from.c], i = Xn.getDefinition(e.skillId);
+			const n = t.board[e.from.r][e.from.c], i = jn.getDefinition(e.skillId);
 			return n && X.isSilenced(n, t.board, e.from.r, e.from.c) || n && i && i.activeSpec && i.activeSpec.execute(t.board, e.from.r, e.from.c, n, e.choice, (e) => a.push(e), {
 				board: t.board,
 				piece: n,
@@ -21943,14 +21952,14 @@ var $n = class {
 		if ("strike" === e.type) {
 			const e = t.board[s.r][s.c], n = t.board[o.r][o.c];
 			if (!e || !n || n.color === e.color) return a;
-			if (r.invulnerable.some((i) => !(i.pieceUid !== n.uid && !i.broadcast && !Xn.hasSkill(e, "GENERIC_FIREWALL")) && i.fn({
+			if (r.invulnerable.some((i) => !(i.pieceUid !== n.uid && !i.broadcast && !jn.hasSkill(e, "GENERIC_FIREWALL")) && i.fn({
 				board: t.board,
 				piece: n,
 				r: o.r,
 				c: o.c,
 				metadata: t.metadata
 			}, e))) {
-				const e = "zh" === Hn.getState().language || "tw" === Hn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
+				const e = "zh" === Fn.getState().language || "tw" === Fn.getState().language ? "免疫，无法攻击" : "IMMUNE: ATTACK BLOCKED";
 				return a.push({
 					type: "PLAY_SOUND",
 					soundId: "SHIELD"
@@ -22050,7 +22059,7 @@ var $n = class {
 			nextTurn: e.turn === l ? d : l
 		}];
 	}
-}, ei = class {
+}, ti = class {
 	static generateAllActions(e, t) {
 		const { board: n, turn: i, metadata: a, reserves: r, hasDeployedThisTurn: s } = e, o = Te.build(n, a), c = [], l = a.lockedActionUid;
 		if (!t && !s && !l) {
@@ -22069,9 +22078,9 @@ var $n = class {
 			if (s && s.color === i) {
 				if (l && s.uid !== l) continue;
 				if (!t && !X.isSilenced(s, n, d, r)) {
-					const t = [...Xn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
+					const t = [...jn.getAllSkills(s) || [], ...s.equippedItems?.map((e) => e.effectId) || []];
 					for (const i of t) {
-						const t = Xn.getDefinition(i);
+						const t = jn.getDefinition(i);
 						if (t && t.activeSpec) {
 							const a = t.activeSpec;
 							if (a.cooldownKey && (s.metadata?.[a.cooldownKey] || 0) > 0) continue;
@@ -22111,7 +22120,7 @@ var $n = class {
 						}
 					}
 				}
-				const E = ce(n, d, r, a, e.levelConstraints, o), u = Xn.getAllSkills(s).some((e) => D.REMOTE_STRIKE_SKILLS.includes(e)) || s.equippedItems && s.equippedItems.some((e) => D.REMOTE_STRIKE_ITEMS.includes(e.effectId));
+				const E = ce(n, d, r, a, e.levelConstraints, o), u = jn.getAllSkills(s).some((e) => D.REMOTE_STRIKE_SKILLS.includes(e)) || s.equippedItems && s.equippedItems.some((e) => D.REMOTE_STRIKE_ITEMS.includes(e.effectId));
 				for (const e of E) {
 					const a = n[e.r][e.c], o = !(!a || a.color === i);
 					t && !o || (u && o && !X.isSilenced(s, n, d, r) ? c.push({
@@ -22148,7 +22157,7 @@ var $n = class {
 		return c;
 	}
 };
-const ti = {
+const ni = {
 	[E.PAWN]: 100,
 	[E.KNIGHT]: 320,
 	[E.BISHOP]: 330,
@@ -22156,7 +22165,7 @@ const ti = {
 	[E.QUEEN]: 900,
 	[E.KING]: 5e4
 };
-var ni = class {
+var ii = class {
 	static isCapture(e, t) {
 		if ("strike" === t.type) return !0;
 		if ("move" === t.type && t.from && t.to) {
@@ -22169,7 +22178,7 @@ var ni = class {
 		if (!t.from || !t.to) return 0;
 		const n = e.board[t.from.r][t.from.c], i = e.board[t.to.r][t.to.c];
 		if (!n || !i) return 0;
-		const a = ti[n.type] || 0, r = ti[i.type] || 0, s = n.color === l ? d : l, o = e.metadata.cache ? s === l ? e.metadata.cache.whiteNetwork : e.metadata.cache.blackNetwork : void 0;
+		const a = ni[n.type] || 0, r = ni[i.type] || 0, s = n.color === l ? d : l, o = e.metadata.cache ? s === l ? e.metadata.cache.whiteNetwork : e.metadata.cache.blackNetwork : void 0;
 		let c = !1;
 		for (let l = 0; l < 8; l++) {
 			for (let n = 0; n < 8; n++) {
@@ -22213,7 +22222,7 @@ var ni = class {
 	static isBadCapture(e, t) {
 		return ("move" === t.type || "strike" === t.type) && !!t.to && e.board[t.to.r][t.to.c]?.type !== E.KING && !this.isKingInCheck(e, e.turn) && this.SEE_Approx(e, t) < -50;
 	}
-}, ii = class {
+}, ai = class {
 	static evaluate(e, t) {
 		if (e.winner === d) return t === d ? 1e6 : -1e6;
 		if (e.winner === l) return t === l ? 1e6 : -1e6;
@@ -22222,7 +22231,7 @@ var ni = class {
 		if (t === l && e.levelConstraints?.proxyKing) {
 			let e = !1, t = 0;
 			i.forEach((n) => n.forEach((n) => {
-				n && n.color === d && (n.type === E.KING || Xn.isProxyKing(n) ? e = !0 : t++);
+				n && n.color === d && (n.type === E.KING || jn.isProxyKing(n) ? e = !0 : t++);
 			})), !e && t > 0 && (n += 8e4);
 		}
 		let r = null, s = null;
@@ -22259,13 +22268,13 @@ var ni = class {
 			if (!e) return;
 			const a = e.color === d, r = a ? !m || m[t][n] : !u || u[t][n];
 			let s = 0;
-			const o = Xn.getModifiers(e, i, t, n).find((e) => e.pieceValueOverride)?.pieceValueOverride?.({
+			const o = jn.getModifiers(e, i, t, n).find((e) => e.pieceValueOverride)?.pieceValueOverride?.({
 				board: i,
 				piece: e,
 				r: t,
 				c: n
 			});
-			s = void 0 !== o ? o : ti[e.type] || 0;
+			s = void 0 !== o ? o : ni[e.type] || 0;
 			const c = {
 				FROZEN: .8 * -s,
 				PETRIFIED: .9 * -s,
@@ -22276,8 +22285,8 @@ var ni = class {
 				GRAVITY_LOCKED: -20,
 				OVERLOADED: 40
 			};
-			e.statuses?.forEach((e) => s += c[e.id] || 0), r || e.type === E.KING || (s *= .2), Xn.getAllSkills(e).forEach((e) => {
-				const t = Xn.getDefinition(e);
+			e.statuses?.forEach((e) => s += c[e.id] || 0), r || e.type === E.KING || (s *= .2), jn.getAllSkills(e).forEach((e) => {
+				const t = jn.getDefinition(e);
 				s += {
 					COMMON: 20,
 					RARE: 60,
@@ -22294,8 +22303,8 @@ var ni = class {
 			}), a ? A += s : _ += s;
 		}));
 		const T = e.reserves;
-		if (T) for (const E of Object.keys(T[l])) _ += (T[l][E] || 0) * (ti[E] || 0) * .8, A += (T[d][E] || 0) * (ti[E] || 0) * .8;
-		n += A - _, n += 8 * (O - p), ni.isKingInCheck(e, d) && (n -= 500), ni.isKingInCheck(e, l) && (n += 500);
+		if (T) for (const E of Object.keys(T[l])) _ += (T[l][E] || 0) * (ni[E] || 0) * .8, A += (T[d][E] || 0) * (ni[E] || 0) * .8;
+		n += A - _, n += 8 * (O - p), ii.isKingInCheck(e, d) && (n -= 500), ii.isKingInCheck(e, l) && (n += 500);
 		const S = (e, t) => {
 			if (!e) return 0;
 			let n = 0;
@@ -22315,8 +22324,8 @@ var ni = class {
 		return t === l ? -g : g;
 	}
 };
-Xn.register(Jn), Xn.register(ge), Xn.register(Ne), Xn.register(Le), Xn.register(fe), Xn.register(ye), Xn.register(He), Xn.register(we), Xn.register(Pe);
-const ai = new class {
+jn.register($n), jn.register(ge), jn.register(Ne), jn.register(Le), jn.register(fe), jn.register(ye), jn.register(He), jn.register(we), jn.register(Pe);
+const ri = new class {
 	constructor() {
 		this.nodesVisited = 0, this.qNodesVisited = 0, this.prunedNodes = 0, this.startTime = 0, this.timeout = !1, this.thinkingColor = l, this.TIME_LIMIT = 1200, this.historyTable = new Int32Array(4096), this.killerMoves = [], this.ttCache = /* @__PURE__ */ new Map(), this.positionHistory = /* @__PURE__ */ new Map(), this.lastRootHash = null;
 	}
@@ -22333,7 +22342,7 @@ const ai = new class {
 		this.positionHistory.size > 0 && null !== this.lastRootHash && !this.positionHistory.has(a) && this.positionHistory.clear(), this.lastRootHash = a;
 		const r = (this.positionHistory.get(a) ?? 0) + 1;
 		this.positionHistory.set(a, r), this.positionHistory.size > 300 && (this.positionHistory.clear(), this.positionHistory.set(a, 1));
-		const s = Vn.fastCloneContext(e);
+		const s = Qn.fastCloneContext(e);
 		s.metadata.cache || (s.metadata.cache = he.recompute(s.board, s.metadata, s.turn, s.levelConstraints, !0)), e.turn;
 		let o = null, c = 0, l = 0;
 		this.thinkingColor;
@@ -22347,14 +22356,14 @@ const ai = new class {
 			if (l = d, o = e.action || o, c = e.score, c > 4e4) break;
 		}
 		if (o && !this.timeout) {
-			const e = Vn.fastCloneContext(s), t = this.makeMove(e, o), n = this.getHash(e);
+			const e = Qn.fastCloneContext(s), t = this.makeMove(e, o), n = this.getHash(e);
 			this.unmakeMove(e, t);
 			if ((this.positionHistory.get(n) ?? 0) >= 2) {
-				const e = ei.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
+				const e = ti.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
 				this.sortActions(e, s, l, t);
 				let n = null;
 				for (const i of e) {
-					const e = Vn.fastCloneContext(s), t = this.makeMove(e, i), a = this.getHash(e);
+					const e = Qn.fastCloneContext(s), t = this.makeMove(e, i), a = this.getHash(e);
 					if (this.unmakeMove(e, t), (this.positionHistory.get(a) ?? 0) < 2) {
 						n = i;
 						break;
@@ -22364,7 +22373,7 @@ const ai = new class {
 			}
 		}
 		if (o && !this.validateIntentSafety(o, s)) {
-			const e = ei.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
+			const e = ti.generateAllActions(s, !1), t = this.ttCache.get(this.getHash(s))?.bestAction ?? null;
 			this.sortActions(e, s, l, t);
 			let n = null;
 			for (const i of e) if (this.validateIntentSafety(i, s)) {
@@ -22438,7 +22447,7 @@ const ai = new class {
 			score: this.quiescence(e, n, i, a),
 			action: null
 		};
-		const c = ni.isKingInCheck(e, e.turn);
+		const c = ii.isKingInCheck(e, e.turn);
 		if (t >= 3 && !c) {
 			const s = e.turn;
 			e.turn = e.turn === l ? d : l;
@@ -22452,7 +22461,7 @@ const ai = new class {
 				action: null
 			};
 		}
-		const E = ei.generateAllActions(e, !1);
+		const E = ti.generateAllActions(e, !1);
 		if (0 === E.length) return {
 			score: a ? -2e4 : 2e4,
 			action: null
@@ -22465,7 +22474,7 @@ const ai = new class {
 			const d = this.getHash(e);
 			this.positionHistory.set(d, (this.positionHistory.get(d) ?? 0) + 1);
 			let _ = 0;
-			const A = ni.isCapture(e, s), p = o.turnSnapshot !== e.turn ? !a : a;
+			const A = ii.isCapture(e, s), p = o.turnSnapshot !== e.turn ? !a : a;
 			t >= 3 && l >= 3 && !A && !c && "use_skill" !== s.type ? (_ = this.search(e, t - 2, n, i, p, r + 1).score, (a ? _ > n : _ < i) && (_ = this.search(e, t - 1, n, i, p, r + 1).score)) : _ = this.search(e, t - 1, n, i, p, r + 1).score;
 			const O = this.positionHistory.get(d) ?? 1;
 			if (O <= 1 ? this.positionHistory.delete(d) : this.positionHistory.set(d, O - 1), this.unmakeMove(e, o), this.timeout) break;
@@ -22494,8 +22503,8 @@ const ai = new class {
 		};
 	}
 	quiescence(e, t, n, i) {
-		if (this.qNodesVisited++, this.checkTimeout() || e.winner) return ii.evaluate(e, this.thinkingColor);
-		const a = ii.evaluate(e, this.thinkingColor);
+		if (this.qNodesVisited++, this.checkTimeout() || e.winner) return ai.evaluate(e, this.thinkingColor);
+		const a = ai.evaluate(e, this.thinkingColor);
 		if (i) {
 			if (a >= n) return n;
 			t < a && (t = a);
@@ -22503,12 +22512,12 @@ const ai = new class {
 			if (a <= t) return t;
 			n > a && (n = a);
 		}
-		const r = ei.generateAllActions(e, !0);
+		const r = ti.generateAllActions(e, !0);
 		if (this.sortActions(r, e, 0), 0 === r.length) return a;
 		if (i) {
 			let i = a;
 			for (const a of r) {
-				if (ni.isBadCapture(e, a)) continue;
+				if (ii.isBadCapture(e, a)) continue;
 				const r = this.makeMove(e, a);
 				if (r?.__invalidAction) continue;
 				const s = r.turnSnapshot === e.turn, o = this.quiescence(e, t, n, s);
@@ -22519,7 +22528,7 @@ const ai = new class {
 		{
 			let i = a;
 			for (const a of r) {
-				if (ni.isBadCapture(e, a)) continue;
+				if (ii.isBadCapture(e, a)) continue;
 				const r = this.makeMove(e, a);
 				if (r?.__invalidAction) continue;
 				const s = r.turnSnapshot !== e.turn, o = this.quiescence(e, t, n, s);
@@ -22531,15 +22540,15 @@ const ai = new class {
 	makeMove(e, t) {
 		const n = t.from && e.board[t.from.r][t.from.c] || void 0;
 		try {
-			const i = $n.resolve(t, e);
-			return Wn.simulateAIActionWithUndo(i, e, n);
-		} catch (ri) {
-			if (ri.message?.startsWith("INVALID_DEPLOY_INTENT")) return { __invalidAction: !0 };
-			throw ri;
+			const i = ei.resolve(t, e);
+			return Vn.simulateAIActionWithUndo(i, e, n);
+		} catch (si) {
+			if (si.message?.startsWith("INVALID_DEPLOY_INTENT")) return { __invalidAction: !0 };
+			throw si;
 		}
 	}
 	unmakeMove(e, t) {
-		Wn.undo(e, t);
+		Vn.undo(e, t);
 	}
 	storeKillerAndHistory(e, t) {
 		if (!e.from) return;
@@ -22561,7 +22570,7 @@ const ai = new class {
 			if ("use_skill" === e.type) return 15e5;
 			if ("strike" === e.type || "move" === e.type && e.from && e.to && t.board[e.to.r][e.to.c]) {
 				const n = t.board[e.to.r][e.to.c], i = e.from ? t.board[e.from.r][e.from.c] : null;
-				if (n && i && n.color !== i.color) return 10 * (ti[n.type] || 0) - (ti[i.type] || 0) + 1e6;
+				if (n && i && n.color !== i.color) return 10 * (ni[n.type] || 0) - (ni[i.type] || 0) + 1e6;
 			}
 			if (e.from && ("move" === e.type || "swap" === e.type)) {
 				if (r[0] && r[0].fromR === e.from.r && r[0].toR === e.to.r && r[0].toC === e.to.c) return 9e5;
@@ -22600,7 +22609,7 @@ const ai = new class {
 		return !0;
 	}
 	generateEmergencyEscapeIntent(e) {
-		const t = ei.generateAllActions(e, !1).filter((t) => this.validateIntentSafety(t, e));
+		const t = ti.generateAllActions(e, !1).filter((t) => this.validateIntentSafety(t, e));
 		if (t.length > 0) return t[0];
 		for (let n = 0; n < 8; n++) for (let t = 0; t < 8; t++) {
 			const i = e.board[n][t];
@@ -22627,7 +22636,7 @@ const ai = new class {
 }();
 self.onmessage = async (e) => {
 	try {
-		const { state: t, difficulty: n } = e.data, i = await ai.computeMove(t, n);
+		const { state: t, difficulty: n } = e.data, i = await ri.computeMove(t, n);
 		self.postMessage({
 			type: "SUCCESS",
 			action: i
@@ -22639,4 +22648,4 @@ self.onmessage = async (e) => {
 		});
 	}
 };
-export { Ht as a, Ut as c, Bt as i, Ft as n, vt as o, wt as r, bt as s, Kt as t };
+export { Ft as a, Kt as c, Ht as i, wt as n, kt as o, xt as r, Mt as s, vt as t };
