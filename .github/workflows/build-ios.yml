@@ -83,6 +83,42 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PLIST"
           plutil -p "$PLIST" | grep -E "UIStatusBarHidden|UIViewControllerBasedStatusBarAppearance"
 
+      # 方向锁需要真实的 UIWindowScene：Tauri 的 iOS 模板默认不声明 scene manifest，
+      # iOS 16+ 的 requestGeometryUpdate 因此不可用。Tao 0.37 已支持 scene 生命周期，
+      # 这里静态声明 TaoSceneDelegate（tauri-apps/tauri#15719 的修复形式），
+      # 让 Tauri 的窗口加入 scene；iOS 14/15 仍走原有的 UIDevice 旋转回退。
+      - name: Adopt the iOS scene lifecycle for orientation
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          PLIST=$(find src-tauri/gen/apple -maxdepth 3 -path "*_iOS/Info.plist" -type f | head -n 1)
+          if [ -z "$PLIST" ]; then
+            echo "::error::没有找到生成的 Info.plist"
+            exit 1
+          fi
+          echo "Info.plist: $PLIST"
+          python3 - "$PLIST" <<'PY'
+          import plistlib, sys
+
+          path = sys.argv[1]
+          with open(path, 'rb') as handle:
+              info = plistlib.load(handle)
+          info['UIApplicationSceneManifest'] = {
+              'UIApplicationSupportsMultipleScenes': False,
+              'UISceneConfigurations': {
+                  'UIWindowSceneSessionRoleApplication': [
+                      {
+                          'UISceneConfigurationName': 'Default Configuration',
+                          'UISceneDelegateClassName': 'TaoSceneDelegate',
+                      }
+                  ]
+              },
+          }
+          with open(path, 'wb') as handle:
+              plistlib.dump(handle, info)
+          PY
+          plutil -p "$PLIST" | grep -A12 "UIApplicationSceneManifest"
+
       # --no-sign 需要 tauri-cli >= 2.11.0（此处锁定 2.11.2）
       - name: Build unsigned iOS app
         working-directory: ios
