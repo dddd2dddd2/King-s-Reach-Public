@@ -27,12 +27,16 @@ public class OrientationPlugin: Plugin {
 
   @objc public func setOrientation(_ invoke: Invoke) throws {
     let args = try invoke.parseArgs(SetOrientationArgs.self)
+    // `PluginManager.shared` is internal to the Tauri module; the instance's
+    // public `manager` accessor is the supported way to obtain the webview's
+    // root controller.
     DispatchQueue.main.async {
-      OrientationPlugin.apply(mode: args.mode, invoke: invoke)
+      OrientationPlugin.apply(
+        mode: args.mode, invoke: invoke, preferredRoot: self.manager.viewController)
     }
   }
 
-  private static func apply(mode: String, invoke: Invoke) {
+  private static func apply(mode: String, invoke: Invoke, preferredRoot: UIViewController?) {
     let mask: UIInterfaceOrientationMask?
     switch mode {
     case "auto":
@@ -46,7 +50,7 @@ public class OrientationPlugin: Plugin {
       return
     }
 
-    guard let root = rootViewController() else {
+    guard let root = rootViewController(preferred: preferredRoot) else {
       invoke.reject("no active view controller for the orientation lock")
       return
     }
@@ -253,13 +257,13 @@ public class OrientationPlugin: Plugin {
     return true
   }
 
-  private static func rootViewController() -> UIViewController? {
-    if let controller = PluginManager.shared.viewController {
+  private static func rootViewController(preferred: UIViewController?) -> UIViewController? {
+    if let controller = preferred {
       return topmost(controller)
     }
-    // `PluginManager.viewController` can be nil in release builds (the same
-    // issue affects other Tauri plugins). The app delegate lifecycle still
-    // exposes its windows here.
+    // `manager.viewController` can be nil in release builds (the same issue
+    // affects other Tauri plugins). The app delegate lifecycle still exposes
+    // its windows here.
     let windows = UIApplication.shared.windows
     if let root = windows.first(where: { $0.isKeyWindow })?.rootViewController
       ?? windows.first?.rootViewController
@@ -307,6 +311,8 @@ public class OrientationPlugin: Plugin {
       return .landscapeLeft
     case .landscapeRight:
       return .landscapeRight
+    case .unknown:
+      return []
     @unknown default:
       return []
     }
