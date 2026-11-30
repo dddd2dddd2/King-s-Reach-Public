@@ -252,6 +252,15 @@ public class OrientationPlugin: Plugin {
     if let controller = PluginManager.shared.viewController {
       return topmost(controller)
     }
+    // `PluginManager.viewController` can be nil in release builds (the same
+    // issue affects other Tauri plugins). The app delegate lifecycle still
+    // exposes its windows here.
+    let windows = UIApplication.shared.windows
+    if let root = windows.first(where: { $0.isKeyWindow })?.rootViewController
+      ?? windows.first?.rootViewController
+    {
+      return topmost(root)
+    }
     guard let scene = activeWindowScene() else { return nil }
     let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
       ?? scene.windows.first?.rootViewController
