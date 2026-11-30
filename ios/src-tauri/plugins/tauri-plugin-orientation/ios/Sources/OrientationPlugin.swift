@@ -109,11 +109,17 @@ public class OrientationPlugin: Plugin {
 
     var sceneHandled = false
     let fallbackToLegacy: () -> Void = {
-      if sceneHandled { return }
-      sceneHandled = true
-      rotateLegacy(to: desired)
-      verify(root: root, desired: desired, attempts: 0) { matched in
-        finish(matched ? nil : "orientation request did not take effect")
+      // The geometry error handler may be called off the main queue. Also,
+      // a newer selection may have landed while this request was waiting; a
+      // stale fallback must never rotate the device back to the old mode.
+      DispatchQueue.main.async {
+        guard OrientationPlugin.lockGeneration == generation else { return }
+        if sceneHandled { return }
+        sceneHandled = true
+        rotateLegacy(to: desired)
+        verify(root: root, desired: desired, attempts: 0) { matched in
+          finish(matched ? nil : "orientation request did not take effect")
+        }
       }
     }
 
