@@ -115,7 +115,7 @@ jobs:
               },
           }
           with open(path, 'wb') as handle:
-              plistlib.dump(handle, info)
+              plistlib.dump(info, handle)
           PY
           plutil -p "$PLIST" | grep -A12 "UIApplicationSceneManifest"
 
