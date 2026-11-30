@@ -1,4 +1,6 @@
 node_modules/
 src-tauri/gen/
 src-tauri/target/
+src-tauri/plugins/*/ios/.tauri/
+src-tauri/plugins/*/ios/.build/
 ipa-output/

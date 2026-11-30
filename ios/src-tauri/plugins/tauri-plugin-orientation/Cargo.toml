@@ -1,0 +1,17 @@
+[package]
+name = "tauri-plugin-orientation"
+version = "0.1.0"
+description = "Native iOS interface orientation locking for King's Reach"
+authors = ["dddd2dddd2"]
+license = "Proprietary"
+repository = "https://github.com/dddd2dddd2/King-s-Reach-Public"
+edition = "2021"
+rust-version = "1.77.2"
+links = "tauri-plugin-orientation"
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }

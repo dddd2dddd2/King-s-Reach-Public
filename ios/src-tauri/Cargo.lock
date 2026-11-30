@@ -13,6 +13,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-haptics",
  "tauri-plugin-log",
+ "tauri-plugin-orientation",
  "tauri-plugin-store",
 ]
 
@@ -3658,6 +3659,15 @@ dependencies = [
  "tauri-plugin",
  "thiserror 2.0.18",
  "time",
+]
+
+[[package]]
+name = "tauri-plugin-orientation"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tauri",
+ "tauri-plugin",
 ]
 
 [[package]]

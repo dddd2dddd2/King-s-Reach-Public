@@ -1,6 +1,6 @@
 {
   "productName": "Relarch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "identifier": "com.hx.kingsreach",
   "build": {
     "frontendDist": "../dist",

@@ -1,1 +1,54 @@
-'undefined'!=typeof globalThis&&void 0x0===globalThis['__IS_GRID_DEV__']&&(globalThis['__IS_GRID_DEV__']=!0x1);const e='W';var t=''+new URL('ai_engine-C4dB-a7U.wasm',import.meta.url)['href'];let a=null;async function o(){if(a)return a;if('undefined'!=typeof process&&process['versions']&&process['versions']['node']){const {initWasmNode:_0x88729b}=await import('./nodeLoader');a=await _0x88729b();}else{const _0x2d0dc9=(await import('./ai_engine-BHaLOPu9.js'))['default'];a=await _0x2d0dc9({'locateFile':_0x4e4b4a=>_0x4e4b4a['endsWith']('.wasm')?t:_0x4e4b4a});}return a;}self['onmessage']=async _0x5a95af=>{const {type:_0x29f8f0,params:_0xc17659,flatBoard:_0x4e6fc9,flatReserves:_0x3987bb,color:_0xaf2ba,difficulty:_0x640264,reserves:_0x21027c}=_0x5a95af['data'];try{const _0x2ac136=await o();if('UPDATE_PARAMS'===_0x29f8f0)return void(_0x2ac136['update_evaluation_params']&&_0x2ac136['update_evaluation_params'](_0xc17659));if('CLEAR_TT'===_0x29f8f0)return void(_0x2ac136['clear_tt']&&_0x2ac136['clear_tt']());_0x2ac136['_tables_initialized']||(_0x2ac136['init_tables'](),_0x2ac136['_tables_initialized']=!0x0);const _0x402ede=(_0x337d8a,_0x1a59ee)=>{const _0x2948f5=('hard'===_0x337d8a?0x2ee0:'normal'===_0x337d8a?0x1770:0x7d0)+0xc8*_0x1a59ee;return Math['min'](_0x2948f5,0x3a98);},_0x4c9ba3=_0x402ede(_0x640264,_0x21027c?.['level']||0x1),_0x52f9ab=_0xaf2ba===e?0x0:0x1,_0x2a4d68=_0x2ac136['computeAIMove'](_0x4e6fc9,_0x3987bb,_0x52f9ab,_0x4c9ba3);if(!_0x2a4d68)return void self['postMessage']({'type':'SUCCESS','action':null});if('string'==typeof _0x2a4d68)throw new Error('C++\x20Engine\x20Fatal\x20Error:\x20'+_0x2a4d68);const _0x3a6c32={'type':_0x2a4d68['type'],'to':{'r':_0x2a4d68['to']['r'],'c':_0x2a4d68['to']['c']},'from':_0x2a4d68['from']?{'r':_0x2a4d68['from']['r'],'c':_0x2a4d68['from']['c']}:void 0x0,'pieceType':_0x2a4d68['pieceType']};self['postMessage']({'type':'SUCCESS','action':_0x3a6c32});}catch(_0x124bd6){self['postMessage']({'type':'ERROR','error':_0x124bd6});}};
+"undefined" != typeof globalThis && void 0 === globalThis.__IS_GRID_DEV__ && (globalThis.__IS_GRID_DEV__ = !1);
+const e = "W";
+var t = "" + new URL("ai_engine-C4dB-a7U.wasm", import.meta.url).href;
+let a = null;
+async function o() {
+	if (a) return a;
+	if ("undefined" != typeof process && process.versions && process.versions.node) {
+		const { initWasmNode: e } = await import("./nodeLoader");
+		a = await e();
+	} else {
+		const e = (await import("./ai_engine-BHaLOPu9.js")).default;
+		a = await e({ locateFile: (e) => e.endsWith(".wasm") ? t : e });
+	}
+	return a;
+}
+self.onmessage = async (t) => {
+	const { type: a, params: i, flatBoard: r, flatReserves: s, color: n, difficulty: l, reserves: c } = t.data;
+	try {
+		const t = await o();
+		if ("UPDATE_PARAMS" === a) return void (t.update_evaluation_params && t.update_evaluation_params(i));
+		if ("CLEAR_TT" === a) return void (t.clear_tt && t.clear_tt());
+		t._tables_initialized || (t.init_tables(), t._tables_initialized = !0);
+		const p = (e, t) => {
+			const a = ("hard" === e ? 12e3 : "normal" === e ? 6e3 : 2e3) + 200 * t;
+			return Math.min(a, 15e3);
+		}, _ = p(l, c?.level || 1), f = n === e ? 0 : 1, d = t.computeAIMove(r, s, f, _);
+		if (!d) return void self.postMessage({
+			type: "SUCCESS",
+			action: null
+		});
+		if ("string" == typeof d) throw new Error(`C++ Engine Fatal Error: ${d}`);
+		const u = {
+			type: d.type,
+			to: {
+				r: d.to.r,
+				c: d.to.c
+			},
+			from: d.from ? {
+				r: d.from.r,
+				c: d.from.c
+			} : void 0,
+			pieceType: d.pieceType
+		};
+		self.postMessage({
+			type: "SUCCESS",
+			action: u
+		});
+	} catch (p) {
+		self.postMessage({
+			type: "ERROR",
+			error: p
+		});
+	}
+};
