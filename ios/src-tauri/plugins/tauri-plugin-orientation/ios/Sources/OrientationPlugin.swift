@@ -8,16 +8,21 @@ private struct SetOrientationArgs: Decodable {
 
 /// Restricts the app's interface to the selected orientation.
 ///
-/// iOS 16+ owns rotation through `UIWindowScene.requestGeometryUpdate`, which is
-/// the only way to rotate the real WebView viewport (and therefore keep the
-/// safe area and the game's scale wrapper correct). The root view controller's
-/// `supportedInterfaceOrientations` is hooked as well, otherwise the lock would
-/// be lost as soon as the device itself rotates.
+/// The app shell does not opt into the UIScene lifecycle, so on many devices
+/// `window.windowScene` is nil. iOS 16+ can rotate through
+/// `UIWindowScene.requestGeometryUpdate`, which is the only way to rotate the
+/// real WebView viewport without touching safe areas. When no scene exists (or
+/// the scene refuses the geometry request), fall back to the pre-16 device
+/// rotation. The root view controller's `supportedInterfaceOrientations` is
+/// hooked in both cases, otherwise the lock would be lost as soon as the device
+/// itself rotates.
 @objc(OrientationPlugin)
 public class OrientationPlugin: Plugin {
   /// `nil` means automatic: the interface follows the device again.
   private static var lockedMask: UIInterfaceOrientationMask?
   private static var hookedClasses = Set<ObjectIdentifier>()
+  /// Guards a late failure from an older request clearing a newer lock.
+  private static var lockGeneration = 0
   private static let hookLock = NSLock()
 
   @objc public func setOrientation(_ invoke: Invoke) throws {
@@ -41,112 +46,226 @@ public class OrientationPlugin: Plugin {
       return
     }
 
-    guard let root = rootViewController(for: invoke) else {
+    guard let root = rootViewController() else {
       invoke.reject("no active view controller for the orientation lock")
       return
     }
-    guard let scene = root.view.window?.windowScene ?? activeWindowScene() else {
-      invoke.reject("no active window scene for the orientation lock")
+    guard installOrientationHooks(on: root) else {
+      invoke.reject("the root view controller cannot be locked safely")
       return
     }
 
-    installOrientationHooks(on: root)
+    lockGeneration += 1
+    let generation = lockGeneration
     lockedMask = mask
 
+    var settled = false
+    let finish: (String?) -> Void = { failure in
+      DispatchQueue.main.async {
+        guard !settled else { return }
+        settled = true
+
+        if let failure = failure {
+          // Failure must also release the mask: the frontend falls back to
+          // auto, and it would otherwise be left behind a stale native lock.
+          if OrientationPlugin.lockGeneration == generation {
+            OrientationPlugin.lockedMask = nil
+            refresh(root)
+          }
+          invoke.reject(failure)
+        } else {
+          invoke.resolve()
+        }
+      }
+    }
+
+    guard let scene = root.view.window?.windowScene ?? activeWindowScene() else {
+      // Legacy app-delegate lifecycle: no UIWindowScene to drive.
+      applyWithoutScene(mask: mask, root: root, finish: finish)
+      return
+    }
+
+    guard #available(iOS 16.0, *) else {
+      applyWithoutScene(mask: mask, root: root, finish: finish)
+      return
+    }
+
+    root.setNeedsUpdateOfSupportedInterfaceOrientations()
+
+    guard let desired = mask else {
+      // Auto only releases the lock; a geometry refusal is harmless because
+      // the interface follows the device again.
+      if let unlocked = deviceMatchingMask() {
+        scene.requestGeometryUpdate(
+          .iOS(interfaceOrientations: unlocked), errorHandler: nil)
+      }
+      finish(nil)
+      return
+    }
+
+    var sceneHandled = false
+    let fallbackToLegacy: () -> Void = {
+      if sceneHandled { return }
+      sceneHandled = true
+      rotateLegacy(to: desired)
+      verify(root: root, desired: desired, attempts: 0) { matched in
+        finish(matched ? nil : "orientation request did not take effect")
+      }
+    }
+
+    let preferences = UIWindowScene.GeometryPreferences.iOS(interfaceOrientations: desired)
+    scene.requestGeometryUpdate(preferences) { _ in
+      // A scene can exist while the legacy shell keeps ownership of the window;
+      // the geometry request is then ignored or refused.
+      fallbackToLegacy()
+    }
+    verify(scene: scene, desired: desired, attempts: 0) { matched in
+      if matched {
+        if sceneHandled { return }
+        sceneHandled = true
+        finish(nil)
+      } else {
+        fallbackToLegacy()
+      }
+    }
+  }
+
+  /// Rotation without `UIWindowScene` (legacy lifecycle, also used before iOS 16).
+  private static func applyWithoutScene(
+    mask: UIInterfaceOrientationMask?,
+    root: UIViewController,
+    finish: @escaping (String?) -> Void
+  ) {
+    guard let desired = mask else {
+      UIViewController.attemptRotationToDeviceOrientation()
+      finish(nil)
+      return
+    }
+    // iOS 16 deprecated both setValue and attemptRotationToDeviceOrientation.
+    // Re-checking the swizzled mask is the remaining way to make the interface
+    // rotate when the app has no UIWindowScene; the legacy calls stay for older
+    // systems and as a second trigger.
     if #available(iOS 16.0, *) {
       root.setNeedsUpdateOfSupportedInterfaceOrientations()
+    }
+    rotateLegacy(to: desired)
+    verify(root: root, desired: desired, attempts: 0) { matched in
+      finish(matched ? nil : "orientation request did not take effect")
+    }
+  }
 
-      let preferences: UIWindowScene.GeometryPreferences
-      if let mask = mask {
-        preferences = .iOS(interfaceOrientations: mask)
-      } else if let unlocked = deviceMatchingMask() {
-        // Auto: relax the lock and snap back to the device's physical orientation
-        // right away instead of waiting for the next physical rotation.
-        preferences = .iOS(interfaceOrientations: unlocked)
-      } else {
-        invoke.resolve()
-        return
-      }
+  private static func rotateLegacy(to mask: UIInterfaceOrientationMask) {
+    let target: UIInterfaceOrientation =
+      mask.contains(.landscapeLeft) ? .landscapeRight : .portrait
+    UIDevice.current.setValue(target.rawValue, forKey: "orientation")
+    UIViewController.attemptRotationToDeviceOrientation()
+  }
 
-      // requestGeometryUpdate only reports failures. Resolve after a short grace
-      // period so a rejected request can still reject the command.
-      var settled = false
-      let finish: (String?) -> Void = { failure in
-        DispatchQueue.main.async {
-          guard !settled else { return }
-          settled = true
-          if let failure = failure {
-            invoke.reject(failure)
-          } else {
-            invoke.resolve()
-          }
-        }
-      }
+  private static func refresh(_ root: UIViewController) {
+    if #available(iOS 16.0, *) {
+      root.setNeedsUpdateOfSupportedInterfaceOrientations()
+    }
+    UIViewController.attemptRotationToDeviceOrientation()
+  }
 
-      scene.requestGeometryUpdate(preferences) { error in
-        finish("orientation request failed: \(error.localizedDescription)")
-      }
+  private static func verify(
+    scene: UIWindowScene,
+    desired: UIInterfaceOrientationMask,
+    attempts: Int,
+    completion: @escaping (Bool) -> Void
+  ) {
+    if attempts >= 12 {
+      completion(false)
+      return
+    }
+    if desired.contains(interfaceMask(for: scene.interfaceOrientation)) {
+      completion(true)
+      return
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+      verify(scene: scene, desired: desired, attempts: attempts + 1, completion: completion)
+    }
+  }
 
-      if mask != nil {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-          finish(nil)
-        }
-      } else {
-        finish(nil)
-      }
-    } else {
-      if let mask = mask {
-        let target: UIInterfaceOrientation =
-          mask.contains(.landscapeLeft) ? .landscapeRight : .portrait
-        UIDevice.current.setValue(target.rawValue, forKey: "orientation")
-      }
-      UIViewController.attemptRotationToDeviceOrientation()
-      invoke.resolve()
+  private static func verify(
+    root: UIViewController,
+    desired: UIInterfaceOrientationMask,
+    attempts: Int,
+    completion: @escaping (Bool) -> Void
+  ) {
+    if attempts >= 12 {
+      completion(false)
+      return
+    }
+    if desired.contains(interfaceMask(for: root.interfaceOrientation)) {
+      completion(true)
+      return
+    }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+      verify(root: root, desired: desired, attempts: attempts + 1, completion: completion)
     }
   }
 
   /// Swizzles `supportedInterfaceOrientations` / `shouldAutorotate` on the app's
   /// own root controller class. Only that class is touched, never UIViewController.
-  private static func installOrientationHooks(on viewController: UIViewController) {
+  /// Returns false when the root is a plain UIViewController, where swizzling
+  /// would change every controller in the app.
+  private static func installOrientationHooks(on viewController: UIViewController) -> Bool {
     let cls: AnyClass = type(of: viewController)
     let identifier = ObjectIdentifier(cls)
+    guard identifier != ObjectIdentifier(UIViewController.self) else { return false }
 
     hookLock.lock()
     defer { hookLock.unlock() }
-    guard !hookedClasses.contains(identifier) else { return }
+    if hookedClasses.contains(identifier) { return true }
 
     let supportedSelector = #selector(getter: UIViewController.supportedInterfaceOrientations)
-    if let inherited = class_getInstanceMethod(cls, supportedSelector) {
-      let block: @convention(block) (AnyObject) -> UInt = { _ in
-        (OrientationPlugin.lockedMask ?? .all).rawValue
-      }
-      let implementation = imp_implementationWithBlock(block)
-      if !class_addMethod(
-        cls, supportedSelector, implementation, method_getTypeEncoding(inherited))
-      {
-        method_setImplementation(inherited, implementation)
-      }
+    guard let supportedMethod = class_getInstanceMethod(cls, supportedSelector) else {
+      return false
+    }
+    let supportedBlock: @convention(block) (AnyObject) -> UInt = { _ in
+      (OrientationPlugin.lockedMask ?? .all).rawValue
+    }
+    let supportedImplementation = imp_implementationWithBlock(supportedBlock)
+    if !class_addMethod(
+      cls, supportedSelector, supportedImplementation, method_getTypeEncoding(supportedMethod))
+    {
+      method_setImplementation(supportedMethod, supportedImplementation)
     }
 
     let rotateSelector = #selector(getter: UIViewController.shouldAutorotate)
-    if let inherited = class_getInstanceMethod(cls, rotateSelector) {
-      let block: @convention(block) (AnyObject) -> Bool = { _ in true }
-      let implementation = imp_implementationWithBlock(block)
-      if !class_addMethod(cls, rotateSelector, implementation, method_getTypeEncoding(inherited)) {
-        method_setImplementation(inherited, implementation)
+    if let rotateMethod = class_getInstanceMethod(cls, rotateSelector) {
+      let rotateBlock: @convention(block) (AnyObject) -> Bool = { _ in true }
+      let rotateImplementation = imp_implementationWithBlock(rotateBlock)
+      if !class_addMethod(
+        cls, rotateSelector, rotateImplementation, method_getTypeEncoding(rotateMethod))
+      {
+        method_setImplementation(rotateMethod, rotateImplementation)
       }
     }
 
     hookedClasses.insert(identifier)
+    return true
   }
 
-  private static func rootViewController(for invoke: Invoke) -> UIViewController? {
-    if let window = invoke.viewController?.view.window, let root = window.rootViewController {
-      return root
+  private static func rootViewController() -> UIViewController? {
+    if let controller = PluginManager.shared.viewController {
+      return topmost(controller)
     }
     guard let scene = activeWindowScene() else { return nil }
-    return scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
+    let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
       ?? scene.windows.first?.rootViewController
+    return root.map { topmost($0) }
+  }
+
+  /// The plugin can be handed a child controller; walk up to the window's root
+  /// so the orientation mask is applied where UIKit asks for it.
+  private static func topmost(_ controller: UIViewController) -> UIViewController {
+    var current = controller
+    while let parent = current.parent {
+      current = parent
+    }
+    return current
   }
 
   private static func activeWindowScene() -> UIWindowScene? {
@@ -160,6 +279,23 @@ public class OrientationPlugin: Plugin {
     if orientation.isLandscape { return [.landscapeLeft, .landscapeRight] }
     if orientation.isPortrait { return .portrait }
     return nil
+  }
+
+  private static func interfaceMask(for orientation: UIInterfaceOrientation)
+    -> UIInterfaceOrientationMask
+  {
+    switch orientation {
+    case .portrait:
+      return .portrait
+    case .portraitUpsideDown:
+      return .portraitUpsideDown
+    case .landscapeLeft:
+      return .landscapeLeft
+    case .landscapeRight:
+      return .landscapeRight
+    @unknown default:
+      return []
+    }
   }
 }
 

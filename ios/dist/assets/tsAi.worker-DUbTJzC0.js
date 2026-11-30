@@ -16816,82 +16816,80 @@ const lt = {
 	const e = navigator;
 	return /Macintosh|MacIntel/i.test(e.userAgent) && (e.maxTouchPoints ?? 0) > 1;
 }, ut = () => "undefined" != typeof navigator && (dt.test(navigator.userAgent) || Et()), mt = () => "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || "__TAURI__" in window), _t = () => "undefined" != typeof navigator && (/(iPhone|iPad|iPod)/i.test(navigator.userAgent) || Et()), At = () => ut() && mt(), pt = () => mt() && !ut(), Rt = () => At() && _t(), Tt = async (e) => {
-	const { invoke: t } = await Promise.resolve().then(() => bt);
+	const { invoke: t } = await Promise.resolve().then(() => Dt);
 	await t("plugin:orientation|set_orientation", { mode: e });
 }, It = async (e) => {
 	if (!Rt()) throw new Error("native orientation lock is only available on iOS");
 	await Tt(e);
-}, St = (e) => new Promise((t) => {
-	setTimeout(t, e);
-});
-function gt(e, t, n, i) {
+};
+function St(e, t, n, i) {
 	if ("a" === n && !i) throw new TypeError("Private accessor was defined without a getter");
 	if ("function" == typeof t ? e !== t || !i : !t.has(e)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
 	return "m" === n ? i : "a" === n ? i.call(e) : i ? i.value : t.get(e);
 }
-function Lt(e, t, n, i, a) {
+function gt(e, t, n, i, a) {
 	if ("m" === i) throw new TypeError("Private method is not writable");
 	if ("a" === i && !a) throw new TypeError("Private accessor was defined without a setter");
 	if ("function" == typeof t ? e !== t || !a : !t.has(e)) throw new TypeError("Cannot write private member to an object whose class did not declare it");
 	return "a" === i ? a.call(e, n) : a ? a.value = n : t.set(e, n), n;
 }
-var Dt, bt = o({
-	Resource: () => kt,
-	SERIALIZE_TO_IPC_FN: () => Mt,
-	invoke: () => Kt,
-	transformCallback: () => Ut
+var Pt, Dt = o({
+	Resource: () => vt,
+	SERIALIZE_TO_IPC_FN: () => bt,
+	invoke: () => Ut,
+	transformCallback: () => Mt
 });
-const Mt = "__TAURI_TO_IPC_KEY__";
-function Ut(e, t = !1) {
+const bt = "__TAURI_TO_IPC_KEY__";
+function Mt(e, t = !1) {
 	return window.__TAURI_INTERNALS__.transformCallback(e, t);
 }
-async function Kt(e, t = {}, n) {
+async function Ut(e, t = {}, n) {
 	return window.__TAURI_INTERNALS__.invoke(e, t, n);
 }
-var vt, kt = class {
+var Kt, vt = class {
 	get rid() {
-		return gt(this, Dt, "f");
+		return St(this, Pt, "f");
 	}
 	constructor(e) {
-		Dt.set(this, void 0), Lt(this, Dt, e, "f");
+		Pt.set(this, void 0), gt(this, Pt, e, "f");
 	}
 	async close() {
-		return Kt("plugin:resources|close", { rid: this.rid });
+		return Ut("plugin:resources|close", { rid: this.rid });
 	}
-	async [(Dt = /* @__PURE__ */ new WeakMap(), Symbol.asyncDispose)]() {
+	async [(Pt = /* @__PURE__ */ new WeakMap(), Symbol.asyncDispose)]() {
 		await this.close();
 	}
 };
-async function Bt(e, t) {
-	window.__TAURI_EVENT_PLUGIN_INTERNALS__.unregisterListener(e, t), await Kt("plugin:event|unlisten", {
+async function kt(e, t) {
+	window.__TAURI_EVENT_PLUGIN_INTERNALS__.unregisterListener(e, t), await Ut("plugin:event|unlisten", {
 		event: e,
 		eventId: t
 	});
 }
-async function Ht(e, t, n) {
+async function Bt(e, t, n) {
 	var i;
-	return Kt("plugin:event|listen", {
+	return Ut("plugin:event|listen", {
 		event: e,
 		target: "string" == typeof (null == n ? void 0 : n.target) ? {
 			kind: "AnyLabel",
 			label: n.target
 		} : null !== (i = null == n ? void 0 : n.target) && void 0 !== i ? i : { kind: "Any" },
-		handler: Ut(t)
-	}).then((t) => async () => Bt(e, t));
+		handler: Mt(t)
+	}).then((t) => async () => kt(e, t));
 }
-async function Ft(e, t, n) {
-	return Ht(e, (n) => {
-		Bt(e, n.id), t(n);
+async function Ht(e, t, n) {
+	return Bt(e, (n) => {
+		kt(e, n.id), t(n);
 	}, n);
 }
-async function wt(e, t) {
-	await Kt("plugin:event|emit", {
+async function Ft(e, t) {
+	await Ut("plugin:event|emit", {
 		event: e,
 		payload: t
 	});
 }
-async function xt(e, t, n) {
-	await Kt("plugin:event|emit_to", {
+async function wt(e, t, n) {
+	await Ut("plugin:event|emit_to", {
 		target: "string" == typeof e ? {
 			kind: "AnyLabel",
 			label: e
@@ -16902,102 +16900,102 @@ async function xt(e, t, n) {
 }
 (function(e) {
 	e.WINDOW_RESIZED = "tauri://resize", e.WINDOW_MOVED = "tauri://move", e.WINDOW_CLOSE_REQUESTED = "tauri://close-requested", e.WINDOW_DESTROYED = "tauri://destroyed", e.WINDOW_FOCUS = "tauri://focus", e.WINDOW_BLUR = "tauri://blur", e.WINDOW_SCALE_FACTOR_CHANGED = "tauri://scale-change", e.WINDOW_THEME_CHANGED = "tauri://theme-changed", e.WINDOW_CREATED = "tauri://window-created", e.WINDOW_SUSPENDED = "tauri://suspended", e.WINDOW_RESUMED = "tauri://resumed", e.WEBVIEW_CREATED = "tauri://webview-created", e.DRAG_ENTER = "tauri://drag-enter", e.DRAG_OVER = "tauri://drag-over", e.DRAG_DROP = "tauri://drag-drop", e.DRAG_LEAVE = "tauri://drag-leave";
-})(vt || (vt = {}));
-var Wt = class e extends kt {
+})(Kt || (Kt = {}));
+var xt = class e extends vt {
 	constructor(e) {
 		super(e);
 	}
 	static async load(t, n) {
-		return new e(await Kt("plugin:store|load", {
+		return new e(await Ut("plugin:store|load", {
 			path: t,
 			options: n
 		}));
 	}
 	static async get(t) {
-		return await Kt("plugin:store|get_store", { path: t }).then((t) => t ? new e(t) : null);
+		return await Ut("plugin:store|get_store", { path: t }).then((t) => t ? new e(t) : null);
 	}
 	async set(e, t) {
-		await Kt("plugin:store|set", {
+		await Ut("plugin:store|set", {
 			rid: this.rid,
 			key: e,
 			value: t
 		});
 	}
 	async get(e) {
-		const [t, n] = await Kt("plugin:store|get", {
+		const [t, n] = await Ut("plugin:store|get", {
 			rid: this.rid,
 			key: e
 		});
 		return n ? t : void 0;
 	}
 	async has(e) {
-		return await Kt("plugin:store|has", {
+		return await Ut("plugin:store|has", {
 			rid: this.rid,
 			key: e
 		});
 	}
 	async delete(e) {
-		return await Kt("plugin:store|delete", {
+		return await Ut("plugin:store|delete", {
 			rid: this.rid,
 			key: e
 		});
 	}
 	async clear() {
-		await Kt("plugin:store|clear", { rid: this.rid });
+		await Ut("plugin:store|clear", { rid: this.rid });
 	}
 	async reset() {
-		await Kt("plugin:store|reset", { rid: this.rid });
+		await Ut("plugin:store|reset", { rid: this.rid });
 	}
 	async keys() {
-		return await Kt("plugin:store|keys", { rid: this.rid });
+		return await Ut("plugin:store|keys", { rid: this.rid });
 	}
 	async values() {
-		return await Kt("plugin:store|values", { rid: this.rid });
+		return await Ut("plugin:store|values", { rid: this.rid });
 	}
 	async entries() {
-		return await Kt("plugin:store|entries", { rid: this.rid });
+		return await Ut("plugin:store|entries", { rid: this.rid });
 	}
 	async length() {
-		return await Kt("plugin:store|length", { rid: this.rid });
+		return await Ut("plugin:store|length", { rid: this.rid });
 	}
 	async reload(e) {
-		await Kt("plugin:store|reload", {
+		await Ut("plugin:store|reload", {
 			rid: this.rid,
 			...e
 		});
 	}
 	async save() {
-		await Kt("plugin:store|save", { rid: this.rid });
+		await Ut("plugin:store|save", { rid: this.rid });
 	}
 	async onKeyChange(e, t) {
-		return await Ht("store://change", (n) => {
+		return await Bt("store://change", (n) => {
 			n.payload.resourceId === this.rid && n.payload.key === e && t(n.payload.exists ? n.payload.value : void 0);
 		});
 	}
 	async onChange(e) {
-		return await Ht("store://change", (t) => {
+		return await Bt("store://change", (t) => {
 			t.payload.resourceId === this.rid && e(t.payload.key, t.payload.exists ? t.payload.value : void 0);
 		});
 	}
 };
-let Vt = null, Qt = !1;
-const Yt = async () => {
-	if (Qt) return null;
-	if (!Vt) try {
-		Vt = await async function(e, t) {
-			return await Wt.load(e, t);
+let Wt = null, Vt = !1;
+const Qt = async () => {
+	if (Vt) return null;
+	if (!Wt) try {
+		Wt = await async function(e, t) {
+			return await xt.load(e, t);
 		}("save_data.json", {
 			autoSave: !1,
 			defaults: {}
 		});
 	} catch (e) {
-		return Qt = !0, null;
+		return Vt = !0, null;
 	}
-	return Vt;
-}, qt = {
+	return Wt;
+}, Yt = {
 	getItem: async (e) => {
 		try {
-			const t = await Yt();
+			const t = await Qt();
 			if (t) {
 				const n = await t.get(e);
 				return n ? String(n) : null;
@@ -17007,20 +17005,20 @@ const Yt = async () => {
 	},
 	setItem: async (e, t) => {
 		try {
-			const n = await Yt();
+			const n = await Qt();
 			if (n) return await n.set(e, t), void await n.save();
 		} catch (n) {}
 		window.localStorage.setItem(e, t);
 	},
 	removeItem: async (e) => {
 		try {
-			const t = await Yt();
+			const t = await Qt();
 			if (t) return await t.delete(e), void await t.save();
 		} catch (t) {}
 		window.localStorage.removeItem(e);
 	}
-}, zt = "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || new URLSearchParams(window.location.search).has("tauri_mock"));
-var Zt = class {
+}, qt = "undefined" != typeof window && ("__TAURI_INTERNALS__" in window || new URLSearchParams(window.location.search).has("tauri_mock"));
+var zt = class {
 	evaluate(e, t) {
 		const n = e.board || [], i = n.flat().filter(Boolean).length || 32;
 		let a = 0;
@@ -17036,7 +17034,7 @@ var Zt = class {
 			momentum: Math.min(.2 * (e.comboCount || 0), 1)
 		};
 	}
-}, Xt = class {
+}, Zt = class {
 	mapIntent(e, t) {
 		const n = {
 			filterFreq: 2e4,
@@ -17086,7 +17084,7 @@ var Zt = class {
 		return i;
 	}
 };
-const jt = {
+const Xt = {
 	C1: 32.7,
 	Db1: 34.65,
 	D1: 36.71,
@@ -17148,7 +17146,7 @@ const jt = {
 	Bb5: 932.33,
 	B5: 987.77
 };
-var Jt = {
+var jt = {
 	name: "Minimal Narrative",
 	steps: 64,
 	notes: {
@@ -17160,7 +17158,7 @@ var Jt = {
 		60: "Bb3"
 	}
 };
-var $t = {
+var Jt = {
 	name: "Data Stream",
 	steps: 64,
 	notes: {
@@ -17197,7 +17195,7 @@ var $t = {
 		60: "G4",
 		62: "G4"
 	}
-}, en = class {
+}, $t = class {
 	constructor() {
 		this.tensionDebt = 0;
 	}
@@ -17215,7 +17213,7 @@ var $t = {
 	getTensionDebt() {
 		return this.tensionDebt;
 	}
-}, tn = class {
+}, en = class {
 	constructor(e, t = 30) {
 		this.ctx = e, this.size = t, this.gainPool = [], this.filterPool = [], this.pannerPool = [];
 		for (let n = 0; n < t; n++) this.gainPool.push(e.createGain()), this.filterPool.push(e.createBiquadFilter()), this.pannerPool.push(e.createStereoPanner());
@@ -17255,14 +17253,14 @@ var $t = {
 		this.pannerPool.length < 2 * this.size && this.pannerPool.push(e);
 	}
 };
-let nn = null;
-function an(e, t, n, i, a, r, s, o) {
+let tn = null;
+function nn(e, t, n, i, a, r, s, o) {
 	const c = e.createOscillator(), l = e.createOscillator(), d = o ? o.getGainNode() : e.createGain(), E = o ? o.getGainNode() : e.createGain();
 	c.type = "sine", l.type = "sine", c.frequency.setValueAtTime(t, a), l.frequency.setValueAtTime(n, a), d.gain.setValueAtTime(n * i, a), d.gain.exponentialRampToValueAtTime(.01, a + .8 * r), E.gain.setValueAtTime(0, a), E.gain.linearRampToValueAtTime(.3, a + .1 * r), E.gain.exponentialRampToValueAtTime(.001, a + r), l.connect(d).connect(c.frequency), c.connect(E).connect(s), l.start(a), l.stop(a + r), c.start(a), c.stop(a + r), c.onended = () => {
 		o ? (o.releaseGainNode(E, 0), o.releaseGainNode(d, 0)) : (l.disconnect(), d.disconnect(), c.disconnect(), E.disconnect());
 	};
 }
-function rn(e, t, n, i = "heavy", a) {
+function an(e, t, n, i = "heavy", a) {
 	const r = "massive" === i ? 1.5 : "heavy" === i ? .8 : .3;
 	if ("light" !== i) {
 		const s = e.createOscillator(), o = a ? a.getGainNode() : e.createGain();
@@ -17270,14 +17268,14 @@ function rn(e, t, n, i = "heavy", a) {
 			a ? a.releaseGainNode(o, 0) : (s.disconnect(), o.disconnect());
 		};
 	}
-	if (!nn) {
+	if (!tn) {
 		const t = 2 * e.sampleRate;
-		nn = e.createBuffer(1, t, e.sampleRate);
-		const n = nn.getChannelData(0);
+		tn = e.createBuffer(1, t, e.sampleRate);
+		const n = tn.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 	}
 	const s = e.createBufferSource();
-	s.buffer = nn;
+	s.buffer = tn;
 	const o = a ? a.getFilterNode() : e.createBiquadFilter();
 	o.type = "light" === i ? "highpass" : "bandpass", o.frequency.setValueAtTime("light" === i ? 2e3 : 800, t), "massive" === i && o.frequency.exponentialRampToValueAtTime(100, t + r);
 	const c = a ? a.getGainNode() : e.createGain();
@@ -17285,15 +17283,15 @@ function rn(e, t, n, i = "heavy", a) {
 		a ? (a.releaseFilterNode(o, 0), a.releaseGainNode(c, 0)) : (s.disconnect(), o.disconnect(), c.disconnect());
 	};
 }
-function sn(e, t, n, i, a, r, s) {
-	if (!nn) {
+function rn(e, t, n, i, a, r, s) {
+	if (!tn) {
 		const t = 2 * e.sampleRate;
-		nn = e.createBuffer(1, t, e.sampleRate);
-		const n = nn.getChannelData(0);
+		tn = e.createBuffer(1, t, e.sampleRate);
+		const n = tn.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 	}
 	const o = e.createBufferSource();
-	o.buffer = nn;
+	o.buffer = tn;
 	const c = s ? s.getFilterNode() : e.createBiquadFilter();
 	c.type = "bandpass", c.Q.value = 15, c.frequency.setValueAtTime(i, t), c.frequency.exponentialRampToValueAtTime(a, t + n);
 	const l = s ? s.getGainNode() : e.createGain();
@@ -17301,7 +17299,7 @@ function sn(e, t, n, i, a, r, s) {
 		s ? (s.releaseFilterNode(c, 0), s.releaseGainNode(l, 0)) : (o.disconnect(), c.disconnect(), l.disconnect());
 	};
 }
-function on(e, t, n, i, a, r) {
+function sn(e, t, n, i, a, r) {
 	const s = r ? r.getGainNode() : e.createGain();
 	s.gain.setValueAtTime(0, n), s.gain.linearRampToValueAtTime(.15, n + .2 * i), s.gain.exponentialRampToValueAtTime(.001, n + i);
 	const o = [
@@ -17321,28 +17319,28 @@ function on(e, t, n, i, a, r) {
 		r ? (r.releaseGainNode(s, 0), l.forEach((e) => r.releasePannerNode(e, 0))) : (s.disconnect(), l.forEach((e) => e.disconnect())), c.forEach((e) => e.disconnect());
 	});
 }
-let cn = null, ln = 0;
-function dn(e) {
-	if (!cn || ln !== e.sampleRate) {
+let on = null, cn = 0;
+function ln(e) {
+	if (!on || cn !== e.sampleRate) {
 		const t = Math.max(1, Math.ceil(.25 * e.sampleRate));
-		cn = e.createBuffer(1, t, e.sampleRate);
-		const n = cn.getChannelData(0);
+		on = e.createBuffer(1, t, e.sampleRate);
+		const n = on.getChannelData(0);
 		for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
-		ln = e.sampleRate;
+		cn = e.sampleRate;
 	}
-	return cn;
+	return on;
 }
-function En(e, t, n, i, a, r = 1) {
+function dn(e, t, n, i, a, r = 1) {
 	const s = e.createOscillator(), o = a ? a.getGainNode() : e.createGain(), c = a ? a.getFilterNode() : e.createBiquadFilter(), l = a ? a.getPannerNode() : e.createStereoPanner();
 	s.type = "sawtooth", c.type = "lowpass", c.Q.value = 4, c.frequency.setValueAtTime(Math.min(.5 * t, 2e4), n), c.frequency.exponentialRampToValueAtTime(Math.min(8 * t, 2e4), n + .015), c.frequency.exponentialRampToValueAtTime(Math.min(1.5 * t, 2e4), n + .3), s.frequency.setValueAtTime(t, n), s.detune.value = 8 * (Math.random() - .5), o.gain.setValueAtTime(0, n), o.gain.linearRampToValueAtTime(.12 * (.6 + .4 * Math.random()) * r, n + .01), o.gain.exponentialRampToValueAtTime(.001, n + .5), l.pan.value = .6 * (Math.random() - .5), s.connect(c).connect(o).connect(l).connect(i), s.start(n), s.stop(n + .5), s.onended = () => {
 		a ? (a.releaseGainNode(o, 0), a.releaseFilterNode(c, 0), a.releasePannerNode(l, 0)) : (s.disconnect(), c.disconnect(), o.disconnect(), l.disconnect());
 	};
 }
-function un(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
+function En(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
 	const c = e.createOscillator(), l = e.createOscillator(), d = s ? s.getGainNode() : e.createGain(), E = s ? s.getFilterNode() : e.createBiquadFilter(), u = s ? s.getFilterNode() : e.createBiquadFilter(), m = s ? s.getFilterNode() : e.createBiquadFilter(), _ = s ? s.getFilterNode() : e.createBiquadFilter(), A = s ? s.getPannerNode() : e.createStereoPanner(), p = Math.max(1e-4, .055 * r), O = Math.min(.075, .22 * a), h = Math.max(n + O + .01, n + a - .1), R = n + Math.min(.12, .35 * a), T = Math.max(h, R), I = Math.max(1e-4, .018 * r);
 	c.type = "sawtooth", l.type = o, c.frequency.setValueAtTime(t, n), l.frequency.setValueAtTime(t, n), c.detune.value = -4, l.detune.value = 4, E.type = "highpass", E.frequency.value = 120, E.Q.value = .7, u.type = "peaking", u.frequency.value = 650, u.Q.value = 1.1, u.gain.value = 4, m.type = "peaking", m.frequency.value = 2800, m.Q.value = .9, m.gain.value = 2.5, _.type = "lowpass", _.Q.value = .7, _.frequency.setValueAtTime(1200, n), _.frequency.linearRampToValueAtTime(5200, R), _.frequency.setValueAtTime(5200, T), _.frequency.exponentialRampToValueAtTime(1600, n + a);
 	const S = e.createBufferSource();
-	S.buffer = dn(e);
+	S.buffer = ln(e);
 	const g = s ? s.getFilterNode() : e.createBiquadFilter(), L = s ? s.getGainNode() : e.createGain();
 	g.type = "bandpass", g.frequency.value = 2800, g.Q.value = .8, L.gain.setValueAtTime(0, n), L.gain.linearRampToValueAtTime(I, n + .012), L.gain.exponentialRampToValueAtTime(1e-4, n + .14);
 	const N = e.createOscillator(), f = s ? s.getGainNode() : e.createGain();
@@ -17350,22 +17348,22 @@ function un(e, t, n, i, a = 1.8, r = 1, s, o = "triangle") {
 		c.disconnect(), l.disconnect(), N.disconnect(), S.disconnect(), s ? (s.releaseGainNode(d, 0), s.releaseGainNode(f, 0), s.releaseGainNode(L, 0), s.releaseFilterNode(E, 0), s.releaseFilterNode(_, 0), s.releaseFilterNode(u, 0), s.releaseFilterNode(m, 0), s.releaseFilterNode(g, 0), s.releasePannerNode(A, 0)) : (E.disconnect(), _.disconnect(), u.disconnect(), m.disconnect(), d.disconnect(), A.disconnect(), g.disconnect(), L.disconnect(), f.disconnect());
 	};
 }
-let mn = null;
-function _n(e, t, n, i, a = 1, r = 1, s) {
+let un = null;
+function mn(e, t, n, i, a = 1, r = 1, s) {
 	const o = e.createOscillator(), c = e.createOscillator(), l = e.createOscillator(), d = e.createWaveShaper(), E = s ? s.getFilterNode() : e.createBiquadFilter(), u = s ? s.getGainNode() : e.createGain(), m = s ? s.getGainNode() : e.createGain(), _ = s ? s.getPannerNode() : e.createStereoPanner(), A = Math.max(1e-4, .05 * r), p = .01, O = Math.min(.35, Math.max(.05, .3 * a)), h = Math.max(n + p + .02, n + a - O), R = n + Math.min(.1, .28 * a);
 	o.type = "square", c.type = "sawtooth", o.frequency.setValueAtTime(t, n), c.frequency.setValueAtTime(t, n), o.detune.value = -7, c.detune.value = 7, l.type = "sine", l.frequency.setValueAtTime(Math.max(40, t / 2), n), d.curve = function() {
-		if (mn) return mn;
+		if (un) return un;
 		const e = 1024, t = new Float32Array(e);
 		for (let n = 0; n < e; n++) {
 			const i = n / (e - 1) * 2 - 1;
 			t[n] = .9 * Math.tanh(2.6 * i);
 		}
-		return mn = t, t;
+		return un = t, t;
 	}(), d.oversample = "2x", E.type = "lowpass", E.Q.value = 1.1, E.frequency.setValueAtTime(900, n), E.frequency.linearRampToValueAtTime(2600, R), E.frequency.exponentialRampToValueAtTime(700, n + a), u.gain.setValueAtTime(0, n), u.gain.linearRampToValueAtTime(A, n + p), u.gain.linearRampToValueAtTime(.72 * A, h), u.gain.exponentialRampToValueAtTime(1e-4, n + a), m.gain.setValueAtTime(0, n), m.gain.linearRampToValueAtTime(.45 * A, n + .02), m.gain.exponentialRampToValueAtTime(1e-4, n + a), _.pan.value = 0, o.connect(d), c.connect(d), d.connect(E).connect(u).connect(_).connect(i), l.connect(m).connect(_), o.start(n), c.start(n), l.start(n), o.stop(n + a), c.stop(n + a), l.stop(n + a), c.onended = () => {
 		o.disconnect(), c.disconnect(), l.disconnect(), d.disconnect(), s ? (s.releaseGainNode(u, 0), s.releaseGainNode(m, 0), s.releaseFilterNode(E, 0), s.releasePannerNode(_, 0)) : (E.disconnect(), u.disconnect(), m.disconnect(), _.disconnect());
 	};
 }
-function An(e, t) {
+function _n(e, t) {
 	const n = new Float32Array(64);
 	for (let i = 0; i < 64; i++) {
 		const a = i / 63;
@@ -17373,9 +17371,9 @@ function An(e, t) {
 	}
 	return n;
 }
-function pn(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
+function An(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
 	const l = s ? s.getGainNode() : e.createGain(), d = .04 * Math.sqrt(3 / Math.max(1, t.length)), E = Math.min(1.2, .3 * a);
-	l.gain.setValueCurveAtTime(An(d, !0), n, E), l.gain.setValueCurveAtTime(An(d, !1), n + a - E, E);
+	l.gain.setValueCurveAtTime(_n(d, !0), n, E), l.gain.setValueCurveAtTime(_n(d, !1), n + a - E, E);
 	const u = [], m = [], _ = [], A = [];
 	t.forEach((i, r) => {
 		const d = e.createOscillator(), E = s ? s.getFilterNode() : e.createBiquadFilter(), p = s ? s.getGainNode() : e.createGain(), O = s ? s.getPannerNode() : e.createStereoPanner();
@@ -17393,10 +17391,10 @@ function pn(e, t, n, i, a = 6, r = !1, s, o = "triangle", c = .3) {
 		s ? (u.forEach((e) => s.releaseGainNode(e, 0)), m.forEach((e) => s.releaseFilterNode(e, 0)), _.forEach((e) => s.releasePannerNode(e, 0)), s.releaseGainNode(l, 0)) : (u.forEach((e) => e.disconnect()), m.forEach((e) => e.disconnect()), _.forEach((e) => e.disconnect()), l.disconnect()), A.forEach((e) => e.disconnect());
 	});
 }
-function On(e, t, n) {
-	rn(e, e.currentTime, t, "heavy", n);
+function pn(e, t, n) {
+	an(e, e.currentTime, t, "heavy", n);
 }
-function hn(e, t, n) {
+function On(e, t, n) {
 	const i = e.currentTime;
 	[
 		440,
@@ -17404,14 +17402,14 @@ function hn(e, t, n) {
 		659
 	].forEach((a, r) => {
 		(function(e, t, n, i, a) {
-			if (!nn) {
+			if (!tn) {
 				const t = 2 * e.sampleRate;
-				nn = e.createBuffer(1, t, e.sampleRate);
-				const n = nn.getChannelData(0);
+				tn = e.createBuffer(1, t, e.sampleRate);
+				const n = tn.getChannelData(0);
 				for (let e = 0; e < t; e++) n[e] = 2 * Math.random() - 1;
 			}
 			const r = e.createBufferSource();
-			r.buffer = nn;
+			r.buffer = tn;
 			const s = a ? a.getGainNode() : e.createGain();
 			s.gain.setValueAtTime(0, n), s.gain.linearRampToValueAtTime(1, n + .005), s.gain.exponentialRampToValueAtTime(.01, n + .05);
 			const o = 1 / t, c = e.createDelay();
@@ -17429,9 +17427,9 @@ function hn(e, t, n) {
 				u.disconnect(), m.disconnect(), r.disconnect(), a ? (a.releaseGainNode(s, 0), a.releaseGainNode(l, 0), a.releaseFilterNode(d, 0), a.releaseGainNode(E, 0), c.disconnect()) : (s.disconnect(), l.disconnect(), d.disconnect(), E.disconnect(), c.disconnect());
 			};
 		})(e, a, i + .1 * r, t, n);
-	}), sn(e, i, .5, 500, 4e3, t, n);
+	}), rn(e, i, .5, 500, 4e3, t, n);
 }
-const Rn = [
+const hn = [
 	{
 		file: "piano-c3.ogg",
 		rootFrequency: 130.81
@@ -17501,7 +17499,7 @@ const Rn = [
 		rootFrequency: 2093
 	}
 ];
-var Tn = class {
+var Rn = class {
 	constructor(e) {
 		this.ctx = e, this.samples = [], this.loadPromise = null;
 	}
@@ -17512,7 +17510,7 @@ var Tn = class {
 		if (this.samples.length > 0) return;
 		if (this.loadPromise) return this.loadPromise;
 		const e = (async () => {
-			const e = await Promise.all(Rn.map(async (e) => {
+			const e = await Promise.all(hn.map(async (e) => {
 				try {
 					const t = await fetch(function(e) {
 						const t = "undefined" != typeof document ? document.baseURI : "http://localhost/";
@@ -17554,7 +17552,7 @@ var Tn = class {
 		return t;
 	}
 };
-const In = [
+const Tn = [
 	{
 		file: "violin-g3.ogg",
 		rootFrequency: 196
@@ -17588,7 +17586,7 @@ const In = [
 		rootFrequency: 659.25
 	}
 ];
-var Sn = class {
+var In = class {
 	constructor(e) {
 		this.ctx = e, this.samples = [], this.loadPromise = null;
 	}
@@ -17599,7 +17597,7 @@ var Sn = class {
 		if (this.samples.length > 0) return;
 		if (this.loadPromise) return this.loadPromise;
 		const e = (async () => {
-			const e = await Promise.all(In.map(async (e) => {
+			const e = await Promise.all(Tn.map(async (e) => {
 				try {
 					const t = await fetch(function(e) {
 						const t = "undefined" != typeof document ? document.baseURI : "http://localhost/";
@@ -17641,34 +17639,34 @@ var Sn = class {
 		return t;
 	}
 };
-const gn = {
+const Sn = {
 	menu: 80,
 	rest: 86,
 	draft: 84,
 	playing: 105,
 	boss: 110
-}, Ln = {
+}, gn = {
 	menu: .42,
 	rest: .55,
 	draft: .6,
 	playing: .95,
 	boss: 1
-}, Nn = {
+}, Ln = {
 	menu: 4500,
 	rest: 5e3,
 	draft: 5500,
 	playing: 8e3,
 	boss: 7e3
-}, fn = {
+}, Nn = {
 	menu: .16,
 	rest: .16,
 	draft: .16,
 	playing: .15,
 	boss: .14
 };
-var yn = class {
+var fn = class {
 	constructor() {
-		this.director = new en(), this.emotionEngine = new Zt(), this.orchestrator = new Xt(), this.voicePool = null, this.sampledViolin = null, this.sampledPiano = null, this.currentIntent = "MOMENTUM", this.ghostVariation = 0, this.gameIsCheck = !1, this.gameComboCount = 0, this.gameTotalPieces = 32, this.gamePlayerAdvantage = null, this.gameBoard = [], this.currentEmotion = null, this.currentRules = null, this.ctx = null, this.masterBus = null, this.musicBus = null, this.sfxBus = null, this.drumBus = null, this.chordBus = null, this.bassBus = null, this.arpBus = null, this.leadBus = null, this.limiter = null, this.saturator = null, this.reverbNode = null, this.globalFilter = null, this.reverbWet = null, this.tapeLfo = null, this.vinylNoise = null, this.enabled = !0, this.musicPlaying = !1, this.tempo = 72, this.nextNoteTime = 0, this.current16thNote = 0, this.timerID = null, this.currentStep = 0, this.lastActionTime = Date.now(), this.sidechainNode = null, this.reverbSend = null, this.delaySend = null, this.delayNode = null, this.hatBuffer = null, this.noiseEnabled = !1, this.tickIntervalMs = 25, this.hiddenTickIntervalMs = 250, this.scheduleAheadTime = .5, this.hiddenScheduleAheadTime = 2, this.isDocumentHidden = !1, this.visibilityDuck = 1, this.visibilityGain = null, this.mixMeters = /* @__PURE__ */ new Map(), this.forcePadOnNextStep = !1, this.lastPadStartTime = 0, this.lastPadDuration = 0, this.currentPhase = "ambient", this.gameContext = "menu", this.phaseStepCounter = 0, this.situationIntensity = .35, this.targetSituationIntensity = .35, this.situationAdvantage = 0, this.targetSituationAdvantage = 0, this.situationProgress = 0, this.targetSituationProgress = 0, this.situationCloseness = .5, this.targetSituationCloseness = .5, this.theme = null, this.currentMusicVolume = .8, this.currentSfxVolume = .8, this.contextDuck = 1, this.endgameDuck = 1, this.endgameRestoreTimer = null, this.motifIndex = 0, this.motifState = "intro", this.motifStartStep = 0, this.motifHalf = 0, this.phaseVisits = {
+		this.director = new $t(), this.emotionEngine = new zt(), this.orchestrator = new Zt(), this.voicePool = null, this.sampledViolin = null, this.sampledPiano = null, this.currentIntent = "MOMENTUM", this.ghostVariation = 0, this.gameIsCheck = !1, this.gameComboCount = 0, this.gameTotalPieces = 32, this.gamePlayerAdvantage = null, this.gameBoard = [], this.currentEmotion = null, this.currentRules = null, this.ctx = null, this.masterBus = null, this.musicBus = null, this.sfxBus = null, this.drumBus = null, this.chordBus = null, this.bassBus = null, this.arpBus = null, this.leadBus = null, this.limiter = null, this.saturator = null, this.reverbNode = null, this.globalFilter = null, this.reverbWet = null, this.tapeLfo = null, this.vinylNoise = null, this.enabled = !0, this.musicPlaying = !1, this.tempo = 72, this.nextNoteTime = 0, this.current16thNote = 0, this.timerID = null, this.currentStep = 0, this.lastActionTime = Date.now(), this.sidechainNode = null, this.reverbSend = null, this.delaySend = null, this.delayNode = null, this.hatBuffer = null, this.noiseEnabled = !1, this.tickIntervalMs = 25, this.hiddenTickIntervalMs = 250, this.scheduleAheadTime = .5, this.hiddenScheduleAheadTime = 2, this.isDocumentHidden = !1, this.visibilityDuck = 1, this.visibilityGain = null, this.mixMeters = /* @__PURE__ */ new Map(), this.forcePadOnNextStep = !1, this.lastPadStartTime = 0, this.lastPadDuration = 0, this.currentPhase = "ambient", this.gameContext = "menu", this.phaseStepCounter = 0, this.situationIntensity = .35, this.targetSituationIntensity = .35, this.situationAdvantage = 0, this.targetSituationAdvantage = 0, this.situationProgress = 0, this.targetSituationProgress = 0, this.situationCloseness = .5, this.targetSituationCloseness = .5, this.theme = null, this.currentMusicVolume = .8, this.currentSfxVolume = .8, this.contextDuck = 1, this.endgameDuck = 1, this.endgameRestoreTimer = null, this.motifIndex = 0, this.motifState = "intro", this.motifStartStep = 0, this.motifHalf = 0, this.phaseVisits = {
 			ambient: 0,
 			movement: 0,
 			focused: 0,
@@ -17718,7 +17716,7 @@ var yn = class {
 		this.isDocumentHidden = "undefined" != typeof document && document.hidden, this.visibilityDuck = this.isDocumentHidden ? 0 : 1, this.scheduleAheadTime = this.isDocumentHidden ? this.hiddenScheduleAheadTime : .5;
 		const e = window.AudioContext || window.webkitAudioContext;
 		if (!e) return;
-		this.ctx = new e(), this.voicePool = new tn(this.ctx), this.sampledViolin = new Sn(this.ctx), this.sampledPiano = new Tn(this.ctx), this.limiter = this.ctx.createDynamicsCompressor(), this.limiter.threshold.setValueAtTime(-.5, this.ctx.currentTime), this.limiter.ratio.setValueAtTime(20, this.ctx.currentTime), this.limiter.knee.setValueAtTime(0, this.ctx.currentTime);
+		this.ctx = new e(), this.voicePool = new en(this.ctx), this.sampledViolin = new In(this.ctx), this.sampledPiano = new Rn(this.ctx), this.limiter = this.ctx.createDynamicsCompressor(), this.limiter.threshold.setValueAtTime(-.5, this.ctx.currentTime), this.limiter.ratio.setValueAtTime(20, this.ctx.currentTime), this.limiter.knee.setValueAtTime(0, this.ctx.currentTime);
 		const t = this.ctx.createBiquadFilter();
 		t.type = "highshelf", t.frequency.value = 6e3, t.gain.value = 3, this.saturator = this.ctx.createWaveShaper(), this.saturator.curve = function() {
 			const e = 44100, t = new Float32Array(e);
@@ -17848,10 +17846,10 @@ var yn = class {
 		this.densities.arp += (this.targetDensities.arp - this.densities.arp) * e, this.densities.lead += (this.targetDensities.lead - this.densities.lead) * e, this.densities.bass += (this.targetDensities.bass - this.densities.bass) * e, this.updateSituation();
 	}
 	contextDuckFor(e) {
-		return Ln[e] ?? .95;
+		return gn[e] ?? .95;
 	}
 	tempoFor(e) {
-		return gn[e] ?? 94;
+		return Sn[e] ?? 94;
 	}
 	useStringLead() {
 		return "menu" === this.gameContext || "draft" === this.gameContext || "rest" === this.gameContext;
@@ -17923,9 +17921,9 @@ var yn = class {
 	}
 	applyOrchestration(e) {
 		if (!this.ctx || !this.globalFilter || !this.reverbWet) return;
-		const t = this.ctx.currentTime, n = Nn[this.gameContext] ?? 8e3, i = Math.min(e.filterFreq, n);
+		const t = this.ctx.currentTime, n = Ln[this.gameContext] ?? 8e3, i = Math.min(e.filterFreq, n);
 		Math.abs(this.globalFilter.frequency.value - i) > 50 && this.globalFilter.frequency.setTargetAtTime(i, t, 1.5);
-		const a = Math.min(e.reverbWet, fn[this.gameContext] ?? .18);
+		const a = Math.min(e.reverbWet, Nn[this.gameContext] ?? .18);
 		Math.abs(this.reverbWet.gain.value - a) > .02 && this.reverbWet.gain.setTargetAtTime(a, t, 1.5), this.targetDensities.lead = e.noteDensity, this.applyPhaseDensities();
 	}
 	brainDecide(e) {
@@ -17947,7 +17945,7 @@ var yn = class {
 		return "#" === t[2] ? n = (n + 1) % 12 : "b" === t[2] && (n = (n + 11) % 12), n;
 	}
 	getFrequency(e, t = 0) {
-		return (jt[e] || 440) * Math.pow(2, t);
+		return (Xt[e] || 440) * Math.pow(2, t);
 	}
 	leadGainFor(e) {
 		const t = this.theme?.leadExpression?.[this.currentPhase];
@@ -17994,7 +17992,7 @@ var yn = class {
 		const a = this.theme?.motifIndexByPhase ? ((i - this.motifStartStep + this.motifHalf) % n + n) % n : i;
 		this.updateMotifLifecycle(i);
 		const r = this.handleHarmonicPacing(i);
-		let s = jt[r[0]] || 440;
+		let s = Xt[r[0]] || 440;
 		if (a % 32 == 0) {
 			const e = this.theme?.leadPresence?.[this.currentPhase] ?? 1, t = this.theme?.silenceChance?.[this.currentPhase] ?? 0;
 			this.phraseLeadPresent = Math.random() < e && Math.random() >= t;
@@ -18034,17 +18032,17 @@ var yn = class {
 				let r = this.getFrequency(e, this.leadOctaveShift + c);
 				r = Math.max(65, Math.min(3200, r));
 				const s = this.theme?.instSettings?.leadOsc || "triangle", o = this.leadGainFor(t);
-				if (this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(r, _, this.leadBus, i, o) : un(this.ctx, r, _, this.leadBus, i, o, this.voicePool, s) : _n(this.ctx, r, _, this.leadBus, i, o, this.voicePool), this.arpFilter) {
+				if (this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(r, _, this.leadBus, i, o) : En(this.ctx, r, _, this.leadBus, i, o, this.voicePool, s) : mn(this.ctx, r, _, this.leadBus, i, o, this.voicePool), this.arpFilter) {
 					const e = "menu" === this.gameContext ? 5e3 : 2600;
 					this.arpFilter.frequency.setTargetAtTime(e, _, .25), this.arpFilter.frequency.setTargetAtTime(2e4, _ + 1, 1.4);
 				}
 			}
 		} else if (!this.theme || 0 === this.theme.motifBank.length) {
-			let e = Jt.notes[(i % 64).toString()];
+			let e = jt.notes[(i % 64).toString()];
 			const t = .4 * this.densities.lead;
 			if (e && Math.random() < t) {
 				const t = this.theme?.instSettings?.leadOsc || "triangle", n = Math.max(65, Math.min(3200, this.getFrequency(e, this.leadOctaveShift + c)));
-				this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(n, _, this.leadBus, .4, .5) : un(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool, t) : _n(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool);
+				this.useStringLead() ? this.sampledViolin?.ready ? this.sampledViolin.play(n, _, this.leadBus, .4, .5) : En(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool, t) : mn(this.ctx, n, _, this.leadBus, .4, .5, this.voicePool);
 			}
 		}
 		const A = this.theme?.arpLength || 16;
@@ -18052,18 +18050,18 @@ var yn = class {
 		if (this.theme && this.theme.arpBank && this.theme.arpBank.length > 0) {
 			const e = "release" === this.currentPhase ? 4 : this.currentChordIdx % 4;
 			p = this.theme.arpBank[e % this.theme.arpBank.length][(i % A).toString()];
-		} else p = $t.notes[(i % 64).toString()];
+		} else p = Jt.notes[(i % 64).toString()];
 		if (p && "release" !== this.currentPhase) {
 			const e = this.densities.arp * l * this.arpBreathingGain;
 			if (e > .05) {
 				let t = this.getFrequency(p, o + 1);
 				(this.currentEmotion?.exhaustion ?? 0) > .6 && (t /= 2);
 				const n = Math.random();
-				n < .03 ? t /= 2 : n < .06 && (t *= 2), this.usePluckArp() ? En(this.ctx, t, _, this.arpBus, this.voicePool, e) : this.sampledPiano?.ready ? this.sampledPiano.play(t, _, this.arpBus, e) : function(e, t, n, i, a, r = 1) {
+				n < .03 ? t /= 2 : n < .06 && (t *= 2), this.usePluckArp() ? dn(this.ctx, t, _, this.arpBus, this.voicePool, e) : this.sampledPiano?.ready ? this.sampledPiano.play(t, _, this.arpBus, e) : function(e, t, n, i, a, r = 1) {
 					const s = e.createOscillator(), o = e.createOscillator(), c = e.createOscillator(), l = a ? a.getGainNode() : e.createGain(), d = a ? a.getGainNode() : e.createGain(), E = a ? a.getFilterNode() : e.createBiquadFilter(), u = a ? a.getFilterNode() : e.createBiquadFilter(), m = a ? a.getFilterNode() : e.createBiquadFilter(), _ = a ? a.getPannerNode() : e.createStereoPanner(), A = .75 + .25 * Math.random(), p = Math.max(1e-4, .075 * r * A), O = Math.max(.6, Math.min(1.4, 1.4 * Math.pow(220 / t, .3))), h = Math.max(1e-4, .03 * r);
 					s.type = "triangle", o.type = "sine", c.type = "sine", s.frequency.setValueAtTime(t, n), o.frequency.setValueAtTime(t, n), o.detune.value = 4, c.frequency.setValueAtTime(t, n), d.gain.setValueAtTime(2.4 * t, n), d.gain.exponentialRampToValueAtTime(.55 * t, n + .3), d.gain.exponentialRampToValueAtTime(.12 * t, n + O), c.connect(d), d.connect(s.frequency), d.connect(o.frequency), E.type = "highpass", E.frequency.value = 110, E.Q.value = .7, u.type = "peaking", u.frequency.value = 320, u.Q.value = .9, u.gain.value = 3, m.type = "lowpass", m.Q.value = .6, m.frequency.setValueAtTime(9e3, n), m.frequency.exponentialRampToValueAtTime(2600, n + O), l.gain.setValueAtTime(0, n), l.gain.linearRampToValueAtTime(p, n + .004), l.gain.exponentialRampToValueAtTime(.22 * p, n + .38), l.gain.exponentialRampToValueAtTime(1e-4, n + O);
 					const R = e.createBufferSource();
-					R.buffer = dn(e);
+					R.buffer = ln(e);
 					const T = a ? a.getFilterNode() : e.createBiquadFilter(), I = a ? a.getGainNode() : e.createGain();
 					T.type = "bandpass", T.frequency.value = 3200, T.Q.value = .7, I.gain.setValueAtTime(0, n), I.gain.linearRampToValueAtTime(h, n + .003), I.gain.exponentialRampToValueAtTime(1e-4, n + .06), _.pan.value = .5 * (Math.random() - .5), s.connect(E), o.connect(E), E.connect(m).connect(u).connect(l).connect(_).connect(i), R.connect(T).connect(I).connect(_), s.start(n), o.start(n), c.start(n), s.stop(n + O), o.stop(n + O), c.stop(n + O), R.start(n), R.stop(n + .06), o.onended = () => {
 						s.disconnect(), o.disconnect(), c.disconnect(), R.disconnect(), a ? (a.releaseGainNode(l, 0), a.releaseGainNode(d, 0), a.releaseGainNode(I, 0), a.releaseFilterNode(E, 0), a.releaseFilterNode(m, 0), a.releaseFilterNode(u, 0), a.releaseFilterNode(T, 0), a.releasePannerNode(_, 0)) : (E.disconnect(), m.disconnect(), u.disconnect(), l.disconnect(), d.disconnect(), _.disconnect(), T.disconnect(), I.disconnect());
@@ -18084,7 +18082,7 @@ var yn = class {
 			})).filter(({ n: e }, t) => 0 === t || this.pitchClass(e) !== l).map(({ freq: e }) => e));
 			(e || t > .4) && d.length > 0 && d.push(2.25 * d[0]);
 			const E = this.theme?.instSettings?.padOsc || "triangle", u = this.theme?.padSpread?.[this.currentPhase] ?? .3, m = 60 / this.tempo / 4 * 32 + 1.2;
-			this.lastPadStartTime = _, this.lastPadDuration = m, "release" !== this.currentPhase ? pn(this.ctx, d, _, this.chordBus, m, e, this.voicePool, E, u) : pn(this.ctx, [s, 1.5 * s], _, this.chordBus, m, !1, this.voicePool, E, u);
+			this.lastPadStartTime = _, this.lastPadDuration = m, "release" !== this.currentPhase ? An(this.ctx, d, _, this.chordBus, m, e, this.voicePool, E, u) : An(this.ctx, [s, 1.5 * s], _, this.chordBus, m, !1, this.voicePool, E, u);
 		}
 		this.handlePulseBass(i, r[0], _), this.handleRhythmSection(i, _);
 	}
@@ -18187,12 +18185,12 @@ var yn = class {
 		if (t - this.lastResolutionTime < 1.5) return;
 		this.lastResolutionTime = t, this.director.dischargeDebt(), this.reverbWet?.gain.cancelScheduledValues(t), this.reverbWet?.gain.setValueAtTime(this.reverbWet.gain.value, t), this.reverbWet?.gain.linearRampToValueAtTime(.18, t + .5), this.reverbWet?.gain.exponentialRampToValueAtTime(.1, t + 3), this.globalFilter && (this.globalFilter.frequency.setValueAtTime(this.globalFilter.frequency.value, t), this.globalFilter.frequency.exponentialRampToValueAtTime(2e4, t + .2));
 		const n = [
-			jt.C4,
-			jt.E4,
-			jt.G4,
-			jt.B4
+			Xt.C4,
+			Xt.E4,
+			Xt.G4,
+			Xt.B4
 		];
-		pn(this.ctx, n, t, this.chordBus, 3 + 2 * Math.min(e, 1), !0, this.voicePool, "triangle", .35);
+		An(this.ctx, n, t, this.chordBus, 3 + 2 * Math.min(e, 1), !0, this.voicePool, "triangle", .35);
 	}
 	async playMoveByType(e, t = 3.5) {
 		if (!this.enabled || !this.ctx) return;
@@ -18213,12 +18211,12 @@ var yn = class {
 	}
 	async playCaptureByWeight(e) {
 		var t, n, i;
-		this.enabled && this.ctx && (await this.resume(), "Q" === e || "R" === e ? (t = this.ctx, n = this.sfxBus, i = this.voicePool, rn(t, t.currentTime, n, "massive", i)) : On(this.ctx, this.sfxBus, this.voicePool));
+		this.enabled && this.ctx && (await this.resume(), "Q" === e || "R" === e ? (t = this.ctx, n = this.sfxBus, i = this.voicePool, an(t, t.currentTime, n, "massive", i)) : pn(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playCheckmate() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			on(e, 110, i, 3, t, n), an(e, 220, 110, 8, i, 1.5, t, n);
+			sn(e, 110, i, 3, t, n), nn(e, 220, 110, 8, i, 1.5, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playDeath() {
@@ -18237,23 +18235,23 @@ var yn = class {
 	async playGameStart() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			rn(e, i, t, "heavy", n), on(e, 220, i, 3, t, n);
+			an(e, i, t, "heavy", n), sn(e, 220, i, 3, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playTurnTick() {
 		var e, t, n;
-		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, an(e, 2e3, 400, 1, e.currentTime, .05, t, n));
+		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, nn(e, 2e3, 400, 1, e.currentTime, .05, t, n));
 	}
 	async playComboHit(e) {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n, i) {
 			const a = e.currentTime, r = 440 * Math.pow(1.05946, Math.min(t, 12));
-			an(e, r, 2 * r, 2 + Math.min(.5 * t, 5), a, .4, n, i);
+			nn(e, r, 2 * r, 2 + Math.min(.5 * t, 5), a, .4, n, i);
 		}(this.ctx, e, this.sfxBus, this.voicePool));
 	}
 	async playGoldPenalty() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			an(e, 200, 100, 5, i, .6, t, n);
+			nn(e, 200, 100, 5, i, .6, t, n);
 			const a = e.createOscillator();
 			a.type = "square", a.frequency.setValueAtTime(400, i), a.frequency.exponentialRampToValueAtTime(50, i + .6);
 			const r = n ? n.getGainNode() : e.createGain();
@@ -18280,18 +18278,18 @@ var yn = class {
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playNetworkRestore() {
-		this.enabled && this.ctx && (await this.resume(), hn(this.ctx, this.sfxBus, this.voicePool));
+		this.enabled && this.ctx && (await this.resume(), On(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playBossEntrance() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			rn(e, i, t, "massive", n), on(e, 65.41, i, 4, t, n);
+			an(e, i, t, "massive", n), sn(e, 65.41, i, 4, t, n);
 		}(this.ctx, this.sfxBus, this.voicePool));
 	}
 	async playBossDefeat() {
 		this.enabled && this.ctx && (await this.resume(), function(e, t, n) {
 			const i = e.currentTime;
-			rn(e, i, t, "massive", n);
+			an(e, i, t, "massive", n);
 			const a = [], r = [];
 			[
 				261.63,
@@ -18325,17 +18323,17 @@ var yn = class {
 	}
 	playLaserGrid() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, an(e, 4e3, 150, 5, e.currentTime, .4, t));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, nn(e, 4e3, 150, 5, e.currentTime, .4, t));
 	}
 	playWormhole() {
 		this.enabled && this.ctx && function(e, t) {
 			const n = e.currentTime, i = e.createStereoPanner();
-			i.pan.setValueAtTime(-.8, n), i.pan.linearRampToValueAtTime(.8, n + .8), sn(e, n, .8, 200, 3e3, i), i.connect(t);
+			i.pan.setValueAtTime(-.8, n), i.pan.linearRampToValueAtTime(.8, n + .8), rn(e, n, .8, 200, 3e3, i), i.connect(t);
 		}(this.ctx, this.sfxBus);
 	}
 	playLandmine() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, rn(e, e.currentTime, t, "heavy"));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, an(e, e.currentTime, t, "heavy"));
 	}
 	playMudSwamp() {
 		this.enabled && this.ctx && function(e, t) {
@@ -18363,7 +18361,7 @@ var yn = class {
 	}
 	playShield() {
 		var e, t;
-		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, sn(e, e.currentTime, .5, 3e3, 500, t));
+		this.enabled && this.ctx && (e = this.ctx, t = this.sfxBus, rn(e, e.currentTime, .5, 3e3, 500, t));
 	}
 	playTeleport() {
 		this.enabled && this.ctx && function(e, t) {
@@ -18383,7 +18381,7 @@ var yn = class {
 	playElectricShock() {
 		this.enabled && this.ctx && function(e, t) {
 			const n = e.currentTime;
-			for (let i = 0; i < 3; i++) an(e, 3e3, 200, 10, n + .1 * i, .15, t);
+			for (let i = 0; i < 3; i++) nn(e, 3e3, 200, 10, n + .1 * i, .15, t);
 		}(this.ctx, this.sfxBus);
 	}
 	playHazardWarning() {
@@ -18412,7 +18410,7 @@ var yn = class {
 	playCardReveal() {
 		if (!this.enabled || !this.ctx) return;
 		const e = this.ctx.currentTime;
-		En(this.ctx, 1200, e, this.sfxBus), En(this.ctx, 1600, e + .05, this.sfxBus);
+		dn(this.ctx, 1200, e, this.sfxBus), dn(this.ctx, 1600, e + .05, this.sfxBus);
 	}
 	playEquip() {
 		if (!this.enabled || !this.ctx) return;
@@ -18475,12 +18473,12 @@ var yn = class {
 	}
 	async playCapture() {
 		var e, t, n;
-		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, On(e, t, n));
+		this.enabled && this.ctx && (await this.resume(), e = this.ctx, t = this.sfxBus, n = this.voicePool, pn(e, t, n));
 	}
 	async playCheck() {
 		if (!this.enabled || !this.ctx) return;
 		var e, t, n;
-		await this.resume(), e = this.ctx, t = this.sfxBus, an(e, 400, 200, 3, e.currentTime, .6, t, n);
+		await this.resume(), e = this.ctx, t = this.sfxBus, nn(e, 400, 200, 3, e.currentTime, .6, t, n);
 		const i = this.ctx.currentTime, a = this.globalFilter?.frequency.value ?? 2e4;
 		this.globalFilter?.frequency.cancelScheduledValues(i), this.globalFilter?.frequency.setValueAtTime(a, i), this.globalFilter?.frequency.setTargetAtTime(400, i, .2), this.globalFilter?.frequency.setTargetAtTime(2e4, i + .8, 2);
 	}
@@ -18524,7 +18522,7 @@ var yn = class {
 		if (!this.enabled || !this.ctx) return;
 		this.playUpgrade();
 		const e = this.ctx.currentTime;
-		on(this.ctx, 440, e, 2, this.sfxBus);
+		sn(this.ctx, 440, e, 2, this.sfxBus);
 	}
 	playUIClick() {
 		this.ctx && this.enabled && (this.resume(), function(e, t, n) {
@@ -18594,8 +18592,8 @@ var yn = class {
 		}
 	}
 };
-new yn();
-const Gn = new yn(), Cn = {
+new fn();
+const yn = new fn(), Gn = {
 	tempo: 94,
 	motifLength: 256,
 	arpLength: 16,
@@ -19468,7 +19466,9 @@ const Gn = new yn(), Cn = {
 			12: "G2"
 		}
 	]
-}, Pn = (e) => {
+};
+let Cn = 0;
+const Pn = (e) => {
 	const t = e instanceof Error ? e.message : String(e);
 	return t.length > 240 ? `${t.slice(0, 240)}…` : t;
 }, Dn = (e, t, n) => {
@@ -19483,7 +19483,7 @@ const Gn = new yn(), Cn = {
 	}
 }, bn = async (e, t) => {
 	try {
-		const n = await import("./window-DfzXV5JG.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
+		const n = await import("./window-ygxrrZgP.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
 		if (!i) return;
 		const a = "landscape" === t, r = (e, t) => ({
 			type: "Logical",
@@ -19541,13 +19541,13 @@ const Gn = new yn(), Cn = {
 	},
 	toggleAudio: () => {
 		const n = !t().audioEnabled;
-		return e({ audioEnabled: n }), n ? (Gn.loadTheme(Cn), Gn.enable(), Gn.setMusicVolume(t().musicVolume), Gn.setSfxVolume(t().sfxVolume), Gn.startMusic()) : Gn.disable(), n;
+		return e({ audioEnabled: n }), n ? (yn.loadTheme(Gn), yn.enable(), yn.setMusicVolume(t().musicVolume), yn.setSfxVolume(t().sfxVolume), yn.startMusic()) : yn.disable(), n;
 	},
 	setMusicVolume: (t) => {
-		e({ musicVolume: t }), Gn.setMusicVolume(t);
+		e({ musicVolume: t }), yn.setMusicVolume(t);
 	},
 	setSfxVolume: (t) => {
-		e({ sfxVolume: t }), Gn.setSfxVolume(t);
+		e({ sfxVolume: t }), yn.setSfxVolume(t);
 	},
 	setHapticsEnabled: (t) => {
 		e({ hapticsEnabled: t });
@@ -19568,19 +19568,23 @@ const Gn = new yn(), Cn = {
 	},
 	setReserveMode: async (n) => {
 		if (Rt()) {
+			const i = ++Cn;
 			try {
-				await It(n), e({ reserveMode: n });
+				if (await It(n), i !== Cn) return;
+				e({ reserveMode: n });
 			} catch (r) {
+				if (i !== Cn) return;
 				let n = !1;
 				try {
 					await It("auto"), n = !0;
 				} catch {}
+				if (i !== Cn) return;
 				n && e({ reserveMode: "auto" });
-				const { t: i, showDialog: a } = t(), s = i;
-				a({
+				const { t: a, showDialog: s } = t(), o = a;
+				s({
 					type: "alert",
-					title: s.orientationLockTitle || "Screen Orientation",
-					message: `${s.orientationLockFailed || "The system rejected the orientation change."}\n${Pn(r)}`
+					title: o.orientationLockTitle || "Screen Orientation",
+					message: `${o.orientationLockFailed || "The system rejected the orientation change."}\n${Pn(r)}`
 				});
 			}
 			return;
@@ -19778,7 +19782,7 @@ const kn = {
 	name: "Relarch-ui-settings-v4",
 	version: 5,
 	migrate: (e) => (At() && e?.visualConfig && (e.visualConfig.crtCurvature = !1), e),
-	storage: nt(() => zt ? qt : window.localStorage),
+	storage: nt(() => qt ? Yt : window.localStorage),
 	partialize: (e) => ({
 		language: e.language,
 		audioEnabled: e.audioEnabled,
@@ -19835,24 +19839,34 @@ const kn = {
 		}
 	},
 	onRehydrateStorage: () => (e, t) => {
-		if (e?.setHasHydrated(!0), e?.hapticsEnabled, e && Rt()) {
+		if (e?.hapticsEnabled, e && Rt()) {
 			const n = e.reserveMode;
-			setTimeout(() => {
-				(async (e, n = 2) => {
+			if ("auto" !== n) {
+				const i = () => e.setHasHydrated(!0), a = setTimeout(i, 1200);
+				(async (e) => {
 					if (!Rt()) return !1;
-					for (let i = 0; i < n; i += 1) try {
+					try {
 						return await Tt(e), !0;
 					} catch (t) {
-						if (i === n - 1) return !1;
-						await St(500);
+						return !1;
 					}
-					return !1;
 				})(n).then((e) => {
-					e || Hn.setState({ reserveMode: "auto" });
+					if (clearTimeout(a), !e) {
+						It("auto").catch(() => {}), Hn.setState({ reserveMode: "auto" });
+						const { t: e, showDialog: t } = Hn.getState(), n = e;
+						t({
+							type: "alert",
+							title: n.orientationLockTitle || "Screen Orientation",
+							message: n.orientationLockFailed || "The system rejected the orientation change. Switched back to Auto."
+						});
+					}
+					i();
 				});
-			}, 0);
+				return;
+			}
+			It("auto").catch(() => {});
 		}
-		setTimeout(() => {
+		e?.setHasHydrated(!0), setTimeout(() => {
 			e && pt() && ("auto" === e.reserveMode ? e.setReserveMode("portrait") : e.setDesktopResolution(e.desktopResolution || "adaptive"));
 		}, 150);
 	}
@@ -22625,4 +22639,4 @@ self.onmessage = async (e) => {
 		});
 	}
 };
-export { Ft as a, Kt as c, Ht as i, wt as n, kt as o, xt as r, Mt as s, vt as t };
+export { Ht as a, Ut as c, Bt as i, Ft as n, vt as o, wt as r, bt as s, Kt as t };
