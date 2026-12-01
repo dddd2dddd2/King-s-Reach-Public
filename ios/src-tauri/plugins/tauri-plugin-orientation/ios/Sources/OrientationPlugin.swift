@@ -8,14 +8,13 @@ private struct SetOrientationArgs: Decodable {
 
 /// Restricts the app's interface to the selected orientation.
 ///
-/// The app shell does not opt into the UIScene lifecycle, so on many devices
-/// `window.windowScene` is nil. iOS 16+ can rotate through
-/// `UIWindowScene.requestGeometryUpdate`, which is the only way to rotate the
-/// real WebView viewport without touching safe areas. When no scene exists (or
-/// the scene refuses the geometry request), fall back to the pre-16 device
-/// rotation. The root view controller's `supportedInterfaceOrientations` is
-/// hooked in both cases, otherwise the lock would be lost as soon as the device
-/// itself rotates.
+/// The shell opts into the UIScene lifecycle through its Info.plist
+/// (`UIApplicationSceneManifest` -> `TaoSceneDelegate`), so iOS 16+ rotates
+/// through `UIWindowScene.requestGeometryUpdate`, the only way to rotate the
+/// real WebView viewport without touching safe areas. A pre-16 system, or a
+/// shell without a scene, falls back to the legacy device rotation. The root
+/// view controller's `supportedInterfaceOrientations` is hooked in both cases,
+/// otherwise the lock would be lost as soon as the device itself rotates.
 @objc(OrientationPlugin)
 public class OrientationPlugin: Plugin {
   /// `nil` means automatic: the interface follows the device again.
@@ -193,7 +192,7 @@ public class OrientationPlugin: Plugin {
       completion(false)
       return
     }
-    if desired.contains(interfaceMask(for: scene.interfaceOrientation)) {
+    if matches(desired, scene.interfaceOrientation) {
       completion(true)
       return
     }
@@ -212,7 +211,7 @@ public class OrientationPlugin: Plugin {
       completion(false)
       return
     }
-    if desired.contains(interfaceMask(for: root.interfaceOrientation)) {
+    if matches(desired, root.interfaceOrientation) {
       completion(true)
       return
     }
@@ -301,8 +300,21 @@ public class OrientationPlugin: Plugin {
   private static func deviceMatchingMask() -> UIInterfaceOrientationMask? {
     let orientation = UIDevice.current.orientation
     if orientation.isLandscape { return [.landscapeLeft, .landscapeRight] }
+    // `.isPortrait` is also true for upside-down; check it first so Auto on an
+    // upside-down iPad follows the device instead of snapping upright.
+    if orientation == .portraitUpsideDown { return .portraitUpsideDown }
     if orientation.isPortrait { return .portrait }
     return nil
+  }
+
+  /// `.unknown` means UIKit has not resolved an interface orientation yet;
+  /// counting it as a match would resolve a request that rotated nothing.
+  private static func matches(
+    _ desired: UIInterfaceOrientationMask,
+    _ orientation: UIInterfaceOrientation
+  ) -> Bool {
+    let actual = interfaceMask(for: orientation)
+    return !actual.isEmpty && desired.contains(actual)
   }
 
   private static func interfaceMask(for orientation: UIInterfaceOrientation)

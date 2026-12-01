@@ -13663,6 +13663,7 @@ var rt = {
 	reserveLayoutAuto: "Auto",
 	orientationLockTitle: "Bildschirmausrichtung",
 	orientationLockFailed: "Das System hat die Ausrichtungsänderung abgelehnt. Zurück auf Automatisch.",
+	orientationLockStuck: "Das System hat die Ausrichtungsänderung abgelehnt und die vorherige Sperre konnte nicht aufgehoben werden. Die vorherige Einstellung bleibt aktiv; starte die App neu, wenn das Layout nicht zum Bildschirm passt.",
 	reserveLayoutPortrait: "Porträt",
 	reserveLayoutLandscape: "Landschaft",
 	aspectRatioLabel: "Seitenverhältnis",
@@ -14306,6 +14307,7 @@ var st = {
 	reserveLayoutAuto: "Auto",
 	orientationLockTitle: "Screen Orientation",
 	orientationLockFailed: "The system rejected the orientation change. Switched back to Auto.",
+	orientationLockStuck: "The system rejected the orientation change and the previous lock could not be released. Your previous setting is kept; restart the app if the layout does not match the screen.",
 	reserveLayoutPortrait: "Portrait",
 	reserveLayoutLandscape: "Landscape",
 	aspectRatioLabel: "Aspect Ratio",
@@ -14949,6 +14951,7 @@ var ot = {
 	reserveLayoutAuto: "自動",
 	orientationLockTitle: "画面の向き",
 	orientationLockFailed: "システムが画面の向きの変更を拒否しました。自動に戻しました。",
+	orientationLockStuck: "システムが画面の向きの変更を拒否し、以前のロックも解除できませんでした。前回の設定を維持しています。レイアウトと画面の向きが一致しない場合はアプリを再起動してください。",
 	reserveLayoutPortrait: "縦",
 	reserveLayoutLandscape: "横",
 	aspectRatioLabel: "アスペクト比",
@@ -15592,6 +15595,7 @@ var ct = {
 	reserveLayoutAuto: "自動",
 	orientationLockTitle: "螢幕方向",
 	orientationLockFailed: "系統拒絕了方向切換，已切回自動模式。",
+	orientationLockStuck: "系統拒絕了方向切換，舊的方向鎖也未能釋放。已保留原設定；若版面與螢幕方向不一致，請重新啟動應用程式。",
 	reserveLayoutPortrait: "豎屏",
 	reserveLayoutLandscape: "橫屏",
 	aspectRatioLabel: "螢幕比例",
@@ -16237,6 +16241,7 @@ const lt = {
 		reserveLayoutAuto: "自动",
 		orientationLockTitle: "屏幕方向",
 		orientationLockFailed: "系统拒绝了方向切换，已切回自动模式。",
+		orientationLockStuck: "系统拒绝了方向切换，旧的方向锁也未能释放。已保留原设置；若布局与屏幕方向不一致，请重启应用。",
 		reserveLayoutPortrait: "竖屏",
 		reserveLayoutLandscape: "横屏",
 		aspectRatioLabel: "屏幕比例",
@@ -19490,7 +19495,7 @@ const Dn = (e) => {
 	}
 }, Mn = async (e, t) => {
 	try {
-		const n = await import("./window-08H0FJjI.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
+		const n = await import("./window-DJbjNMyz.js"), i = n.getCurrentWindow ? n.getCurrentWindow() : n.appWindow;
 		if (!i) return;
 		const a = "landscape" === t, r = (e, t) => ({
 			type: "Logical",
@@ -19587,11 +19592,11 @@ const Dn = (e) => {
 				} catch {}
 				if (i !== Pn) return;
 				n && e({ reserveMode: "auto" });
-				const { t: a, showDialog: s } = t(), o = a;
+				const { t: a, showDialog: s } = t(), o = a, c = n ? o.orientationLockFailed || "The system rejected the orientation change. Switched back to Auto." : o.orientationLockStuck || "The system rejected the orientation change and the previous lock could not be released. Your previous setting is kept; restart the app if the layout does not match the screen.";
 				s({
 					type: "alert",
 					title: o.orientationLockTitle || "Screen Orientation",
-					message: `${o.orientationLockFailed || "The system rejected the orientation change."}\n${Dn(r)}`
+					message: `${c}\n${Dn(r)}`
 				});
 			}
 			return;
